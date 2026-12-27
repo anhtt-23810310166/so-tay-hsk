@@ -600,6 +600,33 @@ footer ul{padding-left:20px;margin:8px 0}
   [data-theme="dark"] #deck-position{background:var(--line)}
   [data-theme="dark"] #deck-position::-webkit-progress-bar{background:var(--line)}
 }
+/* Ôn cách ghép nghĩa */
+#translation-order{margin-bottom:25px}
+.translation-filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.translation-filters button{min-height:42px;font-size:13px}
+#translation-order .translation-filters [aria-pressed="true"]{
+  color:var(--accent-deep);background:var(--soft);border-color:var(--accent)
+}
+.translation-group+.translation-group{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.translation-group h3{color:var(--accent-deep)}
+.translation-group>p{margin:3px 0 9px;color:var(--muted);font-size:13px}
+.translation-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));align-items:start;gap:8px}
+.translation-example{min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--canvas)}
+.translation-example[open]{border-color:var(--accent);background:var(--paper)}
+.translation-example summary{
+  display:flex;align-items:center;gap:5px 10px;flex-wrap:wrap;min-height:46px;
+  padding:8px 12px;cursor:pointer;border-radius:9px;list-style:none
+}
+.translation-example summary::-webkit-details-marker{display:none}
+.translation-example summary:hover{background:var(--soft)}
+.translation-example summary::after{content:"+";margin-left:auto;color:var(--accent-deep);font-size:17px}
+.translation-example[open] summary::after{content:"−"}
+.translation-example summary .han{color:var(--ink);font-size:21px;font-weight:600}
+.translation-reading{color:var(--muted)}
+.translation-answer{border-top:1px solid var(--line);padding:10px 12px 12px}
+.translation-answer p+p{margin-top:4px}
+.translation-answer strong{color:var(--accent-deep)}
+@media print{#translation-order{display:none}}
 </style>
 </head>
 <body id="top">
@@ -610,6 +637,7 @@ footer ul{padding-left:20px;margin:8px 0}
     <nav aria-label="Trong trang từ vựng" class="page-nav">
       <a href="#levels">Cấp học</a>
       <a href="#cards">Thẻ ôn</a>
+      <a href="#translation-order">Luyện dịch</a>
       <a href="#lookup">Tra từ</a>
       <a href="#plan">Cách học</a>
     </nav>
@@ -708,6 +736,12 @@ footer ul{padding-left:20px;margin:8px 0}
       </div>
     </section>
   </div>
+  <section id="translation-order" class="panel" tabindex="-1" aria-labelledby="translation-title">
+    <h2 id="translation-title">Dịch xuôi và dịch ngược</h2>
+    <p>Nhìn chữ, thử ghép nghĩa rồi bấm vào từ để xem đáp án.</p>
+    <div id="translation-filters" class="translation-filters" role="group" aria-label="Nhóm từ luyện dịch"></div>
+    <div id="translation-groups"></div>
+  </section>
 <section id="lookup" class="panel" tabindex="-1" aria-labelledby="lookup-title">
 <h2 id="lookup-title">Bảng từ theo bộ thủ</h2>
 <p>Tra theo chữ Hán, pinyin hoặc nghĩa. Các bộ có nhiều từ hơn được xếp trước.</p>
@@ -1025,6 +1059,126 @@ function changeLevel(){
 gradeChoices.addEventListener("change",changeLevel);
 combined.addEventListener("change",changeLevel);
 loadScope();
+
+function loadTranslationExamples() {
+  const groups = [
+    {
+      id: "forward",
+      label: "Dịch xuôi",
+      title: "Dịch xuôi · Trái → Phải",
+      hint: "Khi diễn tả chuyển động về phía người nói, dịch động tác trước rồi thêm “đây”.",
+      examples: [
+        ["过来", ["qua", "đây"], "qua đây"],
+        ["进来", ["vào", "đây"], "vào đây"],
+        ["上来", ["lên", "đây"], "lên đây"],
+        ["下来", ["xuống", "đây"], "xuống đây"],
+        ["出来", ["ra", "đây"], "ra đây"],
+        ["回来", ["về, quay lại", "đây"], "về đây / quay lại"],
+      ],
+    },
+    {
+      id: "reverse",
+      label: "Dịch ngược",
+      title: "Dịch ngược · Phải → Trái",
+      hint: "Khi dịch, đưa danh từ chính lên trước phần bổ nghĩa. Chữ 机 ở đầu gợi nghĩa “máy bay”.",
+      examples: [
+        ["机场", ["máy bay", "sân, bãi"], "sân bay"],
+        ["机票", ["máy bay", "vé"], "vé máy bay"],
+      ],
+    },
+    {
+      id: "phrase",
+      label: "Theo cụm",
+      title: "Học nghĩa theo cụm",
+      hint: "Với các từ này, học bản dịch tự nhiên của cả cụm.",
+      examples: [
+        ["起来", ["dậy, lên", "bổ ngữ hướng"], "đứng dậy / thức dậy", "Ở đây, 来 nằm trong cụm chỉ động tác dậy lên."],
+        ["这样", ["này", "kiểu, cách"], "kiểu này / như vậy", "Trong “kiểu này”, 样 (kiểu) được dịch trước 这 (này)."],
+        ["那样", ["đó, kia", "kiểu, cách"], "kiểu đó / như thế", "Trong “kiểu đó”, 样 (kiểu) được dịch trước 那 (đó)."],
+      ],
+    },
+  ];
+  const wordByText = new Map(words.map(row => [row[1], row]));
+  const filters = byId("translation-filters");
+  const sections = byId("translation-groups");
+  const total = groups.reduce((count, group) => count + group.examples.length, 0);
+  const choices = [{id: "all", label: "Tất cả", count: total},
+    ...groups.map(group => ({id: group.id, label: group.label, count: group.examples.length}))];
+
+  for (const choice of choices) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.group = choice.id;
+    button.textContent = choice.label + " (" + choice.count + ")";
+    button.setAttribute("aria-pressed", String(choice.id === "all"));
+    filters.append(button);
+  }
+
+  for (const group of groups) {
+    const section = document.createElement("section");
+    section.className = "translation-group";
+    section.dataset.group = group.id;
+    const heading = document.createElement("h3");
+    heading.textContent = group.title;
+    const hint = document.createElement("p");
+    hint.textContent = group.hint;
+    const grid = document.createElement("div");
+    grid.className = "translation-grid";
+
+    for (const [term, glosses, meaning, note] of group.examples) {
+      const details = document.createElement("details");
+      details.className = "translation-example";
+      const summary = document.createElement("summary");
+      const word = document.createElement("span");
+      word.className = "han";
+      word.lang = "zh-Hans";
+      word.textContent = term;
+      const reading = document.createElement("span");
+      reading.className = "translation-reading";
+      reading.textContent = wordByText.get(term)[2];
+      summary.append(word, reading);
+      const answer = document.createElement("div");
+      answer.className = "translation-answer";
+      const breakdown = document.createElement("p");
+      for (const [index, character] of [...term].entries()) {
+        if (index > 0) breakdown.append(" + ");
+        const part = document.createElement("span");
+        part.className = "han";
+        part.lang = "zh-Hans";
+        part.textContent = character;
+        breakdown.append(part, " (" + glosses[index] + ")");
+      }
+      const translation = document.createElement("p");
+      const emphasis = document.createElement("strong");
+      emphasis.textContent = meaning;
+      translation.append(emphasis);
+      answer.append(breakdown, translation);
+      if (note) {
+        const explanation = document.createElement("p");
+        explanation.className = "extra";
+        explanation.textContent = note;
+        answer.append(explanation);
+      }
+      details.append(summary, answer);
+      grid.append(details);
+    }
+    section.append(heading, hint, grid);
+    sections.append(section);
+  }
+
+  filters.addEventListener("click", event => {
+    const button = event.target.closest("button[data-group]");
+    if (!button) return;
+    const groupId = button.dataset.group;
+    for (const choice of filters.children) {
+      choice.setAttribute("aria-pressed", String(choice === button));
+    }
+    for (const section of sections.children) {
+      section.hidden = groupId !== "all" && section.dataset.group !== groupId;
+    }
+  });
+}
+loadTranslationExamples();
 </script>
 </body>
 </html>
