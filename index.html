@@ -600,33 +600,24 @@ footer ul{padding-left:20px;margin:8px 0}
   [data-theme="dark"] #deck-position{background:var(--line)}
   [data-theme="dark"] #deck-position::-webkit-progress-bar{background:var(--line)}
 }
-/* Ôn cách ghép nghĩa */
-#translation-order{margin-bottom:25px}
-.translation-filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
-.translation-filters button{min-height:42px;font-size:13px}
-#translation-order .translation-filters [aria-pressed="true"]{
-  color:var(--accent-deep);background:var(--soft);border-color:var(--accent)
+/* Thứ tự ghép nghĩa */
+#lookup .translation-column{min-width:144px}
+#lookup .translation-meaning{margin-top:3px}
+.translation-tag{
+  display:inline-block;padding:2px 7px;border:1px solid var(--line);border-radius:6px;
+  color:var(--muted);font-size:11px;line-height:1.5;font-weight:600;white-space:nowrap
 }
-.translation-group+.translation-group{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
-.translation-group h3{color:var(--accent-deep)}
-.translation-group>p{margin:3px 0 9px;color:var(--muted);font-size:13px}
-.translation-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));align-items:start;gap:8px}
-.translation-example{min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--canvas)}
-.translation-example[open]{border-color:var(--accent);background:var(--paper)}
-.translation-example summary{
-  display:flex;align-items:center;gap:5px 10px;flex-wrap:wrap;min-height:46px;
-  padding:8px 12px;cursor:pointer;border-radius:9px;list-style:none
+.translation-tag[data-order="forward"],
+.translation-tag[data-order="reverse"]{
+  color:var(--accent-deep);background:var(--soft)
 }
-.translation-example summary::-webkit-details-marker{display:none}
-.translation-example summary:hover{background:var(--soft)}
-.translation-example summary::after{content:"+";margin-left:auto;color:var(--accent-deep);font-size:17px}
-.translation-example[open] summary::after{content:"−"}
-.translation-example summary .han{color:var(--ink);font-size:21px;font-weight:600}
-.translation-reading{color:var(--muted)}
-.translation-answer{border-top:1px solid var(--line);padding:10px 12px 12px}
-.translation-answer p+p{margin-top:4px}
-.translation-answer strong{color:var(--accent-deep)}
-@media print{#translation-order{display:none}}
+.translation-meaning{display:block;color:var(--muted);font-size:12px}
+#answer .translation-tag{margin-top:8px}
+#answer .translation-meaning{margin-top:3px}
+@media(max-width:760px){
+  #lookup .translation-column{grid-column:1/-1;grid-row:5;min-width:0;text-align:left}
+}
+@media print{#lookup .translation-column{display:none}}
 </style>
 </head>
 <body id="top">
@@ -637,7 +628,6 @@ footer ul{padding-left:20px;margin:8px 0}
     <nav aria-label="Trong trang từ vựng" class="page-nav">
       <a href="#levels">Cấp học</a>
       <a href="#cards">Thẻ ôn</a>
-      <a href="#translation-order">Luyện dịch</a>
       <a href="#lookup">Tra từ</a>
       <a href="#plan">Cách học</a>
     </nav>
@@ -736,18 +726,19 @@ footer ul{padding-left:20px;margin:8px 0}
       </div>
     </section>
   </div>
-  <section id="translation-order" class="panel" tabindex="-1" aria-labelledby="translation-title">
-    <h2 id="translation-title">Dịch xuôi và dịch ngược</h2>
-    <p>Nhìn chữ, thử ghép nghĩa rồi bấm vào từ để xem đáp án.</p>
-    <div id="translation-filters" class="translation-filters" role="group" aria-label="Nhóm từ luyện dịch"></div>
-    <div id="translation-groups"></div>
-  </section>
 <section id="lookup" class="panel" tabindex="-1" aria-labelledby="lookup-title">
 <h2 id="lookup-title">Bảng từ theo bộ thủ</h2>
 <p>Tra theo chữ Hán, pinyin hoặc nghĩa. Các bộ có nhiều từ hơn được xếp trước.</p>
 <div id="filters" aria-label="Bộ thủ nên bắt đầu"></div>
 <div class="toolbar">
 <label>Bộ thủ<select id="radical"></select></label>
+<label><span id="translation-filter-label">Thứ tự dịch</span><select id="translation-filter" aria-labelledby="translation-filter-label" aria-describedby="translation-help">
+  <option value="">Tất cả</option>
+  <option value="forward">Xuôi · trái sang phải</option>
+  <option value="reverse">Ngược · phải sang trái</option>
+  <option value="phrase">Theo cụm</option>
+  <option value="single">Một chữ</option>
+</select></label>
 <label class="wide">Tìm từ<input id="query" type="search" placeholder="Ví dụ 打电话, da dian hua, gọi điện" aria-describedby="search-help" autocomplete="off"></label>
 <button id="use-filter" class="primary" type="button">Ôn từ đang hiện</button>
 <button id="clear" type="button">Xóa bộ lọc</button>
@@ -756,10 +747,11 @@ footer ul{padding-left:20px;margin:8px 0}
 <label class="check"><input type="checkbox" id="search-scope"> Chỉ tìm trong cấp và bộ đang chọn</label>
 <span id="search-help" class="extra">Kết quả khớp nhất hiện trước.</span>
 </div>
+<p id="translation-help" class="extra">Xuôi/ngược tính theo nghĩa minh họa. Nhãn “Theo cụm” dùng khi nên nhớ cả từ hoặc chưa có nghĩa minh họa để xếp xuôi/ngược.</p>
 <p id="count" class="count" aria-live="polite"></p>
 <div class="table-wrap">
 <table aria-label="Từ vựng HSK 1 đến HSK 4 theo bộ thủ">
-<thead><tr><th scope="col">Cấp và số đề cương</th><th scope="col">Bộ chữ đầu</th><th scope="col">Từ</th><th scope="col">Pinyin</th><th scope="col">Nghĩa gợi nhớ</th><th scope="col">Bộ từng chữ</th></tr></thead>
+<thead><tr><th scope="col">Cấp và số đề cương</th><th scope="col">Bộ chữ đầu</th><th scope="col">Từ</th><th scope="col">Pinyin</th><th scope="col">Nghĩa gợi nhớ</th><th scope="col">Bộ từng chữ</th><th scope="col" class="translation-column">Thứ tự dịch</th></tr></thead>
 <tbody id="results"></tbody>
 </table>
 </div>
@@ -776,6 +768,700 @@ footer ul{padding-left:20px;margin:8px 0}
 "use strict";
 const {words, chars, radicals} = JSON.parse(document.getElementById("data").textContent);
 const byId = id => document.getElementById(id);
+const translationLabels = {
+  forward: "Xuôi →",
+  reverse: "Ngược ←",
+  phrase: "Theo cụm",
+  single: "Một chữ",
+};
+const translationExamples = {
+  forward: `不要 không muốn
+打电话 gọi điện thoại
+读书 đọc sách
+开车 lái xe
+没事 không có việc gì
+没有 không có
+起床 dậy khỏi giường
+请问 xin hỏi
+上班 đi làm
+上课 vào học
+上学 đi học
+生病 mắc bệnh
+睡觉 đi ngủ
+说话 nói chuyện
+听见 nghe thấy
+下班 tan làm
+下课 tan học
+下雨 đổ mưa
+一半 một nửa
+一些 một số
+做饭 nấu cơm
+不错 không tệ
+出国 ra nước ngoài
+出来 ra đây
+出门 ra khỏi nhà
+出去 ra ngoài
+从小 từ nhỏ
+打车 gọi xe
+打开 mở ra
+过来 qua đây
+过去 qua đó
+过年 đón Tết
+回来 về đây
+回去 về đó
+进来 vào đây
+进去 vào trong
+开学 bắt đầu năm học
+没意思 không thú vị
+跑步 chạy bộ
+上来 lên đây
+上去 lên đó
+上网 lên mạng
+跳舞 nhảy múa
+为什么 vì sao
+下来 xuống đây
+下去 xuống đó
+有时 có lúc
+有意思 có ý nghĩa
+走路 đi bộ
+看病 khám bệnh
+看见 nhìn thấy
+搬家 chuyển nhà
+半天 nửa ngày
+变成 biến thành
+不但 không những
+不久 không lâu
+不同 không giống
+不用 không cần dùng
+常见 thường gặp
+常用 thường dùng
+参加 tham gia
+出院 ra viện
+得分 được điểm
+得到 nhận được
+发烧 phát sốt
+放假 cho nghỉ
+放学 tan học
+感兴趣 cảm thấy hứng thú
+关机 tắt máy
+过节 ăn lễ
+好久 rất lâu
+见面 gặp mặt
+检票 kiểm vé
+开花 nở hoa
+开会 mở cuộc họp
+开机 bật máy
+来自 đến từ
+离开 rời đi
+留学 du học
+留学生 du học sinh
+难看 khó coi
+难听 khó nghe
+拍照 chụp ảnh
+请假 xin nghỉ
+请客 mời khách
+提高 nâng cao
+听说 nghe nói
+同意 đồng ý
+完成 hoàn thành
+晚点 trễ giờ
+忘记 quên mất
+为了 vì, để
+洗澡 tắm rửa
+休假 nghỉ phép
+有名 có tiếng
+有用 có ích
+遇到 gặp phải
+照相 chụp ảnh
+直到 mãi đến
+只能 chỉ có thể
+只是 chỉ là
+只要 chỉ cần
+只有 chỉ có
+住院 nằm viện
+做客 làm khách
+东北 đông bắc
+东南 đông nam
+西北 tây bắc
+西南 tây nam
+起飞 bắt đầu bay
+同事 đồng nghiệp
+外语 ngoại ngữ
+字典 từ điển
+收到 nhận được
+结婚 kết hôn
+可爱 đáng yêu
+分开 tách ra
+安排 sắp xếp
+按时 theo giờ
+按照 dựa theo
+办公 làm việc công
+办事 làm việc
+报名 báo danh
+便于 thuận tiện cho
+不必 không cần
+不便 không tiện
+不得不 không thể không
+不断 không ngừng
+不够 không đủ
+不管 bất kể
+不光 không chỉ
+不仅 không chỉ
+不论 bất luận
+不满 không hài lòng
+不如 không bằng
+并且 và còn
+参赛 dự thi
+查找 tra tìm
+产生 sinh ra
+超过 vượt quá
+成为 trở thành
+出差 đi công tác
+出现 xuất hiện
+出租 cho thuê
+从来 từ trước đến nay
+从中 từ trong đó
+从此 từ đó
+错过 bỏ lỡ
+达到 đạt đến
+打败 đánh bại
+打工 làm công
+打招呼 chào hỏi
+打折 giảm giá
+打针 tiêm thuốc
+到来 đến nơi
+道歉 nói lời xin lỗi
+登机 lên máy bay
+等到 đợi đến
+低于 thấp hơn
+点名 điểm danh
+点头 gật đầu
+堵车 tắc xe
+度假 đi nghỉ
+对于 đối với
+发出 phát ra
+发送 phát gửi
+反对 phản đối
+放松 thả lỏng
+分为 chia thành
+父母 cha mẹ
+父女 cha và con gái
+父子 cha và con trai
+负责 chịu trách nhiệm
+赶上 đuổi kịp
+高于 cao hơn
+共同 cùng nhau
+购物 mua đồ
+害羞 thấy xấu hổ
+换乘 đổi xe
+回复 trả lời
+回信 trả thư
+获得 giành được
+获奖 đoạt giải
+加班 làm thêm giờ
+加快 làm nhanh hơn
+加入 thêm vào
+加上 cộng thêm
+加油 đổ xăng
+减轻 làm nhẹ bớt
+减少 giảm bớt
+降价 hạ giá
+降温 hạ nhiệt
+叫作 gọi là
+接着 tiếp theo
+节约 tiết kiệm
+结账 thanh toán hóa đơn
+进入 đi vào
+进行 tiến hành
+举例 nêu ví dụ
+聚餐 tụ họp ăn uống
+聚会 tụ họp
+开玩笑 nói đùa
+理发 làm tóc
+例如 ví dụ như
+留下 để lại
+路过 đi ngang qua
+免费 miễn phí
+面对 đối mặt
+面试 phỏng vấn
+能否 có thể hay không
+能够 có thể
+排队 xếp hàng
+起到 phát huy
+签证 ký thị thực
+前后 trước sau
+取得 đạt được
+缺少 thiếu
+入学 nhập học
+入住 vào ở
+散步 đi dạo
+扫码 quét mã
+申请 xin cấp
+上门 đến tận nhà
+少见 ít gặp
+使用 sử dụng
+收费 thu phí
+收入 thu vào
+受伤 bị thương
+顺便 nhân tiện
+抬头 ngẩng đầu
+提前 đưa lên trước
+提出 nêu ra
+提到 nhắc đến
+提供 cung cấp
+填写 điền vào
+停车 dừng xe
+通过 đi qua
+无法 không có cách
+无论 bất luận
+下降 đi xuống
+演唱 biểu diễn ca hát
+演出 biểu diễn
+养成 hình thành
+引起 gây nên
+赢得 giành được
+应聘 ứng tuyển
+用来 dùng để
+用于 dùng cho
+有趣 có thú vị
+有效 có hiệu quả
+远离 tránh xa
+再次 lại một lần nữa
+再说 nói tiếp
+暂停 tạm dừng
+增加 tăng thêm
+增长 tăng trưởng
+着火 bắt lửa
+整理 sắp xếp
+正好 vừa đúng
+支付 chi trả
+只好 đành phải
+指出 chỉ ra
+至少 ít nhất
+重视 coi trọng
+转发 chuyển tiếp
+准时 đúng giờ
+自习 tự ôn
+自信 tự tin
+自学 tự học
+左右 trái phải
+做梦 nằm mơ
+会员 hội viên
+分数 điểm số
+京剧 kinh kịch
+内心 trong lòng
+演员 diễn viên
+意见 ý kiến
+语法 ngữ pháp
+院长 viện trưởng
+植物 thực vật
+安静 yên tĩnh
+安全 an toàn
+大小 lớn nhỏ
+各地 các nơi
+各个 từng cái
+各位 các vị
+各种 các loại
+更加 càng thêm
+工人 công nhân
+合格 đạt chuẩn
+护照 hộ chiếu
+紧张 căng thẳng
+经验 kinh nghiệm
+警察 cảnh sát
+可惜 đáng tiếc
+联系 liên hệ
+全都 toàn bộ đều
+全身 toàn thân
+同时 đồng thời
+同样 cùng một kiểu
+完全 hoàn toàn
+文件 văn kiện
+正式 chính thức
+总结 tổng kết`,
+  reverse: `大学生 sinh viên đại học
+电脑 máy tính điện tử
+电影 phim điện ảnh
+电影院 rạp chiếu phim
+房间 gian phòng
+飞机 máy bay
+汉语 tiếng Hán
+汉字 chữ Hán
+火车 xe lửa
+鸡蛋 trứng gà
+家人 người nhà
+今年 năm nay
+今天 hôm nay
+米饭 cơm gạo
+面条儿 sợi mì
+明年 năm sau
+明天 ngày mai
+那边 bên kia
+那里 chỗ đó
+那儿 chỗ đó
+男朋友 bạn trai
+牛奶 sữa bò
+女朋友 bạn gái
+女士 quý bà
+去年 năm ngoái
+手机 điện thoại cầm tay
+书店 hiệu sách
+同学 bạn học
+外边 bên ngoài
+晚饭 cơm tối
+午饭 cơm trưa
+小学生 học sinh tiểu học
+早饭 cơm sáng
+这边 bên này
+这里 chỗ này
+这儿 chỗ này
+中文 tiếng Trung
+中学生 học sinh trung học
+车站 trạm xe
+地铁 đường sắt ngầm
+饭馆 quán ăn
+公交车 xe buýt công cộng
+红茶 trà đỏ
+后面 phía sau
+机场 sân bay
+机票 vé máy bay
+教室 phòng học
+酒店 khách sạn
+篮球 bóng rổ
+里面 bên trong
+路上 trên đường
+绿茶 trà xanh
+门票 vé vào cửa
+那样 kiểu đó
+奶茶 trà sữa
+男孩儿 bé trai
+女孩儿 bé gái
+旁边 bên cạnh
+前面 phía trước
+商场 trung tâm mua sắm
+上面 phía trên
+手表 đồng hồ đeo tay
+书包 cặp sách
+外国 nước ngoài
+外面 bên ngoài
+网上 trên mạng
+下面 phía dưới
+小孩儿 trẻ nhỏ
+小时候 lúc còn nhỏ
+药店 hiệu thuốc
+右边 bên phải
+这样 kiểu này
+足球 bóng đá
+左边 bên trái
+白色 màu trắng
+黑色 màu đen
+红色 màu đỏ
+绿色 màu xanh lá
+洗手间 phòng rửa tay
+电视 máy truyền hình
+办公室 văn phòng làm việc
+北方 phương bắc
+笔记本 sổ ghi chép
+冰箱 tủ lạnh
+病人 người bệnh
+菜单 thực đơn
+草地 bãi cỏ
+春天 mùa xuân
+词典 từ điển
+大衣 áo khoác dài
+蛋糕 bánh trứng
+地点 điểm địa lý
+电梯 thang máy
+电子书 sách điện tử
+东方 phương đông
+冬天 mùa đông
+动物园 vườn động vật
+短裤 quần ngắn
+耳机 tai nghe
+方便面 mì ăn liền
+工作日 ngày làm việc
+高铁 đường sắt cao tốc
+黑板 bảng đen
+后年 năm kia về sau
+后天 ngày kia
+花园 vườn hoa
+黄色 màu vàng
+假期 kỳ nghỉ
+节日 ngày lễ
+课本 sách giáo khoa
+课文 bài khóa
+矿泉水 nước khoáng
+老人 người già
+路边 ven đường
+路口 ngã đường
+面前 trước mặt
+名单 danh sách tên
+男人 đàn ông
+男生 học sinh nam
+南方 phương nam
+难题 đề khó
+女人 người phụ nữ
+女生 học sinh nữ
+前年 năm kia về trước
+前天 hôm kia
+秋天 mùa thu
+球场 sân bóng
+上衣 áo mặc thân trên
+身边 bên mình
+身高 chiều cao cơ thể
+头发 tóc trên đầu
+体育馆 nhà thi đấu thể thao
+外地 nơi khác
+晚会 buổi liên hoan tối
+网站 trang web
+卫生间 phòng vệ sinh
+西方 phương tây
+洗衣机 máy giặt quần áo
+夏天 mùa hè
+相机 máy ảnh
+校园 khuôn viên trường
+校长 người đứng đầu trường
+心里 trong lòng
+新年 năm mới
+新闻 tin mới
+信用卡 thẻ tín dụng
+学期 học kỳ
+牙刷 bàn chải đánh răng
+银行卡 thẻ ngân hàng
+邮箱 hộp thư
+游客 khách du lịch
+羽毛球 cầu lông
+雨衣 áo mưa
+运动会 hội thi thể thao
+运动员 người thi đấu thể thao
+自行车 xe đạp
+周末 cuối tuần
+迟到 đến muộn
+安检 kiểm tra an ninh
+白酒 rượu trắng
+北部 vùng phía bắc
+笔试 thi viết
+毕业生 sinh viên tốt nghiệp
+餐厅 phòng ăn
+操场 sân tập
+茶叶 lá trà
+车速 tốc độ xe
+车位 chỗ đỗ xe
+乘客 hành khách
+厨房 nhà bếp
+厨师 đầu bếp
+打印机 máy in
+大赛 cuộc thi lớn
+大厅 sảnh lớn
+袋子 cái túi
+当时 thời điểm đó
+导游 hướng dẫn viên du lịch
+低价 giá thấp
+低温 nhiệt độ thấp
+电视剧 phim truyền hình
+东部 vùng phía đông
+动车 tàu động lực
+读者 người đọc
+短信 tin nhắn ngắn
+队员 thành viên đội
+队长 đội trưởng
+房租 tiền thuê nhà
+歌声 tiếng hát
+歌手 ca sĩ
+高价 giá cao
+高考 kỳ thi đại học
+高温 nhiệt độ cao
+工资 tiền công
+公路 đường bộ
+果汁 nước ép trái cây
+寒假 kỳ nghỉ đông
+航班 chuyến bay
+话剧 kịch nói
+加油站 trạm đổ xăng
+家乡 quê nhà
+家长 phụ huynh
+假日 ngày nghỉ
+奖金 tiền thưởng
+奖学金 tiền học bổng
+交警 cảnh sát giao thông
+郊区 vùng ngoại ô
+街道 đường phố
+景点 điểm tham quan
+景区 khu danh thắng
+景色 phong cảnh
+剧院 nhà hát
+客厅 phòng khách
+口语 tiếng nói
+快餐 đồ ăn nhanh
+快递 chuyển phát nhanh
+快速 tốc độ nhanh
+老家 quê cũ
+零花钱 tiền tiêu vặt
+零食 đồ ăn vặt
+零下 dưới không độ
+旅馆 nhà trọ
+旅客 khách du lịch
+毛衣 áo len
+美景 cảnh đẹp
+美食 món ăn ngon
+密码 mật mã
+目标 mục tiêu
+目的地 điểm đến
+目前 trước mắt
+南部 vùng phía nam
+内容 nội dung
+年底 cuối năm
+年龄 độ tuổi
+农村 làng nông thôn
+排球 bóng chuyền
+皮鞋 giày da
+乒乓球 bóng bàn
+葡萄酒 rượu nho
+普通话 tiếng phổ thông
+期末 cuối kỳ
+期中 giữa kỳ
+其中 trong đó
+气温 nhiệt độ không khí
+汽水 nước có ga
+前方 phía trước
+球队 đội bóng
+球迷 người mê bóng
+人数 số người
+人员 nhân viên
+日记 nhật ký
+入口 lối vào
+身份证 giấy căn cước
+时间表 bảng thời gian
+食品 đồ ăn
+食堂 nhà ăn
+食物 đồ ăn
+市区 khu nội thành
+试题 câu hỏi thi
+售票员 nhân viên bán vé
+暑假 kỳ nghỉ hè
+树林 rừng cây
+说明书 sách hướng dẫn
+酸奶 sữa chua
+体温 nhiệt độ cơ thể
+体重 trọng lượng cơ thể
+听力 khả năng nghe
+听众 người nghe
+停车场 bãi đỗ xe
+童年 tuổi thơ
+头痛 đau đầu
+外套 áo khoác ngoài
+晚餐 bữa tối
+网页 trang web
+网友 bạn qua mạng
+网址 địa chỉ web
+午餐 bữa trưa
+西部 vùng phía tây
+鲜花 hoa tươi
+线上 trên mạng
+线下 ngoài đời, trực tiếp
+小吃 món ăn nhẹ
+小组 nhóm nhỏ
+笑话 chuyện cười
+心情 tâm trạng
+学费 học phí
+学院 học viện
+牙膏 kem đánh răng
+研究生 học viên sau đại học
+眼镜 kính mắt
+眼前 trước mắt
+阳光 ánh nắng
+钥匙 chìa khóa
+夜晚 đêm tối
+月饼 bánh trung thu
+早餐 bữa sáng
+证件 giấy tờ chứng nhận
+之后 sau đó
+之间 ở giữa
+之前 trước đó
+之中 trong đó
+纸巾 khăn giấy
+中餐 món Trung Quốc
+中年 tuổi trung niên
+重点 điểm quan trọng
+作家 nhà văn
+出口 lối ra
+背包 túi đeo lưng
+出行 đi ra ngoài
+网购 mua hàng qua mạng
+外出 ra ngoài
+相同 giống nhau
+相反 ngược nhau
+房东 chủ nhà
+做法 cách làm
+电动车 xe chạy điện
+大熊猫 gấu trúc lớn
+名人 người nổi tiếng
+小朋友 bạn nhỏ
+空调 máy điều hòa không khí
+外卖 đồ mang đi
+误会 hiểu lầm
+好处 điểm tốt
+坏处 điểm xấu
+节假日 ngày lễ và ngày nghỉ
+客人 người khách
+邻居 người sống bên cạnh
+年级 khối lớp
+数字 chữ số
+少数 số ít
+中午 giữa trưa`,
+};
+const translationNotes = {
+  机场: "机 (máy bay) + 场 (sân, bãi)",
+  机票: "机 (máy bay) + 票 (vé)",
+  过来: "过 (qua) + 来 (về phía người nói)",
+  进来: "进 (vào) + 来 (về phía người nói)",
+  上来: "上 (lên) + 来 (về phía người nói)",
+  下来: "下 (xuống) + 来 (về phía người nói)",
+  出来: "出 (ra) + 来 (về phía người nói)",
+  回来: "回 (về) + 来 (về phía người nói)",
+  起来: "起 (dậy, lên) + 来 (bổ ngữ hướng). Nghĩa cả cụm: đứng dậy hoặc thức dậy.",
+  这样: "这 (này) + 样 (kiểu). Với nghĩa “như vậy”, có thể học theo cụm.",
+  那样: "那 (đó, kia) + 样 (kiểu). Với nghĩa “như thế”, có thể học theo cụm.",
+};
+const translationByWord = new Map();
+for (const [order, examples] of Object.entries(translationExamples)) {
+  for (const line of examples.split("\n")) {
+    const separator = line.indexOf(" ");
+    const word = line.slice(0, separator);
+    const example = line.slice(separator + 1);
+    translationByWord.set(word, {order, example});
+  }
+}
+const singleTranslation = {order: "single"};
+const phraseTranslation = {order: "phrase"};
+const pastTranslation = {order: "phrase", example: "trước đây / quá khứ"};
+function translationFor(row) {
+  if (row[1].length === 1) return singleTranslation;
+  if (row[0] === 660) return pastTranslation; // 过去, danh từ ở HSK 3
+  return translationByWord.get(row[1]) ?? phraseTranslation;
+}
+function appendTranslation(container, row, includeNotes = false) {
+  const {order, example} = translationFor(row);
+  const tag = document.createElement("span");
+  tag.className = "translation-tag";
+  tag.dataset.order = order;
+  tag.textContent = translationLabels[order];
+  container.append(tag);
+  if (example && example !== row[4]) {
+    const meaning = document.createElement("span");
+    meaning.className = "translation-meaning";
+    meaning.textContent = example;
+    container.append(meaning);
+  }
+  const note = includeNotes && translationNotes[row[1]];
+  if (note) {
+    const detail = document.createElement("span");
+    detail.className = "translation-meaning";
+    detail.textContent = note;
+    container.append(detail);
+  }
+}
+
 const initial = row => chars[row[1][0]][0];
 function countInitials(rows) {
   const counts = new Map();
@@ -894,6 +1580,7 @@ function loadScope() {
 let filtered=[];
 const queryInput=byId("query");
 const searchScope=byId("search-scope");
+const translationFilter=byId("translation-filter");
 function applySearchFilters(){
   if (queryInput.value.trim()) searchScope.checked=true;
   renderTable();
@@ -902,6 +1589,7 @@ function renderTable(){
   const raw=queryInput.value.trim();
   const globalSearch=!!raw && !searchScope.checked;
   const activeRadical=globalSearch ? "" : pick.value;
+  const activeOrder=translationFilter.value;
   for (const shortcut of byId("filters").children) {
     shortcut.setAttribute("aria-pressed", String(shortcut.dataset.radical===activeRadical));
   }
@@ -910,6 +1598,7 @@ function renderTable(){
   const scores=new Map();
   filtered=pool.filter(row=>{
     if (activeRadical && !groupsByWord.get(row[0]).has(Number(activeRadical))) return false;
+    if (activeOrder && translationFor(row).order !== activeOrder) return false;
     if (!query) return true;
     const score=searchRank(row,query);
     if (!Number.isFinite(score)) return false;
@@ -941,12 +1630,17 @@ function renderTable(){
       if(i===2||i===5){td.className=(i===2?"word":"parts")+" han";td.lang="zh-Hans";}
       tr.append(td);
     }
+    const translation = document.createElement("td");
+    translation.className = "translation-column";
+    appendTranslation(translation, row);
+    tr.append(translation);
     fragment.append(tr);
   }
   if(!filtered.length){
     const tr=document.createElement("tr"),td=document.createElement("td");
-    tr.className="empty";td.colSpan=6;
-    td.textContent=globalSearch ? "Không tìm thấy từ. Thử nhập chữ Hán, pinyin hoặc nghĩa khác." : "Không có từ phù hợp với bộ lọc hiện tại.";
+    tr.className="empty";td.colSpan=7;
+    td.textContent=activeOrder ? "Không có từ khớp với tìm kiếm và bộ lọc thứ tự dịch." :
+      globalSearch ? "Không tìm thấy từ. Thử nhập chữ Hán, pinyin hoặc nghĩa khác." : "Không có từ phù hợp với bộ lọc hiện tại.";
     if(raw && !globalSearch){
       const retry=document.createElement("button");
       retry.type="button";
@@ -964,7 +1658,8 @@ pick.addEventListener("change",applySearchFilters);
 queryInput.addEventListener("input",event=>{if(!event.isComposing) renderTable();});
 queryInput.addEventListener("compositionend",renderTable);
 searchScope.addEventListener("change",renderTable);
-byId("clear").addEventListener("click",()=>{pick.value="";queryInput.value="";searchScope.checked=false;renderTable();queryInput.focus();});
+translationFilter.addEventListener("change",renderTable);
+byId("clear").addEventListener("click",()=>{pick.value="";queryInput.value="";searchScope.checked=false;translationFilter.value="";renderTable();queryInput.focus();});
 let starred=new Set();
 const saveKey="hsk1_radicals_review_v1";
 try {
@@ -1022,6 +1717,7 @@ function renderCard(){
   reading.textContent=reverse?row[1]+" · "+row[2]:row[2];
   detail.textContent=(reverse?"Bộ chữ đầu: "+label(initial(row)):row[4]);
   answer.append(reading,detail);
+  appendTranslation(answer, row, true);
 }
 lesson.addEventListener("change",resetDeck);
 byId("direction").addEventListener("change",()=>{faceUp=false;renderCard();});
@@ -1059,126 +1755,6 @@ function changeLevel(){
 gradeChoices.addEventListener("change",changeLevel);
 combined.addEventListener("change",changeLevel);
 loadScope();
-
-function loadTranslationExamples() {
-  const groups = [
-    {
-      id: "forward",
-      label: "Dịch xuôi",
-      title: "Dịch xuôi · Trái → Phải",
-      hint: "Khi diễn tả chuyển động về phía người nói, dịch động tác trước rồi thêm “đây”.",
-      examples: [
-        ["过来", ["qua", "đây"], "qua đây"],
-        ["进来", ["vào", "đây"], "vào đây"],
-        ["上来", ["lên", "đây"], "lên đây"],
-        ["下来", ["xuống", "đây"], "xuống đây"],
-        ["出来", ["ra", "đây"], "ra đây"],
-        ["回来", ["về, quay lại", "đây"], "về đây / quay lại"],
-      ],
-    },
-    {
-      id: "reverse",
-      label: "Dịch ngược",
-      title: "Dịch ngược · Phải → Trái",
-      hint: "Khi dịch, đưa danh từ chính lên trước phần bổ nghĩa. Chữ 机 ở đầu gợi nghĩa “máy bay”.",
-      examples: [
-        ["机场", ["máy bay", "sân, bãi"], "sân bay"],
-        ["机票", ["máy bay", "vé"], "vé máy bay"],
-      ],
-    },
-    {
-      id: "phrase",
-      label: "Theo cụm",
-      title: "Học nghĩa theo cụm",
-      hint: "Với các từ này, học bản dịch tự nhiên của cả cụm.",
-      examples: [
-        ["起来", ["dậy, lên", "bổ ngữ hướng"], "đứng dậy / thức dậy", "Ở đây, 来 nằm trong cụm chỉ động tác dậy lên."],
-        ["这样", ["này", "kiểu, cách"], "kiểu này / như vậy", "Trong “kiểu này”, 样 (kiểu) được dịch trước 这 (này)."],
-        ["那样", ["đó, kia", "kiểu, cách"], "kiểu đó / như thế", "Trong “kiểu đó”, 样 (kiểu) được dịch trước 那 (đó)."],
-      ],
-    },
-  ];
-  const wordByText = new Map(words.map(row => [row[1], row]));
-  const filters = byId("translation-filters");
-  const sections = byId("translation-groups");
-  const total = groups.reduce((count, group) => count + group.examples.length, 0);
-  const choices = [{id: "all", label: "Tất cả", count: total},
-    ...groups.map(group => ({id: group.id, label: group.label, count: group.examples.length}))];
-
-  for (const choice of choices) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.dataset.group = choice.id;
-    button.textContent = choice.label + " (" + choice.count + ")";
-    button.setAttribute("aria-pressed", String(choice.id === "all"));
-    filters.append(button);
-  }
-
-  for (const group of groups) {
-    const section = document.createElement("section");
-    section.className = "translation-group";
-    section.dataset.group = group.id;
-    const heading = document.createElement("h3");
-    heading.textContent = group.title;
-    const hint = document.createElement("p");
-    hint.textContent = group.hint;
-    const grid = document.createElement("div");
-    grid.className = "translation-grid";
-
-    for (const [term, glosses, meaning, note] of group.examples) {
-      const details = document.createElement("details");
-      details.className = "translation-example";
-      const summary = document.createElement("summary");
-      const word = document.createElement("span");
-      word.className = "han";
-      word.lang = "zh-Hans";
-      word.textContent = term;
-      const reading = document.createElement("span");
-      reading.className = "translation-reading";
-      reading.textContent = wordByText.get(term)[2];
-      summary.append(word, reading);
-      const answer = document.createElement("div");
-      answer.className = "translation-answer";
-      const breakdown = document.createElement("p");
-      for (const [index, character] of [...term].entries()) {
-        if (index > 0) breakdown.append(" + ");
-        const part = document.createElement("span");
-        part.className = "han";
-        part.lang = "zh-Hans";
-        part.textContent = character;
-        breakdown.append(part, " (" + glosses[index] + ")");
-      }
-      const translation = document.createElement("p");
-      const emphasis = document.createElement("strong");
-      emphasis.textContent = meaning;
-      translation.append(emphasis);
-      answer.append(breakdown, translation);
-      if (note) {
-        const explanation = document.createElement("p");
-        explanation.className = "extra";
-        explanation.textContent = note;
-        answer.append(explanation);
-      }
-      details.append(summary, answer);
-      grid.append(details);
-    }
-    section.append(heading, hint, grid);
-    sections.append(section);
-  }
-
-  filters.addEventListener("click", event => {
-    const button = event.target.closest("button[data-group]");
-    if (!button) return;
-    const groupId = button.dataset.group;
-    for (const choice of filters.children) {
-      choice.setAttribute("aria-pressed", String(choice === button));
-    }
-    for (const section of sections.children) {
-      section.hidden = groupId !== "all" && section.dataset.group !== groupId;
-    }
-  });
-}
-loadTranslationExamples();
 </script>
 </body>
 </html>
