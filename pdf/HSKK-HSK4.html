@@ -1,4 +1,48 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HSKK trung cấp · HSK 4 | 48 câu luyện nói</title><style>*{box-sizing:border-box}
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HSKK trung cấp · HSK 4 | 48 câu luyện nói</title>
+<script>
+(() => {
+  const key = "hsk-theme";
+  const root = document.documentElement;
+  const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+  let preference;
+  let toggle;
+  try {
+    preference = localStorage.getItem(key);
+  } catch {}
+
+  function applyTheme() {
+    const theme = preference === "light" || preference === "dark"
+      ? preference
+      : systemTheme.matches ? "dark" : "light";
+    root.dataset.theme = theme;
+    if (toggle) {
+      toggle.setAttribute("aria-pressed", String(theme === "dark"));
+      toggle.title = theme === "dark" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối";
+    }
+  }
+
+  applyTheme();
+  systemTheme.addEventListener("change", applyTheme);
+  window.addEventListener("storage", event => {
+    if (event.key === key || event.key === null) {
+      preference = event.newValue;
+      applyTheme();
+    }
+  });
+  document.addEventListener("DOMContentLoaded", () => {
+    toggle = document.getElementById("theme-toggle");
+    applyTheme();
+    toggle.addEventListener("click", () => {
+      preference = root.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      try {
+        localStorage.setItem(key, preference);
+      } catch {}
+    });
+    toggle.hidden = false;
+  });
+})();
+</script><style>*{box-sizing:border-box}
 body{margin:0;background:#e4edeb;color:#1b353e;font:15px/1.4 "Segoe UI","Microsoft YaHei",sans-serif}
 main{display:block}
 :root{--c:#07665e;--b:#b44b21;--l:#d6e2df;--q:#e8f4ef}
@@ -506,6 +550,62 @@ button:disabled{opacity:.48;cursor:default}
 }
 
 }
+@media screen {
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --canvas:#171310;--paper:#221c19;--ink:#f3e8df;--muted:#c7b6aa;
+    --accent:#f1a08e;--accent-deep:#ffc1ae;--soft:#422c26;--line:#4f3e35;
+    --surface:#2b231f;--inset:#322721;--control-line:#71564a;
+    --solid:#963b34;--solid-hover:#a6453c;
+  }
+
+  .topline{grid-template-columns:auto 1fr auto auto}
+  .theme-toggle{
+    display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;
+    color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;
+  }
+  .theme-toggle span::before{content:"☾";font:24px/1 "Segoe UI Symbol",sans-serif}
+  .theme-toggle[aria-pressed="true"] span::before{content:"☼"}
+  .theme-toggle:hover:enabled{background:var(--soft);color:var(--accent-deep)}
+  @media(max-width:850px){
+    .topline{grid-template-columns:1fr auto auto}
+    .theme-toggle{grid-column:3;grid-row:1}
+  }
+  @media(max-width:400px){
+    .topline{column-gap:7px}
+    .topline .site-nav{gap:0}
+    .site-nav a span[aria-hidden="true"]{display:none}
+  }
+  @media(max-width:360px){
+    .topline{grid-template-columns:1fr auto;row-gap:4px}
+    .topline .site-nav{grid-column:1/-1;grid-row:2;justify-self:start}
+    .topline .page-nav{grid-row:3}
+    .theme-toggle{grid-column:2}
+  }
+
+  [data-theme="dark"] .brand-mark,
+  [data-theme="dark"] .primary{
+    color:#fff;background:var(--solid);border-color:var(--solid);
+  }
+  [data-theme="dark"] .primary:hover,
+  [data-theme="dark"] .primary:hover:enabled{
+    color:#fff;background:var(--solid-hover);border-color:var(--solid-hover);
+  }
+  [data-theme="dark"] :is(button,select,input[type="search"],.action):not(.primary),
+  [data-theme="dark"] .hero-art{border-color:var(--control-line)}
+  :root[data-theme="dark"]{--b:var(--accent-deep);--q:var(--surface)}
+  [data-theme="dark"] .question{
+    background:var(--surface);border-color:var(--control-line);
+    box-shadow:inset 0 0 0 4px var(--inset);
+  }
+  [data-theme="dark"] .timer-pane,
+  [data-theme="dark"] .page .warm{background:var(--surface)}
+  [data-theme="dark"] .page .py{color:var(--accent-deep)}
+  [data-theme="dark"] .page .side b{color:var(--ink)}
+  [data-theme="dark"] .page .tag{background:var(--solid);color:#fff}
+  [data-theme="dark"] .timer-progress{background:var(--line)}
+  [data-theme="dark"] .timer-progress::-webkit-progress-bar{background:var(--line)}
+}
 </style>
 <body id="top">
 <a class="skip screen" href="#draw">Đến phần luyện nói</a>
@@ -519,6 +619,9 @@ button:disabled{opacity:.48;cursor:default}
       <a href="../index.html">Từ vựng <span aria-hidden="true">↗</span></a>
       <a href="#top" aria-current="page">Luyện nói</a>
     </nav>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Chế độ tối" aria-pressed="false" hidden>
+      <span aria-hidden="true"></span>
+    </button>
   </div>
 </header>
 <main>

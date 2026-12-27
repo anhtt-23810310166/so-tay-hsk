@@ -5,6 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="2.000 mục từ HSK 1 đến HSK 4 theo bộ thủ, kèm thẻ tự kiểm tra và lịch ôn.">
 <title>HSK 1–4 theo bộ thủ</title>
+<script>
+(() => {
+  const key = "hsk-theme";
+  const root = document.documentElement;
+  const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+  let preference;
+  let toggle;
+  try {
+    preference = localStorage.getItem(key);
+  } catch {}
+
+  function applyTheme() {
+    const theme = preference === "light" || preference === "dark"
+      ? preference
+      : systemTheme.matches ? "dark" : "light";
+    root.dataset.theme = theme;
+    if (toggle) {
+      toggle.setAttribute("aria-pressed", String(theme === "dark"));
+      toggle.title = theme === "dark" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối";
+    }
+  }
+
+  applyTheme();
+  systemTheme.addEventListener("change", applyTheme);
+  window.addEventListener("storage", event => {
+    if (event.key === key || event.key === null) {
+      preference = event.newValue;
+      applyTheme();
+    }
+  });
+  document.addEventListener("DOMContentLoaded", () => {
+    toggle = document.getElementById("theme-toggle");
+    applyTheme();
+    toggle.addEventListener("click", () => {
+      preference = root.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      try {
+        localStorage.setItem(key, preference);
+      } catch {}
+    });
+    toggle.hidden = false;
+  });
+})();
+</script>
 <!-- Font licenses
 Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro),
 
@@ -490,6 +534,72 @@ footer ul{padding-left:20px;margin:8px 0}
 .quick-review button{font-size:12px}
 #filters button[aria-pressed="true"]{background:var(--soft);border-color:#b96d5f;color:var(--accent-deep)}
 @media(max-width:550px){.scope-controls .go-study{margin-left:auto}.card-position{align-items:flex-start;flex-direction:column}.card-position #deck-position{width:100%}}
+@media screen {
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --canvas:#171310;--paper:#221c19;--ink:#f3e8df;--muted:#c7b6aa;
+    --accent:#f1a08e;--accent-deep:#ffc1ae;--soft:#422c26;--line:#4f3e35;
+    --surface:#2b231f;--inset:#322721;--control-line:#71564a;
+    --solid:#963b34;--solid-hover:#a6453c;
+  }
+
+  .topline{grid-template-columns:auto 1fr auto auto}
+  .theme-toggle{
+    display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;
+    color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;
+  }
+  .theme-toggle span::before{content:"☾";font:24px/1 "Segoe UI Symbol",sans-serif}
+  .theme-toggle[aria-pressed="true"] span::before{content:"☼"}
+  .theme-toggle:hover:enabled{background:var(--soft);color:var(--accent-deep)}
+  @media(max-width:850px){
+    .topline{grid-template-columns:1fr auto auto}
+    .theme-toggle{grid-column:3;grid-row:1}
+  }
+  @media(max-width:400px){
+    .topline{column-gap:7px}
+    .topline .site-nav{gap:0}
+    .site-nav a span[aria-hidden="true"]{display:none}
+  }
+  @media(max-width:360px){
+    .topline{grid-template-columns:1fr auto;row-gap:4px}
+    .topline .site-nav{grid-column:1/-1;grid-row:2;justify-self:start}
+    .topline .page-nav{grid-row:3}
+    .theme-toggle{grid-column:2}
+  }
+
+  [data-theme="dark"] .brand-mark,
+  [data-theme="dark"] .primary{
+    color:#fff;background:var(--solid);border-color:var(--solid);
+  }
+  [data-theme="dark"] .primary:hover,
+  [data-theme="dark"] .primary:hover:enabled{
+    color:#fff;background:var(--solid-hover);border-color:var(--solid-hover);
+  }
+  [data-theme="dark"] :is(button,select,input[type="search"],.action):not(.primary),
+  [data-theme="dark"] .hero-art{border-color:var(--control-line)}
+  [data-theme="dark"] .hero-art figcaption{background:var(--inset);color:var(--muted)}
+  [data-theme="dark"] .level-tile{background:var(--surface)}
+  [data-theme="dark"] .level-tile>span:last-child{color:var(--muted)}
+  [data-theme="dark"] .level-choice input:checked+.level-tile{
+    background:var(--soft);border-color:var(--accent);color:var(--accent-deep);
+  }
+  [data-theme="dark"] button.card{
+    background:var(--surface);box-shadow:inset 0 0 0 5px var(--inset);
+  }
+  [data-theme="dark"] button.card:hover:enabled{background:var(--soft);border-color:var(--accent)}
+  [data-theme="dark"] #filters button{background:var(--surface);color:var(--ink)}
+  [data-theme="dark"] #filters button:hover:enabled,
+  [data-theme="dark"] #filters button[aria-pressed="true"]{
+    background:var(--soft);color:var(--accent-deep);border-color:var(--accent);
+  }
+  [data-theme="dark"] th{background:var(--inset);color:var(--ink)}
+  [data-theme="dark"] td{border-color:var(--line)}
+  [data-theme="dark"] tbody tr:nth-child(even){background:var(--surface)}
+  [data-theme="dark"] td.parts{color:var(--accent-deep)}
+  [data-theme="dark"] .note{background:var(--surface);border-color:var(--accent);color:var(--ink)}
+  [data-theme="dark"] #deck-position{background:var(--line)}
+  [data-theme="dark"] #deck-position::-webkit-progress-bar{background:var(--line)}
+}
 </style>
 </head>
 <body id="top">
@@ -507,6 +617,9 @@ footer ul{padding-left:20px;margin:8px 0}
       <a href="#top" aria-current="page">Từ vựng</a>
       <a href="./pdf/HSKK-HSK4.html">Luyện nói <span aria-hidden="true">↗</span></a>
     </nav>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Chế độ tối" aria-pressed="false" hidden>
+      <span aria-hidden="true"></span>
+    </button>
   </div>
 </header>
 <main class="wrap">
