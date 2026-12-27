@@ -618,6 +618,20 @@ footer ul{padding-left:20px;margin:8px 0}
   #lookup .translation-column{grid-column:1/-1;grid-row:5;min-width:0;text-align:left}
 }
 @media print{#lookup .translation-column{display:none}}
+/* Dấu chọn trong danh sách, tách biệt với trạng thái rê chuột. */
+.toolbar select option:checked{font-weight:700}
+@supports (appearance:base-select) and selector(select::picker(select)){
+  .toolbar select,.toolbar select::picker(select){appearance:base-select}
+  .toolbar select::picker(select){
+    max-height:min(24rem,52dvh);overflow:auto;padding:4px;
+    background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:9px
+  }
+  .toolbar select option{font-weight:400;padding:7px 9px;min-height:34px;border-radius:5px}
+  .toolbar select option:checked{font-weight:700;background:var(--soft);color:var(--accent-deep)}
+  .toolbar select option:hover:not(:checked){background:var(--canvas)}
+  .toolbar select option:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .toolbar select option::checkmark{order:1;margin-inline-start:auto}
+}
 </style>
 </head>
 <body id="top">
@@ -1526,6 +1540,19 @@ for (const [id,word] of words){
 }
 const pick = byId("radical");
 const lesson = byId("lesson");
+const nativeOptionMarkers = CSS.supports("appearance:base-select") && CSS.supports("selector(select::picker(select))")
+  ? null
+  : new WeakMap();
+
+function markSelectedOption(select) {
+  if (!nativeOptionMarkers) return;
+  const selected = select.selectedOptions[0];
+  const previous = nativeOptionMarkers.get(select);
+  if (selected === previous) return;
+  previous?.removeAttribute("label");
+  if (selected) selected.label = "✓ " + selected.text;
+  nativeOptionMarkers.set(select, selected);
+}
 function option(select, value, label) { select.add(new Option(label, value)); }
 function label(radical) {
   const [symbol,form,name]=radicals[radical];
@@ -1586,6 +1613,8 @@ function applySearchFilters(){
   renderTable();
 }
 function renderTable(){
+  markSelectedOption(pick);
+  markSelectedOption(translationFilter);
   const raw=queryInput.value.trim();
   const globalSearch=!!raw && !searchScope.checked;
   const activeRadical=globalSearch ? "" : pick.value;
@@ -1678,7 +1707,10 @@ function resetDeck(){
   index=0;faceUp=false;renderCard();
 }
 function renderCard(){
-  const row=deck[index], reverse=byId("direction").value==="vi";
+  const direction = byId("direction");
+  markSelectedOption(lesson);
+  markSelectedOption(direction);
+  const row=deck[index], reverse=direction.value==="vi";
   const target=byId("target"), answer=byId("answer");
   answer.hidden=!faceUp;
   answer.replaceChildren();
