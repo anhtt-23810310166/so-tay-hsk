@@ -722,7 +722,7 @@ function loadScope() {
     option(pick,id,label(id)+" ("+counts.get(id)+" từ)");
   }
   byId("filters").replaceChildren();
-  for (const id of rankedRadicals.slice(0,7)) {
+  for (const id of rankedRadicals.slice(0,10)) {
     const button=document.createElement("button");
     button.type="button";
     button.dataset.radical=id;
