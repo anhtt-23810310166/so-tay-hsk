@@ -723,6 +723,13 @@ body .masthead{background:var(--paper)}
 :root .save-word{padding:0;font-size:23px;width:44px;height:44px;border-radius:50%;background:var(--surface);color:var(--muted)}
 :root .save-word[aria-pressed=true]{background:var(--gold);color:#14213a}
 .page-steps{justify-content:center;margin-block:16px;color:var(--muted);font-size:13px}
+#lookup .page-steps{align-items:center;gap:8px;flex-wrap:nowrap}
+#lookup .page-steps .page-number{width:auto;max-width:100%;padding:7px 10px;font-weight:600;color:var(--ink);border-color:var(--control-line)}
+#lookup .page-steps button{white-space:nowrap}
+@media(max-width:430px){
+ #lookup .page-steps{gap:4px}
+ #lookup .page-steps button,#lookup .page-steps .page-number{padding-inline:6px;font-size:12px}
+}
 .control-title{display:flex;justify-content:space-between;align-items:center}
 #word-detail{color:var(--ink);background:var(--paper);border:1px solid var(--line);width:min(600px,94vw);max-height:89dvh;border-radius:20px;padding:22px;overscroll-behavior:contain}
 #word-detail::backdrop{background:#071127ae}
@@ -902,7 +909,9 @@ body .masthead{background:var(--paper)}
  </div>
  <section id="relation-area" aria-label="Nhóm liên tưởng">
  <p class="extra">Nhấn vào chữ để xem từ liên quan. Viền đứt chỉ từ ngoài bộ lọc. Nhấn ☆ để lưu từ cần ôn.</p>
- <div class="page-steps"><button data-step="-1">‹ Trước</button><span></span><button data-step="1">Tiếp ›</button></div><div id="relation-rows"></div><div class="page-steps"><button data-step="-1">‹ Trước</button><span></span><button data-step="1">Tiếp ›</button></div></section>
+ <div class="page-steps toolbar"><button data-step="-1">‹ Trước</button><select class="page-number" aria-label="Chọn trang nhóm liên tưởng"></select><button data-step="1">Tiếp ›</button></div>
+ <div id="relation-rows"></div>
+ <div class="page-steps toolbar"><button data-step="-1">‹ Trước</button><select class="page-number" aria-label="Chọn trang nhóm liên tưởng"></select><button data-step="1">Tiếp ›</button></div></section>
  <div id="traditional"><div class="table-wrap">
 <table aria-label="Từ vựng HSK 1 đến HSK 4 theo bộ thủ">
 <thead><tr><th scope="col">Cấp và số đề cương</th><th scope="col">Bộ chữ đầu</th><th scope="col">Từ</th><th scope="col">Pinyin</th><th scope="col">Nghĩa gợi nhớ</th><th scope="col">Bộ từng chữ</th><th scope="col" class="translation-column">Thứ tự dịch</th></tr></thead>
@@ -1774,7 +1783,13 @@ function drawFamilies(){
  relationRows.innerHTML=visFamilies.slice(familyPage*perPage,(familyPage+1)*perPage).map(story).join('');
  document.querySelectorAll('.page-steps').forEach(box=>{
  box.hidden=n<2;
- box.querySelector('span').textContent='Trang '+(familyPage+1)+' / '+n;
+ const pages=box.querySelector('.page-number');
+ if(pages.options.length!==n){
+  pages.replaceChildren();
+  for(let page=1;page<=n;page++)option(pages,String(page),'Trang '+page+' / '+n);
+ }
+ pages.value=String(familyPage+1);
+ markSelectedOption(pages);
  box.firstElementChild.disabled=!familyPage;box.lastElementChild.disabled=familyPage+1>=n;
  });
 }
@@ -1787,9 +1802,24 @@ function focusFamily(id){
 jump.addEventListener('change',()=>{if(jump.value!=='')focusFamily(+jump.value);else markSelectedOption(jump)});
 byId('map-mode').onclick=()=>switchView(true);
 byId('list-mode').onclick=()=>switchView(false);
+function goToFamilyPage(page,control){
+ if(page<0||page>=Math.ceil(visFamilies.length/perPage))return;
+ familyPage=page;
+ jump.value='';
+ markSelectedOption(jump);
+ drawFamilies();
+ const top=byId('relation-area');
+ top.scrollIntoView({block:'start'});
+ const match=control.matches('select')?'.page-number':'[data-step="'+control.dataset.step+'"]';
+ const target=top.querySelector(match);
+ (target.disabled?top.querySelector('.page-number'):target).focus({preventScroll:true});
+}
+byId('relation-area').addEventListener('change',e=>{
+ if(e.target.matches('.page-number'))goToFamilyPage(Number(e.target.value)-1,e.target);
+});
 byId('relation-area').addEventListener('click',e=>{
  const pg=e.target.closest('[data-step]');
- if(pg){familyPage+=+pg.dataset.step;jump.value='';markSelectedOption(jump);drawFamilies();byId('relation-area').scrollIntoView();return}
+ if(pg){goToFamilyPage(familyPage+Number(pg.dataset.step),pg);return}
  const save=e.target.closest('[data-save]');
  if(save){
   const id=+save.dataset.save;
