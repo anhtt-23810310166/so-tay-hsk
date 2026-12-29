@@ -409,7 +409,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   color-scheme:light;
   --canvas:#faf7f0;--paper:#fffdf8;--ink:#251d19;--muted:#695a51;
   --accent:#a42d28;--accent-deep:#85211d;--soft:#f8e9e3;--line:#e6d9cb;
-  --c:var(--accent-deep);--b:#8d3c2d;--l:var(--line);--q:#f8efe5;
+  --c:var(--accent-deep);--b:#245978;--l:var(--line);--q:#e7f2ff;
   --font-body:"Be Vietnam Pro",system-ui,"Segoe UI",sans-serif;
   --font-heading:"Playfair Display",Georgia,serif;
 }
@@ -417,7 +417,7 @@ html{scroll-padding-top:28px}
 body{background:var(--canvas);color:var(--ink);font:14px/1.65 var(--font-body)}
 a{color:var(--accent-deep);text-underline-offset:4px}
 button,select,summary{font:inherit}
-button,select{min-height:44px;border:1px solid #d8cabc;border-radius:8px;background:var(--paper);color:var(--ink);padding:8px 13px}
+button,select{min-height:44px;border:1px solid #c4d0de;border-radius:8px;background:var(--paper);color:var(--ink);padding:8px 13px}
 button{font-weight:600;cursor:pointer}
 button:hover:enabled,button:focus-visible{background:var(--soft);color:var(--ink)}
 button:disabled{opacity:.48;cursor:default}
@@ -440,11 +440,11 @@ button:disabled{opacity:.48;cursor:default}
 .hero h1 em{display:block;color:var(--accent);font-size:.82em;font-style:italic}
 .hero-copy>p:not(.kicker){font-size:16px;color:var(--muted);max-width:430px}
 .hero-actions{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
-.action{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;color:var(--ink);min-height:46px;padding:8px 16px;border:1px solid #d8cabc;border-radius:8px;font-weight:600;background:var(--paper)}
+.action{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;color:var(--ink);min-height:46px;padding:8px 16px;border:1px solid #c4d0de;border-radius:8px;font-weight:600;background:var(--paper)}
 .action:hover{background:var(--soft);text-decoration:none}
 .action.primary,button.primary{background:var(--accent);border-color:var(--accent);color:white}
 .action.primary:hover,button.primary:hover:enabled{background:var(--accent-deep);color:white}
-.hero-art{overflow:hidden;border-radius:16px;border:1px solid #d9c6b1;background:#e6c7a9;box-shadow:0 14px 34px #6d39221a}
+.hero-art{overflow:hidden;border-radius:16px;border:1px solid #dbe0e9;background:#233148;box-shadow:0 14px 34px #6d39221a}
 .hero-art img{display:block;width:100%;height:auto;aspect-ratio:1.55;object-fit:cover;object-position:center}
 .practice{width:auto;margin:0 auto 35px;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:25px;border-radius:16px;gap:16px;box-shadow:none}
 .practice:focus,.page:focus{outline:0}
@@ -459,7 +459,7 @@ button:disabled{opacity:.48;cursor:default}
 .practice-toolbar label{display:grid;gap:4px;font-weight:600;font-size:12px;flex:1 1 210px;min-width:0}
 .practice-toolbar select{width:100%;min-width:0}
 .practice-toolbar button{flex-shrink:0}
-.question{background:#fbefe5;border:1px solid #e2cbbc;border-radius:11px;box-shadow:inset 0 0 0 4px #fff9f2;min-height:131px;padding:19px 20px}
+.question{background:#eaf0fa;border:1px solid #dbe0e9;border-radius:11px;box-shadow:inset 0 0 0 4px #f6f9fe;min-height:131px;padding:19px 20px}
 .question p{margin:0}
 .question .context{font-size:12px;color:var(--muted);margin-bottom:8px}
 .practice .question .zh{color:var(--ink);font-size:clamp(22px,3vw,30px);line-height:1.47;overflow-wrap:anywhere}
@@ -469,12 +469,12 @@ button:disabled{opacity:.48;cursor:default}
 .practice #detail div{margin:0}
 .practice #detail .py{font-size:15px}
 .practice #detail a{text-decoration:underline}
-.timer-pane{padding:18px;border:1px solid var(--line);background:#fcf6ed;border-radius:10px;min-width:0}
+.timer-pane{padding:18px;border:1px solid var(--line);background:#f7f9fd;border-radius:10px;min-width:0}
 .timer-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 8px}
 .timer-phase{color:var(--accent-deep);font-size:12px}
 #clock{display:block;color:var(--ink);font-size:clamp(38px,6vw,54px);font-variant-numeric:tabular-nums;line-height:1.05;margin:10px 0}
-.timer-progress{appearance:none;border:0;height:5px;width:100%;background:#eaded0;border-radius:6px;overflow:hidden}
-.timer-progress::-webkit-progress-bar{background:#eaded0}
+.timer-progress{appearance:none;border:0;height:5px;width:100%;background:#dbe0e9;border-radius:6px;overflow:hidden}
+.timer-progress::-webkit-progress-bar{background:#dbe0e9}
 .timer-progress::-webkit-progress-value{background:var(--accent);border-radius:6px}
 .timer-progress::-moz-progress-bar{background:var(--accent);border-radius:6px}
 .timer-buttons{display:grid;grid-template-columns:1fr auto;gap:7px;margin-top:12px}
@@ -493,9 +493,9 @@ button:disabled{opacity:.48;cursor:default}
 .page h1{font-size:clamp(25px,3.7vw,36px);line-height:1.23;color:var(--ink);margin-bottom:10px}
 .page h2{color:var(--accent-deep)}
 .page .zh{color:var(--ink);overflow-wrap:anywhere}
-.page .py{color:#833a30;overflow-wrap:anywhere}
+.page .py{color:#22577e;overflow-wrap:anywhere}
 .page .vi,.page .small,.page .side{color:var(--muted)}
-.page .warm{background:#f8ebdb}
+.page .warm{background:#f1f5fa}
 .page footer{margin-top:19px;color:var(--muted);flex-wrap:wrap}
 .page .map,.page .ref,.page .panel,.page .line,.page .q{min-width:0}
 .page .ref{grid-template-columns:25px minmax(140px,235px) minmax(0,1fr)}
@@ -606,6 +606,52 @@ button:disabled{opacity:.48;cursor:default}
   [data-theme="dark"] .timer-progress{background:var(--line)}
   [data-theme="dark"] .timer-progress::-webkit-progress-bar{background:var(--line)}
 }
+
+@media screen {
+:root{--canvas:#f6f7fa;--paper:#fff;--ink:#17223a;--muted:#55647b;--line:#dbe0e9;--accent:#185576;--accent-deep:#163e61;--soft:#e0efff;--surface:#f4f7fc;--inset:#edf2f9;--control-line:#c4d0de;--font-heading:var(--font-body);--gold:#ffcf60;--nav:#192842;--onnav:#fff;--warm:#fff0cd;--brown:#784600;--aqua:#dcf7fc;--teal:#006679;--lilac:#f2eaff;--violet:#66399e}
+:root[data-theme="dark"]{--canvas:#0c1320;--paper:#141e2f;--ink:#f3f6ff;--muted:#b4c1d7;--line:#303e55;--accent:#76e4ed;--accent-deep:#a7dcff;--soft:#233e5a;--surface:#1b293e;--inset:#233148;--control-line:#415978;--solid:#234d77;--solid-hover:#315a87;--nav:#dceaff;--onnav:#13203b;--warm:#403420;--brown:#ffcf60;--aqua:#143941;--teal:#76e4ed;--lilac:#32284c;--violet:#cfb2ff}
+[hidden]{display:none!important}
+body .masthead{background:var(--paper)}
+:root .brand-mark{background:#182642;color:#ffcf60;border-radius:11px}
+:root .hero{background:radial-gradient(ellipse at 80% 130%,#283b65,transparent 57%),#101c33;color:#fff;margin:26px 0;padding:clamp(20px,3vw,42px);border-radius:24px;gap:clamp(16px,3vw,46px)}
+:root .hero h1,:root .hero h1 em{font-family:var(--font-body);font-style:normal;line-height:1.2;letter-spacing:-.04em}
+:root .hero h1{font-size:clamp(36px,4vw,55px);color:white;margin:12px 0}
+:root .hero .kicker,:root .hero h1 em{color:var(--gold)}
+:root .hero .hero-copy>p:not(.kicker){color:#c5cfe2}
+:root .hero .action:not(.primary){background:#ffffff09;border:1px solid #ffffff4a;color:white}
+:root .hero .action:not(.primary):hover{background:#ffffff22}
+:root .hero .primary,:root button.primary{background:var(--gold);color:#14213a;border-color:var(--gold)}
+:root .hero .primary:hover,:root button.primary:enabled:hover{background:#ffe292;color:#14213a}
+:root .hero-art{box-shadow:none;background:var(--inset);border-color:#ffffff30}
+:root .hero :focus-visible{outline:3px solid #fff}
+:root .toolbar select option:checked{color:#14213a;background:#ffcf60;font-weight:700}
+:root .level-choice input:checked+.level-tile,:root #filters button[aria-pressed=true],:root .map-buttons button[aria-pressed=true]{background:var(--nav);color:var(--onnav);border-color:var(--nav)}
+:root .level-choice input:checked+.level-tile *{color:inherit}
+:root .translation-tag[data-order=forward]{background:var(--aqua);color:var(--teal)}
+:root .translation-tag[data-order=reverse]{background:var(--lilac);color:var(--violet)}
+:root .translation-tag[data-order=single]{background:var(--warm);color:var(--brown)}
+:root #filters button:not([aria-pressed=true]){background:var(--surface);color:var(--ink);border-color:var(--line)}
+:root #filters button:hover:enabled{border-color:var(--accent)}
+@media(max-width:1090px){
+ .masthead .topline{grid-template-columns:1fr auto auto;gap:6px 12px;padding-block:8px}
+ .masthead .topline .page-nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;flex-wrap:wrap;gap:0 16px}
+ .masthead .topline .site-nav{grid-column:2;grid-row:1}
+ .masthead .topline .theme-toggle{grid-column:3;grid-row:1}
+}
+@media(max-width:580px){
+ .masthead .topline{grid-template-columns:1fr auto}
+ .masthead .topline .site-nav{grid-column:1/-1;grid-row:2;justify-self:stretch;justify-content:space-evenly}
+ .masthead .topline .theme-toggle{grid-column:2}
+ .masthead .topline .page-nav{grid-row:3;justify-content:space-between;gap:3px}
+ .masthead .topline .page-nav a{font-size:11px}
+ :root .hero{padding:18px;margin:14px 0;border-radius:18px}
+ :root .hero h1{font-size:32px}
+ .hero .hero-actions{margin-top:15px;gap:8px}
+ .hero .action{padding:7px 11px;font-size:12px}
+}
+}
+
+
 </style>
 <body id="top">
 <a class="skip screen" href="#draw">Đến phần luyện nói</a>
@@ -615,9 +661,10 @@ button:disabled{opacity:.48;cursor:default}
     <nav aria-label="Trong trang luyện nói" class="page-nav">
       <a href="#draw">Bốc câu</a><a href="#p1">Khung trả lời</a><a href="#p11">Ngân hàng đề</a>
     </nav>
-    <nav aria-label="Hai trang học" class="site-nav">
+    <nav aria-label="Sổ tay học tập" class="site-nav">
       <a href="../index.html">Từ vựng <span aria-hidden="true">↗</span></a>
       <a href="#top" aria-current="page">Luyện nói</a>
+      <a href="../wordkit/">Wordkit ↗</a>
     </nav>
     <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Chế độ tối" aria-pressed="false" hidden>
       <span aria-hidden="true"></span>
