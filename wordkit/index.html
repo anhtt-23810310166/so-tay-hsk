@@ -311,10 +311,76 @@ select option:checked,.filters select option:checked{background:var(--chosen);co
 #sortScope{font-weight:400;color:var(--dim)}
 .row .zipf,.vrow .zipf{display:block;font-size:12px;color:var(--good);font-weight:600;margin-top:5px;line-height:1.5}
 @media(max-width:540px){.sortLabel{width:100%;justify-content:space-between}.sortLabel #sorting{flex:1;min-width:0}.filters{gap:8px}.row .zipf{flex-basis:100%}.row .zipf:before{content:none}}
+
+/* Wordkit learning modes */
+.bookNav{display:flex;gap:24px;margin:12px 0 18px;border-bottom:1px solid var(--line)}
+.bookNav a{display:flex;align-items:center;gap:8px;padding:12px 2px;color:var(--dim);font-weight:600;text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
+.bookNav a:hover,.bookNav a[aria-current]{color:var(--ink);border-color:var(--ink)}
+.bookNav a[aria-current] svg{color:var(--t)}
+#wordMode .hero,#phrasalMode .hero{margin-top:0}
+#phrasalMode .parts{grid-template-columns:1fr auto 1fr;gap:12px}
+#phrasalMode .tile{--dot:var(--gold);display:block;border:0}#pvDemo button:hover{filter:brightness(1.1)}
+#phrasalMode .tile:last-child{--dot:var(--aqua)}
+#pvCompare{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+#pvCompare button{background:transparent;color:#d7e1f2;border-color:#ffffff38;padding:7px 13px;border-radius:22px}
+#pvCompare button[aria-pressed=true]{background:white;color:#101c33}
+#pvCompare button:hover{border-color:white}
+#pvDemo .meaning{font-size:14px;min-height:3.3em}
+#pvDemo strong{display:block}
+#pvTools{scroll-margin-top:12px}
+#pvTools .views{margin:0}
+#pvCount{margin-left:auto}
+.pvNote{margin:0 0 16px}
+.pvFamily .familyHead{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;background:var(--hover);padding:15px 22px}
+.pvFamily h2{font-size:20px}
+.pvFamily .familyHead p{margin:0;font-size:13px;flex:1 1 260px}
+.pvRow{display:grid;grid-template-columns:minmax(180px,21%) 1fr 44px;align-items:start;gap:12px 20px;padding:20px 22px;border-top:1px solid var(--line)}
+.pvPhrase{display:flex;align-items:center;gap:5px;font-size:22px}
+.pvPhrase button{font-size:17px;background:var(--tone);color:var(--t);border:1px solid transparent;padding:6px 10px;border-radius:9px}
+.pvPhrase button:hover{border-color:var(--t)}
+.pvSense{display:grid;grid-template-columns:minmax(145px,32%) 1fr;gap:18px}
+.pvSense+.pvSense{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.pvSense b{font-size:14px;font-weight:600}
+.pvSense small{display:block;font-size:13px;color:var(--dim);margin-top:2px}
+.pvParticle{color:var(--t);background:var(--tone);padding:0 4px;border-radius:4px;font-weight:700}
+#pvQuiz .flash{min-height:160px;text-align:center;padding:20px 16px;cursor:default}
+#pvAnswers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#pvAnswers button:disabled{opacity:1}
+#pvAnswers .correct{background:var(--good);color:var(--card)}
+#pvAnswers .wrong{background:#ffdfdb;color:#952419}
+#pvFeedback{margin:16px 0}
+#pvNext{width:100%}
+.pvFoot{margin:18px 0 60px}
+.pvFoot a{color:inherit}
+@media(max-width:800px){
+ .pvRow{grid-template-columns:1fr 44px;gap:10px;padding:16px}
+ .pvRow .check{grid-area:1/2}
+ .pvSenses{grid-area:2/1/3/3}
+ #pvTools .views{width:100%}
+ #pvTools .views>div{width:100%}
+ #pvTools .views button{flex:1}
+ .pvFamily .familyHead{gap:4px;padding:14px 16px}
+}
+@media(max-width:540px){
+ .bookNav{gap:12px;justify-content:space-around;font-size:13px;margin:4px 0 14px}
+ .bookNav a{gap:5px}
+ #pvCompare button{font-size:12px;padding:6px 9px}
+ #pvCompare{gap:4px}
+ #pvDemo .meaning{font-size:13px}
+ #pvCount{margin:0}
+ .pvSense{grid-template-columns:1fr;gap:3px}
+ .pvSense b{font-size:13px}
+ #pvAnswers{grid-template-columns:1fr}
+}
+@media print{.bookNav,#pvReset,.pvNote{display:none}.pvRow{break-inside:avoid}}
 </style></head><body>
 <header><div class="wrap"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#182642"/><g transform="rotate(-12 20 20)"><rect x="7" y="12" width="7" height="19" rx="3" fill="#76e4ed"/><rect x="16.5" y="7" width="7" height="24" rx="3" fill="#ffcf60"/><rect x="26" y="15" width="7" height="16" rx="3" fill="#cfb2ff"/></g></svg>Wordkit</div>
-<a class="toHSK" href="../" aria-label="Sổ tay HSK">HSK ↗</a><div class="stats"><span title="Tổng tiến độ trên toàn bộ thẻ">Đã nhớ <b id="score"></b></span><progress max="280" value="0" aria-label="Tiến độ học"></progress></div><button id="theme" class="square"></button></div></header>
-<main class="wrap">
+<a class="toHSK" href="../" aria-label="Sổ tay HSK">HSK ↗</a><div class="stats" id="wordStats"><span title="Tổng tiến độ trên toàn bộ thẻ">Đã nhớ <b id="score"></b></span><progress max="280" value="0" aria-label="Tiến độ học"></progress></div><div class="stats" id="pvStats" hidden><span>Đã nhớ <b id="pvScore"></b></span><progress id="pvProgress" aria-label="Tiến độ cụm động từ"></progress></div><button id="theme" class="square"></button></div></header>
+<main class="wrap"><nav class="bookNav" aria-label="Chọn phần học">
+<a class="k0" id="wordTab" href="#word-parts"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="5" height="12" rx="1"/><rect x="10" y="3" width="5" height="18" rx="1"/><rect x="18" y="8" width="4" height="10" rx="1"/></svg>Cấu tạo từ</a>
+<a class="k1" id="pvTab" href="#phrasal-verbs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l6-6M8 9l-3 3a5 5 0 0 0 7 7l3-3M16 15l3-3a5 5 0 0 0-7-7L9 8"/></svg>Cụm động từ</a>
+</nav>
+<div id="wordMode">
 <section class="hero"><div><div class="eyebrow">Sổ tay cấu tạo từ</div><h1><span>280</span> mảnh&nbsp;ghép tiếng&nbsp;Anh</h1>
 <p>Học 200 gốc từ và từ cơ sở, 40 tiền tố và 40 hậu tố qua 560 ví dụ Anh–Việt. Tách từng phần để đoán nghĩa, rồi tra lại cả từ.</p>
 <button id="study" class="start"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="14" height="15" rx="2"/><path d="M16 3H5a2 2 0 0 0-2 2v11M11 11h6m-6 5h4"/></svg>Ôn bằng thẻ</button></div>
@@ -346,7 +412,37 @@ select option:checked,.filters select option:checked{background:var(--chosen);co
 <p><b>200 mục “Gốc từ”</b> gồm 50 từ cơ sở dùng độc lập, 110 mục gốc La-tinh và 40 mục gốc Hy Lạp, bao gồm cả các dạng kết hợp. Dấu / ngăn các biến thể trong cùng một mục. Phần tô màu giúp nhận ra họ từ, đôi khi qua lịch sử phát triển của từ. Chẳng hạn <span lang="en">port</span> trong <span lang="en">transport</span> gợi ý “mang, chở”, còn <span lang="en">port</span> đứng riêng có thể là “cảng”. Hãy kiểm tra nghĩa trong ngữ cảnh.</p>
 <p>Các mục được xếp theo nghĩa và cách dùng. Các liên tưởng giúp ghi nhớ, kể cả khi các từ không cùng nguồn gốc. Chưa có căn cứ để khẳng định học các mục này sẽ hiểu được 42.000 từ. Các nguồn sau giải thích cách cấu tạo từ và nguồn gốc của chúng.</p>
 <a href="https://www.readingrockets.org/topics/spelling-and-word-study/articles/root-words-suffixes-and-prefixes">Reading Rockets</a><a href="https://pressbooks.bccampus.ca/greeklatinroots/">BCcampus · La-tinh</a><a href="https://pressbooks.bccampus.ca/greeklatinroots2/">BCcampus · Hy Lạp</a><a href="https://dictionary.cambridge.org/us/grammar/british-grammar/prefixes">Cambridge · Tiền tố</a><a href="https://dictionary.cambridge.org/grammar/british-grammar/suffixes?q=Suffixes">Cambridge · Hậu tố</a><a href="https://www.oxfordlearnersdictionaries.com/definition/english/hypo?q=hypo">Oxford · hypo-</a><a href="https://dictionary.cambridge.org/dictionary/english/hyper">Cambridge · hyper-</a>
-</details></div></main>
+</details></div></div>
+<section id="phrasalMode" hidden>
+ <div class="hero">
+  <div><div class="eyebrow">Phrasal verbs</div>
+   <h1><span id="pvTotal"></span> cụm động từ</h1>
+   <p>Động từ đi cùng một tiểu từ như <b>off</b> hay <b>away</b> có thể đổi hẳn nghĩa. So sánh ba câu mẫu rồi bấm vào từng phần để tìm các cụm liên quan.</p>
+   <button class="start" id="pvStudy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 14h3m2 0h3"/></svg>Luyện theo câu</button>
+  </div>
+  <div class="demo">
+   <div id="pvCompare" role="group" aria-label="So sánh ba cụm mẫu"></div>
+   <div id="pvDemo" aria-live="polite"></div>
+  </div>
+ </div>
+ <div class="tools" id="pvTools">
+  <div class="views"><div role="group" aria-label="Cách nhóm cụm động từ">
+   <button id="pvVerb">Theo động từ</button><button id="pvPart">Theo tiểu từ</button>
+  </div></div>
+  <label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="pvQuery" type="search" aria-label="Tìm cụm động từ" placeholder="Tìm take off, took, cất cánh…" autocomplete="off"></label>
+ </div>
+ <div class="filters">
+  <select id="pvGroup" aria-label="Chọn nhóm cụm động từ"></select>
+  <select id="pvStatus" aria-label="Tiến độ cụm động từ"><option value="all">Mọi trạng thái</option><option value="new">Chưa nhớ</option><option value="done">Đã nhớ</option></select>
+  <button id="pvReset" class="quiet">Xóa bộ lọc</button>
+  <span id="pvCount" class="muted" role="status"></span>
+ </div>
+ <p class="muted pvNote">Bấm vào phần màu vàng để xem các cụm cùng động từ, màu xanh để so sánh các cụm cùng tiểu từ. Bấm ✓ khi đã nhớ cả cụm.</p>
+ <details class="pvNote family"><summary style="padding:12px 16px;cursor:pointer;font-weight:600">Vì sao lại nói <i>take it off</i>?</summary><p style="padding:0 16px 16px">Khi nói về việc cởi áo, bạn có thể nói <b>take off your coat</b> hoặc <b>take your coat off</b>. Nếu thay áo bằng <b>it</b>, hãy đặt đại từ ở giữa → <b>take it off</b>. Tương tự, <b>take it away</b> là mang nó đi và <b>close it off</b> là chặn lối đó lại. Với <b>look after</b>, hai phần luôn đi liền → <b>look after it</b>.</p></details>
+ <div id="pvList"></div>
+ <p class="muted" id="pvSaveHint"></p><p class="muted pvFoot">Các liên tưởng chỉ gợi ý nghĩa. Một số cụm như <i>look after</i> và <i>look for</i> được học cùng ở đây. Xem thêm về <a href="https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/phrasal-verbs" target="_blank" rel="noopener">cách đặt tân ngữ</a> và đối chiếu <a href="https://dictionary.cambridge.org/dictionary/english/take-off" target="_blank" rel="noopener">take off</a>, <a href="https://dictionary.cambridge.org/dictionary/english/close-off" target="_blank" rel="noopener">close off</a>, <a href="https://dictionary.cambridge.org/dictionary/english/take-away" target="_blank" rel="noopener">take away</a>.</p>
+ <dialog id="pvQuiz" aria-label="Luyện cụm động từ"><div class="between"><b id="pvStep"></b><button class="quiet square" id="pvClose" aria-label="Đóng bài luyện">✕</button></div><div id="pvQuestion" aria-live="polite"></div></dialog>
+</section></main>
 <button class="square" id="up" hidden aria-label="Về bộ lọc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11l7-7 7 7M12 4v16"/></svg></button>
 <dialog id="modal" aria-label="Ôn bằng thẻ"><div class="between"><b id="round"></b><button class="quiet square" id="close" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div id="content" aria-live="polite"></div></dialog>
 <script>
@@ -396,7 +492,7 @@ function sample(delta=0){
 }
 $('prev').onclick=()=>sample(-1);$('next').onclick=()=>sample(1);
 
-const warn=()=>$('saveHint').textContent='Trình duyệt đã chặn lưu dữ liệu. Tiến độ chỉ được giữ trong lần mở này.';
+const warn=()=>$('pvSaveHint').textContent=$('saveHint').textContent='Trình duyệt đã chặn lưu dữ liệu. Tiến độ chỉ được giữ trong lần mở này.';
 function get(key){try{return localStorage.getItem('wk260-'+key)}catch{warn()}}
 function set(key,val){try{localStorage.setItem('wk260-'+key,val)}catch{warn()}}
 let known=new Set();
@@ -596,4 +692,225 @@ $('close').onclick=()=>$('modal').close();$('modal').onclose=render;
 $('up').onclick=()=>{document.querySelector('.tools').scrollIntoView({block:'start'});$('tabs').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
 addEventListener('scroll',()=>{$('up').hidden=scrollY<720},{passive:true});
 tabs();render();
+;
+(function phrasalVerbs(){
+ const examples = `take off|✈️|cất cánh~Our plane {took} [off] at noon.~Máy bay của chúng tôi cất cánh lúc trưa.|cởi, tháo ra~It's warm inside. {Take} your coat [off].~Trong nhà ấm đấy. Cởi áo khoác ra đi.|phát triển nhanh~Her business {took} [off] last year.~Việc kinh doanh của cô ấy phát triển mạnh vào năm ngoái.
+take away|🥡|mang đi~Can you {take} these plates [away]?~Bạn dọn mấy cái đĩa này đi được không?|tước đi, lấy mất~They {took} my phone [away].~Họ lấy mất điện thoại của tôi.|rút ra bài học~What did you {take} [away] from the workshop?~Bạn rút ra được gì từ buổi hội thảo?
+take over|🔑|tiếp quản~Mia {took} [over] the family business.~Mia tiếp quản việc kinh doanh của gia đình.
+take up|🎸|bắt đầu một sở thích~I {took} [up] guitar last year.~Năm ngoái tôi bắt đầu tập đàn ghi-ta.|chiếm chỗ~The sofa {takes} [up] half the room.~Chiếc ghế chiếm nửa căn phòng.
+take out|🗑️|mang ra ngoài~Please {take} the trash [out].~Làm ơn mang rác ra ngoài.|đưa ai đi chơi, đi ăn~Ben {took} us [out] for dinner.~Ben đưa chúng tôi đi ăn tối.
+take back|↩️|trả lại~I {took} the shoes [back] to the store.~Tôi mang đôi giày trả lại cửa hàng.|rút lại lời nói~I {take} it [back]. You were right.~Tôi xin rút lại lời đó. Bạn đã đúng.
+close off|🚧|phong tỏa, chặn lối vào~The police {closed} [off] the bridge.~Cảnh sát đã phong tỏa cây cầu.|tự khép mình~He {closed} himself [off] from his friends.~Anh ấy tự tách mình khỏi bạn bè.
+close down|🏪|ngừng hoạt động~The old cinema {closed} [down] in May.~Rạp phim cũ ngừng hoạt động vào tháng Năm.
+put on|🧥|mặc, đeo vào~It's cold. {Put} your coat [on].~Trời lạnh đấy. Mặc áo khoác vào đi.|tăng cân~I {put} [on] two kilos over the holidays.~Tôi tăng hai cân trong kỳ nghỉ.
+put off|📆|trì hoãn~We {put} the trip [off] until June.~Chúng tôi hoãn chuyến đi đến tháng Sáu.|làm mất hứng~The long wait {put} me [off].~Việc phải chờ lâu khiến tôi mất hứng.
+put away|🧺|cất vào chỗ~{Put} your toys [away] before dinner.~Hãy cất đồ chơi trước bữa tối.
+put out|🧯|dập tắt~Firefighters {put} the fire [out].~Lính cứu hỏa đã dập tắt đám cháy.
+put up|🏕️|dựng lên~We {put} [up] a tent by the lake.~Chúng tôi dựng lều bên hồ.
+turn on|💡|bật thiết bị~Please {turn} [on] the kitchen light.~Làm ơn bật đèn bếp lên.
+turn off|🔌|tắt thiết bị~{Turn} it [off] before you leave.~Hãy tắt nó trước khi đi.
+turn up|🔊|tăng âm lượng~Can you {turn} the music [up]?~Bạn vặn nhạc to lên được không?|xuất hiện~Only six guests {turned} [up].~Chỉ có sáu vị khách đến.
+turn down|🔉|giảm âm lượng~{Turn} the TV [down], please.~Vặn nhỏ tiếng tivi giúp mình nhé.|từ chối~She {turned} [down] the job offer.~Cô ấy từ chối lời mời làm việc.
+turn out|🔎|hóa ra~The news {turned} [out] to be true.~Tin đó hóa ra là thật.
+get up|⏰|ra khỏi giường~I {get} [up] at six on weekdays.~Ngày thường tôi dậy lúc sáu giờ.
+get on|🚌|lên xe buýt, tàu~We {got} [on] the bus at the park.~Chúng tôi lên xe buýt ở công viên.
+get off|🚏|xuống xe buýt, tàu~{Get} [off] at the next stop.~Hãy xuống xe ở trạm kế tiếp.
+get back|🏠|trở về~What time did you {get} [back] last night?~Tối qua bạn về lúc mấy giờ?|lấy lại~I {got} my money [back].~Tôi đã lấy lại được tiền.
+get away|🏝️|đi nghỉ, tạm rời công việc~We {got} [away] for the weekend.~Chúng tôi đi nghỉ cuối tuần.|trốn thoát~The thief {got} [away].~Tên trộm đã trốn thoát.
+get over|🌤️|vượt qua, bình phục~It took me a week to {get} [over] the flu.~Tôi mất một tuần mới khỏi cúm.
+go out|🌃|ra ngoài chơi~Let's {go} [out] tonight.~Tối nay mình đi chơi nhé.|tắt, lụi đi~All the lights {went} [out].~Tất cả đèn đều tắt.
+go on|▶️|tiếp tục~Please {go} [on] with your story.~Bạn kể tiếp đi.|diễn ra~What's {going} [on] here?~Chuyện gì đang xảy ra ở đây vậy?
+go off|⏰|đổ chuông~My alarm {went} [off] at five.~Đồng hồ báo thức của tôi reo lúc năm giờ.|bị ôi, hỏng~The milk has {gone} [off].~Sữa đã bị hỏng.
+go away|👋|rời đi~Please {go} [away] for a minute.~Làm ơn đi chỗ khác một lát.|biến mất~The smell {went} [away].~Mùi đó đã biến mất.
+go back|↩️|quay lại~I want to {go} [back] to that beach.~Tôi muốn quay lại bãi biển đó.
+come in|🚪|đi vào~{Come} [in] and have a seat.~Mời bạn vào ngồi.
+come back|🔙|quay về~When will you {come} [back]?~Khi nào bạn sẽ quay về?
+come up|💬|được nhắc tới~Your name {came} [up] in our meeting.~Tên bạn được nhắc đến trong cuộc họp.|phát sinh~Something urgent has {come} [up].~Có việc gấp vừa phát sinh.
+come out|📖|ra mắt, xuất bản~Her new book {comes} [out] in May.~Sách mới của cô ấy ra mắt vào tháng Năm.|ló ra~The sun {came} [out] after lunch.~Mặt trời ló ra sau bữa trưa.
+bring up|💭|nêu ra~I {brought} [up] the budget at lunch.~Tôi nêu vấn đề ngân sách trong bữa trưa.|nuôi dạy~My grandparents {brought} me [up].~Ông bà đã nuôi tôi khôn lớn.
+bring back|📷|gợi lại~This song {brings} [back] happy memories.~Bài hát này gợi lại những kỷ niệm vui.|mang về~{Bring} me [back] a souvenir.~Mua cho mình một món quà lưu niệm mang về nhé.
+bring in|💰|mang lại thu nhập~The café {brings} [in] extra income.~Quán cà phê mang lại nguồn thu nhập phụ.
+bring down|📉|làm giảm~The new system {brought} costs [down].~Hệ thống mới giúp giảm chi phí.
+give up|🏳️|bỏ cuộc~Don't {give} [up] yet.~Đừng vội bỏ cuộc.|từ bỏ thói quen~She {gave} [up] smoking last year.~Cô ấy bỏ thuốc lá năm ngoái.
+give away|🎁|cho đi, tặng miễn phí~I {gave} my old books [away].~Tôi đã tặng hết sách cũ.|tiết lộ~Don't {give} [away] the ending.~Đừng tiết lộ đoạn kết.
+give back|🤲|trả lại người khác~{Give} it [back] to me, please.~Làm ơn trả nó lại cho tôi.
+give out|📄|phát cho nhiều người~The teacher {gave} [out] the tests.~Giáo viên phát đề kiểm tra.
+look up|📚|tra cứu~I {looked} it [up] in a dictionary.~Tôi đã tra nó trong từ điển.|khởi sắc~Things are {looking} [up].~Mọi chuyện đang dần tốt lên.
+look out|⚠️|coi chừng~{Look} [out]! A bike is coming!~Coi chừng! Có xe đạp đang tới!
+look after|🐈|chăm sóc~Can you {look} [after] my cat?~Bạn có thể trông mèo giúp mình không?
+look for|🔍|tìm kiếm~I'm {looking} [for] my keys.~Tôi đang tìm chìa khóa.
+look into|🕵️|điều tra, xem xét~We'll {look} [into] the delay.~Chúng tôi sẽ tìm hiểu nguyên nhân chậm trễ.
+call off|❌|hủy bỏ~They {called} [off] the match because of rain.~Họ hủy trận đấu vì trời mưa.
+call back|☎️|gọi lại~I'll {call} you [back] after lunch.~Sau bữa trưa tôi sẽ gọi lại cho bạn.
+call in|🛠️|mời người đến hỗ trợ~We {called} [in] an expert.~Chúng tôi mời chuyên gia đến hỗ trợ.
+run away|🏃|chạy trốn~The dog {ran} [away] during the storm.~Con chó chạy mất trong cơn bão.
+run out|⌛|cạn, hết~Time is {running} [out].~Sắp hết giờ rồi.
+run into|🤝|tình cờ gặp~I {ran} [into] an old friend today.~Hôm nay tôi tình cờ gặp một người bạn cũ.|gặp phải~We {ran} [into] a problem.~Chúng tôi gặp phải một vấn đề.
+pick up|🚗|đón ai~I'll {pick} you [up] at eight.~Tôi sẽ đón bạn lúc tám giờ.|học được một cách tự nhiên~I {picked} [up] some Italian in Rome.~Tôi học được chút tiếng Ý khi ở Rome.|nhặt lên~She {picked} [up] a coin.~Cô ấy nhặt một đồng xu.
+pick out|👕|chọn ra~He {picked} [out] a blue shirt.~Anh ấy chọn một chiếc áo sơ mi xanh.
+break down|🚙|hỏng máy~Our car {broke} [down] on the way home.~Xe của chúng tôi bị hỏng trên đường về.|chia nhỏ~Let's {break} the task [down] into steps.~Hãy chia công việc thành từng bước.
+break up|💔|chia tay~They {broke} [up] last summer.~Họ chia tay mùa hè năm ngoái.
+break in|🔓|đột nhập~Someone {broke} [in] last night.~Đêm qua có người đột nhập.
+break out|🔥|bùng phát~A fire {broke} [out] near the station.~Một đám cháy bùng lên gần nhà ga.
+work out|🏋️|tập thể dục~I {work} [out] every morning.~Sáng nào tôi cũng tập thể dục.|tìm ra cách giải quyết~We {worked} [out] a solution.~Chúng tôi đã tìm ra giải pháp.
+work on|💻|tập trung cải thiện, thực hiện~I'm {working} [on] my pronunciation.~Tôi đang luyện phát âm.`;
+ const items=examples.split('\n').map(line=>{
+  const [phrase,icon,...rows]=line.split('|');
+  const [verb,part]=phrase.split(' ');
+  const senses=rows.map(row=>{
+   const [meaning,en,vi]=row.split('~');
+   return {meaning,en,vi};
+  });
+  return {phrase,icon,verb,part,senses,search:norm(line.replace(/[\[\]{}]/g,'').replace(/[|~]/g,' '))};
+ });
+ const notes={
+  take:'Cùng chiếc áo khoác, take it off là cởi ra, còn take it away là mang nó đi.',
+  close:'Hình dung một cửa hàng. Close off chặn lối vào, close down là ngừng kinh doanh.',
+  put:'Mặc áo vào → put on. Cất áo vào tủ → put away. Hẹn hôm khác mới giặt → put off.',
+  turn:'Nhớ chiếc điều khiển. On ↔ off để bật tắt, up ↔ down để chỉnh âm lượng.',
+  get:'Lên xe → get on. Xuống xe → get off. Trở về nhà → get back.',
+  go:'Đồng hồ reo → go off. Ra ngoài → go out. Quay lại → go back.',
+  come:'Vào phòng → come in. Quay lại chỗ người nói → come back. Một vấn đề nảy sinh → come up.',
+  bring:'Bring up đưa vấn đề ra bàn, bring down kéo chi phí xuống, bring back gợi ký ức trở về.',
+  give:'Tặng đồ → give away. Trả đồ → give back. Phát đồ cho nhiều người → give out.',
+  look:'Tìm từ → look for. Tra từ → look up. Tìm hiểu kỹ một vấn đề → look into.',
+  call:'Gọi lại → call back. Gọi chuyên gia tới → call in. Hủy lịch hẹn → call off.',
+  run:'Chạy đi → run away. Tình cờ gặp ai → run into. Hết thời gian → run out of time.',
+  pick:'Chọn một quả táo → pick out. Nhặt nó lên → pick up.',
+  break:'Máy ngừng hoạt động → break down. Hai người chia tay → break up. Lửa bùng lên → break out.',
+  work:'Bạn đang xử lý vấn đề khi work on it và tìm ra cách giải khi work it out.',
+  off:'Hình dung sự tách rời. Áo rời người, máy bay rời mặt đất, lối đi bị ngăn lại. Riêng go off có thể là chuông reo.',
+  away:'Hình dung một mũi tên hướng ra xa. Mang đi, cho đi, chạy đi.',
+  on:'Hình dung một kết nối. Đèn bật lên, áo mặc vào, hoạt động tiếp diễn.',
+  up:'Hướng lên, tăng lên hoặc xuất hiện. Có ngoại lệ như give up nghĩa là bỏ cuộc.',
+  down:'Hạ xuống, giảm bớt hoặc ngừng hoạt động. Turn down còn có nghĩa là từ chối.',
+  back:'Quay lại điểm xuất phát, gọi lại hoặc trả về cho chủ cũ.',
+  out:'Nhìn từ trong ra ngoài. Mang ra, đi ra, lộ ra hoặc dùng đến hết.',
+  over:'Hình dung vượt qua một rào cản hoặc chuyển quyền từ người này sang người khác.',
+  in:'Hướng vào trong. Vào nhà, mời người vào hoặc mang tiền về.',
+  into:'Đi vào một tình huống. Look into là chủ động xem xét, run into là tình cờ gặp.',
+  for:'Nhớ thứ đang cần tìm. Đặt nó sau for như trong look for my keys.',
+  after:'Hình dung người đi theo để trông nom. Nói look after it, giữ after đứng trước it.'
+ };
+ const demo=[
+  ['take','off','Cởi áo ra','Take your coat off.'],
+  ['take','away','Mang áo đi','Take your coat away.'],
+  ['close','off','Chặn lối vào cầu','Close off the bridge.']
+ ];
+ function compare(i){
+  const [v,p,m,s]=demo[i];
+  [...$('pvCompare').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  $('pvDemo').innerHTML=`<div class="parts"><button class="tile" data-field="verb" value="${v}">${v}<small>Động từ</small></button>+<button class="tile" data-field="part" value="${p}">${p}<small>Tiểu từ</small></button></div><div class="meaning"><strong lang="en">${s}</strong>${m}</div>`;
+ }
+ demo.forEach(([v,p],i)=>{
+  const btn=document.createElement('button');
+  btn.textContent=v+' '+p;btn.onclick=()=>compare(i);$('pvCompare').append(btn);
+ });
+ compare(0);
+ let learned=new Set(),by='verb',results=[];
+ try{learned=new Set(JSON.parse(get('pv-known')||'[]').filter(s=>items.some(d=>d.phrase===s)))}catch{}
+ const group=$('pvGroup'),status=$('pvStatus'),query=$('pvQuery'),list=$('pvList');
+ const keys=field=>[...new Set(items.map(d=>d[field]))];
+ $('pvTotal').textContent=items.length;
+ function configure(field,value=''){
+  by=field;
+  $('pvVerb').setAttribute('aria-pressed',by==='verb');
+  $('pvPart').setAttribute('aria-pressed',by==='part');
+  group.replaceChildren(new Option(by==='verb'?'Tất cả động từ':'Tất cả tiểu từ',''));
+  for(const key of keys(by).sort())group.add(new Option(key,key));
+  group.value=value;
+ }
+ function highlight(s){return s.replace(/\{(\w+)\}/,'<span class="pvParticle k0">$1</span>').replace(/\[(\w+)\]/,'<span class="pvParticle k1">$1</span>')}
+ function row(d){
+  const senses=d.senses.map(s=>`<div class="pvSense"><b>${s.meaning}</b><div><span lang="en">${highlight(s.en)}</span><small>${s.vi}</small></div></div>`).join('');
+  return `<div class="pvRow"><div class="pvPhrase"><span aria-hidden="true">${d.icon}</span><button class="k0" data-field="verb" aria-label="Cùng động từ ${d.verb}">${d.verb}</button><button class="k1" data-field="part" aria-label="Cùng tiểu từ ${d.part}">${d.part}</button></div><div class="pvSenses">${senses}</div><button class="check square" data-learn="${d.phrase}" aria-label="Đã nhớ ${d.phrase}" aria-pressed="${learned.has(d.phrase)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></button></div>`;
+ }
+ function score(){
+  $('pvScore').textContent=learned.size+' / '+items.length;
+  $('pvProgress').max=items.length;$('pvProgress').value=learned.size;
+ }
+ function paint(){
+  const q=norm(query.value).replace(/\s+/g,' ');
+  results=items.filter(d=>(!group.value||group.value===d[by])&&d.search.includes(q)&&(status.value==='all'||(status.value==='done')===learned.has(d.phrase)));
+  const groups=new Map();
+  for(const d of results){
+   if(!groups.has(d[by]))groups.set(d[by],[]);
+   groups.get(d[by]).push(d);
+  }
+  $('pvCount').textContent=results.length+' cụm · '+results.reduce((n,d)=>n+d.senses.length,0)+' ví dụ';
+  $('pvReset').hidden=!q&&!group.value&&status.value==='all';
+  $('pvStudy').disabled=!results.length;
+  list.innerHTML=[...groups].map(([key,ds])=>`<section class="family pvFamily"><div class="familyHead"><h2>${key} <span class="muted">· ${ds.length} cụm</span></h2><p>${notes[key]}</p></div>${ds.map(row).join('')}</section>`).join('')||'<div class="empty">Không tìm thấy cụm nào. Thử xóa bộ lọc hoặc tìm bằng nghĩa tiếng Việt.</div>';
+  score();markPickers();
+ }
+ function focusFilters(){
+  $('pvTools').scrollIntoView({block:'start'});group.focus({preventScroll:true});
+ }
+ list.onclick=$('pvDemo').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.field){
+   query.value='';status.value='all';configure(b.dataset.field,b.value||b.textContent);paint();focusFilters();
+  }else if(b.dataset.learn){
+   const phrase=b.dataset.learn;
+   if(learned.has(phrase))learned.delete(phrase);else learned.add(phrase);
+   set('pv-known',JSON.stringify([...learned]));
+   if(status.value==='all'){score();b.setAttribute('aria-pressed',learned.has(phrase))}
+   else{paint();(list.querySelector('.check')||status).focus({preventScroll:true})}
+  }
+ };
+ $('pvVerb').onclick=()=>{if(by!=='verb'){configure('verb');paint()}};
+ $('pvPart').onclick=()=>{if(by!=='part'){configure('part');paint()}};
+ $('pvReset').onclick=()=>{query.value=group.value='';status.value='all';paint();query.focus()};
+ query.oninput=group.onchange=status.onchange=paint;
+ configure('verb');
+ // Review the filtered phrases. One sense per phrase, with a new draw each round.
+ function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}
+  return arr;
+ }
+ const quiz=$('pvQuiz'),box=$('pvQuestion');
+ function practice(round){
+  let i=0,missed=[];
+  if(!quiz.open)quiz.showModal();
+  function question(){
+   if(i===round.length){
+    $('pvStep').textContent='Kết quả';
+    box.innerHTML=`<div class="done"><h2>Đúng ${i-missed.length} / ${i} câu</h2><button class="primary" id="pvRetry">${missed.length?'Ôn lại câu sai':'Về danh sách'}</button></div>`;
+    $('pvRetry').onclick=()=>missed.length?practice(missed):quiz.close();$('pvRetry').focus();return;
+   }
+   const {d,s}=round[i],other=shuffle(keys('part').filter(p=>p!==d.part));
+   const alternatives=items.filter(x=>x.verb===d.verb&&x.part!==d.part).map(x=>x.part);
+   const options=shuffle([d.part,...[...new Set([...shuffle(alternatives),...other])].slice(0,2)]);
+   $('pvStep').textContent=`Điền tiểu từ · ${i+1} / ${round.length}`;
+   box.innerHTML=`<div class="flash k1"><b lang="en">${s.en.replace(/[{}]/g,'').replace(/\[\w+\]/,'____')}</b><span>${s.vi}</span></div><div id="pvAnswers">${options.map(p=>`<button>${p}</button>`).join('')}</div><div id="pvFeedback" role="status"></div><button class="primary" id="pvNext" hidden>${i+1===round.length?'Xem kết quả':'Câu tiếp theo'}</button>`;
+   const answers=$('pvAnswers');
+   answers.firstElementChild.focus();
+   answers.onclick=e=>{
+    const chosen=e.target.closest('button');if(!chosen||chosen.disabled)return;
+    const ok=chosen.textContent===d.part;
+    if(!ok){missed.push(round[i]);chosen.className='wrong'}
+    for(const b of answers.children){b.disabled=true;if(b.textContent===d.part)b.className='correct'}
+    $('pvFeedback').innerHTML=`${ok?'Đúng rồi!':'Đáp án là'} <b>${d.phrase}</b> · ${s.meaning}<br>${highlight(s.en)}`;
+    $('pvNext').hidden=false;$('pvNext').focus();
+   };
+   $('pvNext').onclick=()=>{i++;question()};
+  }
+  question();
+ }
+ $('pvStudy').onclick=()=>practice(shuffle([...results]).sort((a,b)=>Number(learned.has(a.phrase))-Number(learned.has(b.phrase))).slice(0,10).map(d=>({d,s:shuffle([...d.senses])[0]})));
+ $('pvClose').onclick=()=>quiz.close();
+ const originalUp=$('up').onclick,originalTitle=document.title;
+ function route(){
+  const active=location.hash==='#phrasal-verbs';
+  $('wordMode').hidden=$('wordStats').hidden=active;
+  $('phrasalMode').hidden=$('pvStats').hidden=!active;
+  $('wordTab').removeAttribute('aria-current');$('pvTab').removeAttribute('aria-current');
+  $(active?'pvTab':'wordTab').setAttribute('aria-current','page');
+  document.title=active?'Wordkit · Cụm động từ tiếng Anh':originalTitle;
+  $('up').onclick=active?focusFilters:originalUp;
+  for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();
+  if(active)paint();
+ }
+ addEventListener('hashchange',route);route();
+})();
 </script></body></html>
