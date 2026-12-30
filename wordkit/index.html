@@ -306,7 +306,12 @@ select option:checked,.filters select option:checked{background:var(--chosen);co
 .recognize small{color:#dbe4f2;text-align:center}
 .meaning{overflow-wrap:anywhere}.sampleNav span{white-space:nowrap}
 @media(max-width:540px){.demo .between{gap:4px;flex-wrap:wrap}.sampleNav{margin-left:auto}.sampleNav span{margin-right:0}.demo .between>b{font-size:12px}.parts,.recognize{min-height:72px;margin:10px 0 15px}.tile.long{font-size:16px}}
-.toHSK{font-weight:600;color:var(--dim);font-size:14px;text-decoration:none;padding:10px 2px}.toHSK:hover{text-decoration:underline}@media(max-width:420px){.toHSK,.stats{font-size:11px}header .wrap{gap:4px}.brand{font-size:17px}.brand svg{width:26px}}@media(max-width:350px){.brand svg{display:none}}</style></head><body>
+.toHSK{font-weight:600;color:var(--dim);font-size:14px;text-decoration:none;padding:10px 2px}.toHSK:hover{text-decoration:underline}@media(max-width:420px){.toHSK,.stats{font-size:11px}header .wrap{gap:4px}.brand{font-size:17px}.brand svg{width:26px}}@media(max-width:350px){.brand svg{display:none}}.sortLabel{display:flex;gap:8px;align-items:center;color:var(--dim);font-size:13px;font-weight:600}.filters #sorting{max-width:100%;color:var(--ink)}
+#freqInfo{font-size:13px;color:var(--dim);margin:-4px 0 16px}#freqInfo summary{padding:9px 0}#freqInfo p{max-width:850px;margin:6px 0}
+#sortScope{font-weight:400;color:var(--dim)}
+.row .zipf,.vrow .zipf{display:block;font-size:12px;color:var(--good);font-weight:600;margin-top:5px;line-height:1.5}
+@media(max-width:540px){.sortLabel{width:100%;justify-content:space-between}.sortLabel #sorting{flex:1;min-width:0}.filters{gap:8px}.row .zipf{flex-basis:100%}.row .zipf:before{content:none}}
+</style></head><body>
 <header><div class="wrap"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#182642"/><g transform="rotate(-12 20 20)"><rect x="7" y="12" width="7" height="19" rx="3" fill="#76e4ed"/><rect x="16.5" y="7" width="7" height="24" rx="3" fill="#ffcf60"/><rect x="26" y="15" width="7" height="16" rx="3" fill="#cfb2ff"/></g></svg>Wordkit</div>
 <a class="toHSK" href="../" aria-label="Sổ tay HSK">HSK ↗</a><div class="stats"><span title="Tổng tiến độ trên toàn bộ thẻ">Đã nhớ <b id="score"></b></span><progress max="280" value="0" aria-label="Tiến độ học"></progress></div><button id="theme" class="square"></button></div></header>
 <main class="wrap">
@@ -316,7 +321,7 @@ select option:checked,.filters select option:checked{background:var(--chosen);co
 <div class="demo"><div class="between"><b id="sampleTitle">Tách từ mẫu</b><div class="sampleNav"><span id="step"></span><button class="square" aria-label="Ví dụ trước" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button class="square" aria-label="Ví dụ tiếp theo" id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
 <div id="sample" aria-live="polite"></div></div></section>
 <div class="tools"><div id="tabs" class="tags" role="group" aria-label="Loại thành phần"></div><label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" aria-label="Tra cứu" type="search" placeholder="Tìm port, transport, vận chuyển…" autocomplete="off"></label></div>
-<div class="filters"><select id="group" aria-label="Nhóm kiến thức"></select><select id="status" aria-label="Tình trạng học"><option value="all">Mọi trạng thái</option><option value="new">Chưa nhớ</option><option value="done">Đã nhớ</option></select><button id="reset" class="quiet" hidden>Xóa bộ lọc</button><span id="count" role="status"></span></div>
+<div class="filters"><select id="group" aria-label="Nhóm kiến thức"></select><select id="status" aria-label="Tình trạng học"><option value="all">Mọi trạng thái</option><option value="new">Chưa nhớ</option><option value="done">Đã nhớ</option></select><label class="sortLabel">Sắp xếp<select id="sorting"><option value="default">Mặc định</option><option value="common">Phổ biến nhất trước</option><option value="rare">Ít phổ biến nhất trước</option></select></label><button id="reset" class="quiet" hidden>Xóa bộ lọc</button><span id="count" role="status"></span></div>
 <details id="pairs"><summary>Phân biệt hypo-, hyper-, over- và super-</summary>
 <p>Chọn mốc so sánh trước khi đoán nghĩa. Ba cặp dưới đây minh họa ba cách dùng thường gặp.</p>
 <div class="pairs">
@@ -326,13 +331,17 @@ select option:checked,.filters select option:checked{background:var(--chosen);co
 </div>
 <p><b>Super-</b> còn có nghĩa vượt trội như <i>superhuman</i> – siêu phàm. <b>Hyper-</b> và <b>over-</b> đôi khi gần nghĩa, như <i>hypersensitive</i> và <i>oversensitive</i> đều có thể chỉ sự quá nhạy cảm. Không có thứ tự cố định giữa ba tiền tố này.</p>
 <button id="pairStudy" class="primary">Ôn 6 tiền tố này</button></details>
+<details id="freqInfo" hidden><summary>Mức phổ biến dựa trên từ ví dụ <span id="sortScope"></span></summary>
+<p>Điểm Zipf càng cao, từ càng thường gặp. Điểm 3 tương ứng khoảng một lần trên một triệu từ, điểm 4 khoảng mười lần. Wordkit lấy trung bình điểm của hai ví dụ trong Bảng tra cứu để ước lượng độ phổ biến. Điểm này chỉ phản ánh các ví dụ, không đo trực tiếp cả họ từ hay từng nét nghĩa.</p>
+<p>Với một ví dụ có dữ liệu, điểm dựa trên ví dụ đó. Các mục chưa có dữ liệu được xếp cuối, gồm <b>pro-</b> và <b>ex-</b>. Trong Nhóm liên tưởng, các nhóm xếp theo mục đứng đầu sau khi lọc và sắp xếp. Sơ đồ ghi nhớ giữ nguyên thứ tự. Chọn Bảng tra cứu để xếp chung mọi mục.</p>
+<p>Điểm được tổng hợp từ <a href="https://pypi.org/project/wordfreq/3.1.1/">wordfreq 3.1.1 của Robyn Speer</a>, bộ dữ liệu tiếng Anh lớn. Phần dữ liệu tần suất dẫn xuất dùng giấy phép <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Các nguồn gồm Google Books Ngrams, Leeds Internet Corpus, Wikipedia, ParaCrawl, OpenSubtitles và bộ dữ liệu miễn phí SUBTLEX của Marc Brysbaert cùng các cộng sự. <a href="https://pypi.org/project/wordfreq/3.1.1/#license">Nguồn và ghi công đầy đủ</a>.</p></details>
 <div class="views"><div role="group" aria-label="Kiểu học"><button id="visual" aria-pressed="true">Nhóm liên tưởng</button><button id="flat" aria-pressed="false">Bảng tra cứu</button></div><select id="jump" aria-label="Đến nhóm liên tưởng"></select></div>
 <dialog id="links" aria-labelledby="linkTitle"><div class="between"><b id="linkTitle">Liên tưởng</b><button class="quiet square" id="closeLinks" aria-label="Đóng liên tưởng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
 <div id="linkBody" aria-live="polite"></div></dialog>
 <div id="list"></div>
 <div id="saveHint" class="muted">Bấm dấu tích để đánh dấu đã nhớ. Tiến độ lưu trên trình duyệt này.</div>
 <div class="footer"><details><summary>Cách học và nguồn tham khảo</summary>
-<p><b>Ví dụ đầu trang.</b> Dùng hai mũi tên để xem 10 từ mẫu ba phần và 560 ví dụ trong bảng. Bộ lọc sẽ thu hẹp danh sách này. Khi chỉ cần nhận diện một phần, ví dụ giữ nguyên cả từ và tô màu phần đang học.</p><p><b>Thử học 10 mục mỗi ngày.</b> Chọn một nhóm, đọc hai ví dụ và tự đoán phần nghĩa chung. Bấm “Ôn bằng thẻ” để luyện tối đa 10 mục từ kết quả đang lọc, ưu tiên mục chưa nhớ. Hôm sau, ôn lại trước khi học nhóm mới.</p>
+<p><b>Ví dụ đầu trang.</b> Dùng hai mũi tên để xem 10 từ mẫu ba phần và 560 ví dụ trong bảng. Bộ lọc sẽ thu hẹp danh sách này. Khi chỉ cần nhận diện một phần, ví dụ giữ nguyên cả từ và tô màu phần đang học.</p><p><b>Thử học 10 mục mỗi ngày.</b> Chọn một nhóm, đọc hai ví dụ và tự đoán phần nghĩa chung. Bấm “Ôn bằng thẻ” để luyện tối đa 10 mục từ kết quả đang lọc, ưu tiên mục chưa nhớ. Khi xếp theo mức phổ biến, thẻ đi theo thứ tự đang hiển thị trong từng trạng thái học. Hôm sau, ôn lại trước khi học nhóm mới.</p>
 <p><b>Đọc từ phải sang trái khi cần nhận diện từ loại.</b> Trong <span lang="en">disagreement</span>, đuôi <b>-ment</b> gợi ý danh từ, <b>agree</b> là đồng ý, còn <b>dis-</b> đảo nghĩa. Vậy <span lang="en">disagreement</span> là sự bất đồng. Tiền tố còn chỉ thời gian, vị trí và mức độ. Hậu tố thường gợi ý từ loại nhưng vẫn có ngoại lệ, như <span lang="en">friendly</span> thường là tính từ.</p>
 <p><b>200 mục “Gốc từ”</b> gồm 50 từ cơ sở dùng độc lập, 110 mục gốc La-tinh và 40 mục gốc Hy Lạp, bao gồm cả các dạng kết hợp. Dấu / ngăn các biến thể trong cùng một mục. Phần tô màu giúp nhận ra họ từ, đôi khi qua lịch sử phát triển của từ. Chẳng hạn <span lang="en">port</span> trong <span lang="en">transport</span> gợi ý “mang, chở”, còn <span lang="en">port</span> đứng riêng có thể là “cảng”. Hãy kiểm tra nghĩa trong ngữ cảnh.</p>
 <p>Các mục được xếp theo nghĩa và cách dùng. Các liên tưởng giúp ghi nhớ, kể cả khi các từ không cùng nguồn gốc. Chưa có căn cứ để khẳng định học các mục này sẽ hiểu được 42.000 từ. Các nguồn sau giải thích cách cấu tạo từ và nguồn gốc của chúng.</p>
@@ -350,10 +359,10 @@ const wholeBases=new Set(data.slice(0,50).map(d=>d.t));
 const prefixSet=new Set(data.filter(d=>d.k===1).flatMap(d=>d.t.replaceAll('-','').split('/')));
 const suffixSet=new Set(data.filter(d=>d.k===2).flatMap(d=>d.t.replaceAll('-','').split('/')));
 function samplePool(rows){
- const key=rows.map(d=>d.id).join(',');
+ const key=sorting.value+rows.map(d=>d.id).join(',');
  if(key===poolKey&&pool.length)return;
  poolKey=key;
- const sorted=[...rows].sort((a,b)=>a.id-b.id);
+ const sorted=sorting.value==='default'?[...rows].sort((a,b)=>a.id-b.id):rows;
  pool=samples.filter(r=>sorted.some(d=>d.t.replaceAll('-','').split('/').includes(r[[1,0,2][d.k]])))
    .map(([p,r,s,m])=>({w:p+r+s,m,parts:[[p,1],[r,0],[s,2]]}));
  for(const d of sorted)for(const [w,m,part] of d.e){
@@ -400,6 +409,26 @@ function theme(dark){
 theme((get('theme')|| (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark');
 $('theme').onclick=()=>{let dark=!document.documentElement.classList.contains('dark');theme(dark);set('theme',dark?'dark':'light')};
 let tab=-1,shown=[];
+const sorting=$('sorting');
+const savedSort=get('sort');
+if(['rare','common'].includes(savedSort))sorting.value=savedSort;
+// wordfreq large_en 3.1.1, Zipf scores in hundredths for the dictionary examples.
+const zipf100={"reread":300,"readable":329,"rewrite":347,"writer":469,"learner":335,"unlearn":245,"teacher":488,"teachable":253,"misspell":226,"spelling":400,"rethink":347,"overthink":270,"unknown":453,"knowledge":496,"misunderstand":315,"understanding":482,"speaker":449,"loudspeaker":295,"listener":352,"listening":466,"worker":443,"overwork":262,"payment":466,"prepay":223,"employee":450,"employer":422,"manager":497,"management":513,"planner":353,"unplanned":314,"booking":386,"overbook":144,"resend":214,"sender":321,"unpack":304,"packaging":396,"shipment":376,"shipping":452,"seller":401,"resell":293,"reuse":337,"useless":422,"undo":357,"redo":319,"remake":379,"maker":423,"rebuild":390,"builder":385,"unload":324,"overload":350,"unlock":390,"lockable":210,"refill":324,"overfill":177,"printer":393,"reprint":339,"washable":261,"dishwasher":329,"disconnect":346,"reconnect":317,"hopeful":379,"hopeless":371,"careful":459,"careless":360,"helpful":443,"helpless":369,"fearless":355,"fearful":358,"joyful":340,"enjoy":509,"harmful":397,"harmless":379,"painful":432,"painless":316,"distrust":340,"trustworthy":351,"dislike":389,"likeable":302,"disagree":409,"agreement":488,"kindness":400,"unkind":299,"unfair":417,"fairness":377,"unsafe":367,"safely":422,"unclear":393,"clearly":492,"slowly":463,"slowness":262,"quickly":500,"quicken":286,"weaken":349,"weakness":419,"darken":288,"darkness":430,"soften":336,"softness":299,"enrich":330,"richness":326,"transport":468,"portable":397,"movement":497,"motion":459,"recede":271,"procession":357,"progress":478,"gradual":367,"current":527,"excursion":333,"convene":304,"intervention":426,"reduce":473,"aqueduct":293,"tractor":378,"attract":420,"repel":320,"propulsion":346,"transmit":367,"mission":487,"predict":408,"dictate":358,"describe":456,"manuscript":392,"vocal":416,"revoke":326,"exclamation":309,"proclaim":327,"eloquent":321,"elocution":227,"narrator":381,"narrative":439,"verbal":391,"proverb":314,"literate":327,"literature":462,"signal":462,"signature":425,"nominate":357,"denomination":331,"audible":345,"audience":473,"video":543,"visible":439,"inspect":363,"spectator":351,"sensitive":446,"sentiment":403,"recognize":452,"cognition":334,"science":512,"conscious":418,"credible":377,"credit":500,"memory":481,"commemorate":349,"mental":483,"mentality":376,"doctrine":398,"docile":293,"construct":398,"structure":484,"factory":455,"effect":502,"transform":404,"formation":449,"creative":460,"creator":421,"generate":422,"generation":482,"fabricate":289,"prefabricated":279,"operate":450,"cooperation":430,"laboratory":431,"laborious":280,"postpone":348,"position":521,"location":486,"relocate":344,"eject":299,"projectile":326,"compress":307,"pressure":501,"interrupt":361,"rupture":328,"fragment":355,"fracture":370,"section":500,"dissect":290,"decide":478,"incision":316,"exclude":378,"inclusion":402,"ligament":334,"obligation":407,"flexible":413,"reflect":439,"convert":411,"reverse":437,"capture":442,"accept":485,"retention":381,"retain":416,"comprehend":370,"prehensile":211,"consume":388,"consumption":435,"donate":404,"donor":392,"distribute":379,"contribute":434,"dissolve":349,"solution":484,"preserve":419,"conserve":337,"merchant":408,"commerce":437,"valid":438,"value":515,"civic":400,"civilian":423,"population":501,"popular":507,"society":517,"associate":439,"community":534,"communicate":420,"regulate":387,"direct":491,"legal":508,"legislation":455,"jury":449,"justice":497,"equal":465,"equity":430,"pacify":273,"pacifist":307,"military":520,"militia":388,"temporary":448,"contemporary":449,"annual":494,"biennial":325,"diary":409,"diurnal":269,"nocturnal":324,"nocturne":259,"durable":368,"duration":414,"final":528,"infinite":416,"terminate":365,"terminal":431,"circular":396,"circulate":317,"spatial":376,"spatially":275,"lateral":375,"bilateral":372,"magnify":277,"magnitude":400,"minimum":469,"minimize":380,"major":530,"majority":494,"longitude":326,"prolong":321,"brevity":285,"abbreviate":223,"altitude":392,"altimeter":248,"plenty":472,"plentiful":336,"numerous":465,"numerical":365,"quantity":407,"quantify":324,"partial":417,"partition":367,"aquatic":362,"aquarium":356,"terrain":394,"terrestrial":348,"marine":453,"submarine":381,"solar":453,"solstice":310,"lunar":377,"lunation":141,"lucid":327,"illuminate":330,"floral":377,"florist":301,"arboreal":234,"arboretum":280,"ignite":335,"ignition":368,"fluid":422,"influx":358,"survive":452,"vital":438,"mortal":386,"immortal":377,"native":469,"prenatal":316,"corpse":376,"corporate":464,"manual":432,"manufacture":398,"pedal":364,"pedestrian":371,"dental":411,"dentist":386,"ocular":294,"binoculars":310,"animal":481,"animate":314,"respiration":305,"inspire":400,"biology":422,"biography":389,"geography":398,"geology":376,"autograph":349,"photograph":423,"telephone":441,"microphone":372,"photography":445,"photosynthesis":303,"geometry":388,"thermometer":322,"microscope":350,"telescope":375,"chronology":322,"synchronize":271,"dialogue":429,"logic":436,"technique":447,"technology":509,"hydrate":303,"hydroelectric":311,"thermal":404,"thermostat":310,"aerial":391,"aerodynamics":293,"astronomy":363,"astronaut":360,"cosmic":378,"cosmology":298,"monolith":281,"lithography":271,"pyrotechnics":260,"pyromania":165,"electric":472,"electron":382,"morphology":341,"metamorphosis":303,"monochrome":304,"chromatic":291,"cardiology":307,"cardiac":384,"dermatology":293,"epidermis":271,"neuron":316,"neurology":323,"psychology":431,"psychological":427,"sympathy":401,"pathology":357,"phobia":310,"claustrophobia":256,"therapy":452,"therapist":397,"hematology":262,"hemoglobin":292,"osteoporosis":299,"gastric":330,"gastritis":238,"anthropology":365,"philanthropy":332,"democracy":451,"demographic":392,"politics":487,"metropolis":357,"democrat":424,"autocracy":262,"philosophy":449,"bibliophile":212,"philosopher":372,"sophist":202,"bibliography":382,"bibliomania":116,"theology":392,"theocracy":259,"synonym":313,"anonymous":417,"bicycle":398,"recycle":335,"unhappy":406,"untie":251,"impossible":478,"irregular":370,"nonprofit":386,"nonverbal":266,"atypical":312,"anaerobic":297,"dishonest":352,"disassemble":258,"deactivate":297,"defrost":250,"misread":296,"misplace":228,"malfunction":329,"malnutrition":324,"antivirus":290,"antiwar":260,"counterattack":288,"counterargument":196,"enable":430,"empower":351,"foresee":318,"forearm":328,"preview":396,"preorder":303,"midday":337,"midterm":331,"postwar":341,"postgraduate":328,"reopen":342,"reconsider":363,"intranet":254,"intracellular":302,"international":536,"intercity":266,"transatlantic":320,"transcontinental":277,"extracurricular":299,"extraterrestrial":310,"coauthor":258,"coworker":329,"subway":405,"subgroup":308,"superhuman":311,"superpower":322,"hypoactive":147,"hypothermia":298,"hyperactive":276,"hypertension":341,"underpay":172,"underestimate":369,"overcharge":249,"overestimate":283,"outperform":301,"outsell":213,"ultralight":265,"ultraviolet":333,"semicircle":227,"semifinal":324,"monolingual":236,"monologue":327,"unicycle":237,"unilateral":335,"bilingual":352,"bicultural":192,"triangle":393,"tricycle":279,"multinational":356,"multitask":250,"microchip":287,"microorganism":232,"macroeconomics":268,"macroscopic":266,"minibus":275,"miniskirt":238,"driver":475,"actor":465,"trainee":343,"interviewee":270,"pianist":348,"artist":480,"musician":401,"historian":390,"lioness":275,"princess":453,"production":514,"decision":509,"development":531,"improvement":449,"baggage":374,"breakage":290,"failure":472,"departure":422,"performance":516,"confidence":465,"bakery":367,"robbery":397,"happiness":444,"politeness":293,"ability":496,"safety":497,"friendship":439,"leadership":477,"childhood":451,"neighborhood":450,"freedom":486,"kingdom":462,"realism":369,"optimism":366,"zoology":319,"sociology":378,"affordable":422,"accessible":418,"useful":472,"powerful":485,"homeless":426,"wireless":420,"waterproof":355,"soundproof":243,"dangerous":479,"ambitious":395,"active":493,"supportive":405,"rainy":374,"dusty":367,"tiresome":308,"troublesome":339,"national":551,"personal":520,"economic":510,"scientific":467,"planetary":356,"dietary":370,"greenish":301,"childish":373,"childlike":294,"lifelike":275,"bored":420,"excited":474,"boring":443,"exciting":454,"modernize":303,"organise":350,"simplify":346,"purify":306,"widen":325,"shorten":338,"activate":376,"motivate":360,"carefully":446,"quietly":415,"homeward":270,"backwards":404,"clockwise":320,"lengthwise":261};
+for(const d of data){
+ const nums=d.e.map(([word])=>zipf100[word]).filter(Number.isFinite);
+ d.freq=nums.length?Math.round(nums.reduce((a,b)=>a+b,0)/nums.length):null;
+ d.freqCount=nums.length;
+}
+function byPopularity(a,b){
+ if(a.freq===null||b.freq===null)return Number(a.freq===null)-Number(b.freq===null)||a.id-b.id;
+ return (sorting.value==='common'?b.freq-a.freq:a.freq-b.freq)||a.id-b.id;
+}
+function badge(d){
+ if(sorting.value==='default')return '';
+ const label=d.freq===null?'Chưa có dữ liệu':'Zipf '+(d.freq/100).toFixed(2).replace('.',',')+(d.freqCount===1?' · 1 ví dụ':'');
+ return '<small class="zipf">'+label+'</small>';
+}
+sorting.onchange=()=>{set('sort',sorting.value);$('jump').value='';render()};
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim();
 data.forEach((d,i)=>{d.id=i;d.search=norm([d.t,d.m,d.g,...d.e.flat(),...samples.filter(r=>r[[1,0,2][d.k]]===d.t.replaceAll('-','').split('/')[0]).map(r=>r.slice(0,3).join('')+' '+r[3])].join(' '))});
 
@@ -454,6 +483,10 @@ $('jump').onchange=()=>{
 function paintGroups(){
  const accepted=new Set(shown);
  const groups=order.map(i=>({i,l:links[i],rows:links[i].items.filter(d=>accepted.has(d))})).filter(x=>x.rows.length);
+ if(sorting.value!=='default'){
+  groups.forEach(g=>g.rows.sort(byPopularity));
+  groups.sort((a,b)=>byPopularity(a.rows[0],b.rows[0]));
+ }
  shown=groups.flatMap(x=>x.rows);
  const previousJump=$('jump').value;
  $('jump').innerHTML='<option value="">Đến nhóm… · '+groups.length+'</option>'+groups.map(({i,l})=>'<option value="family'+i+'">'+l.title+'</option>').join('');
@@ -467,7 +500,7 @@ function paintGroups(){
    if([66,64,62,67,71].includes(i)&&j===1)sep='↔';
    return '<span class="node">'+(j?'<span class="join">'+sep+'</span>':'')+'<span class="chainItem k'+d.k+(accepted.has(d)?'':' mutedPart')+'"><b lang="en">'+d.t+'</b> '+d.hint[0]+'</span></span>';
   }).join('');
-  return '<section tabindex="-1" class="family" id="family'+i+'"><div class="familyHead"><div class="between"><h2>'+l.title+'</h2><button class="quizFamily" data-family="'+i+'">Ôn '+rows.length+' thẻ</button></div><div class="chain">'+parts+'</div><p>'+l.note+'</p></div><div class="vrow vhead"><span>Thành phần</span><span>Hình dung</span><span>Ý nghĩa</span><span>Ví dụ liên tưởng</span><span>Nhớ</span></div>'+rows.map(d=>'<article class="vrow k'+d.k+'"><button class="root" data-link="'+d.id+'" aria-haspopup="dialog" aria-label="Liên tưởng với '+d.t+'"><span lang="en">'+d.t+'</span></button><div class="cue">'+hint(d)+'</div><div class="sense">'+d.m+'</div>'+single(d,l)+'<button class="square check" data-id="'+d.id+'" aria-label="Đã nhớ '+d.t+'" aria-pressed="'+known.has(d.t)+'"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></button></article>').join('')+'</section>';
+  return '<section tabindex="-1" class="family" id="family'+i+'"><div class="familyHead"><div class="between"><h2>'+l.title+'</h2><button class="quizFamily" data-family="'+i+'">Ôn '+rows.length+' thẻ</button></div><div class="chain">'+parts+'</div><p>'+l.note+'</p></div><div class="vrow vhead"><span>Thành phần</span><span>Hình dung</span><span>Ý nghĩa</span><span>Ví dụ liên tưởng</span><span>Nhớ</span></div>'+rows.map(d=>'<article class="vrow k'+d.k+'"><button class="root" data-link="'+d.id+'" aria-haspopup="dialog" aria-label="Liên tưởng với '+d.t+'"><span lang="en">'+d.t+'</span></button><div class="cue">'+hint(d)+'</div><div class="sense">'+d.m+badge(d)+'</div>'+single(d,l)+'<button class="square check" data-id="'+d.id+'" aria-label="Đã nhớ '+d.t+'" aria-pressed="'+known.has(d.t)+'"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></button></article>').join('')+'</section>';
  }).join('');
 }
 function openLinks(d){
@@ -518,6 +551,10 @@ function examples(d){return d.e.map(([w,m,p])=>{let i=d.k===2?w.length-p.length:
 function render(){
  const q=norm($('query').value),g=$('group').value,state=$('status').value;
  shown=data.filter(d=>(tab<0||tab===d.k)&&(!g||g===d.g)&&(state==='all'||(state==='done')===known.has(d.t))&&d.search.includes(q));
+ const ranked=sorting.value!=='default';
+ if(ranked)shown.sort(byPopularity);
+ $('freqInfo').hidden=!ranked;
+ $('sortScope').textContent=visual?'· Xếp theo nhóm, rồi theo từng mục':'· Xếp chung toàn bộ kết quả';
  samplePool(shown);
  $('score').textContent=known.size+' / '+data.length;document.querySelector('progress').value=known.size;
  $('count').textContent=shown.length+' mục · '+shown.length*2+' ví dụ';
@@ -526,18 +563,18 @@ function render(){
  $('visual').setAttribute('aria-pressed',visual);
  $('flat').setAttribute('aria-pressed',!visual);
  $('jump').hidden=!visual||!shown.length;
- $('reset').hidden=!q&&!g&&tab<0&&state==='all';$('study').disabled=!shown.length;
+ $('reset').hidden=!q&&!g&&tab<0&&state==='all'&&!ranked;$('study').disabled=!shown.length;
  markPickers();
  if(visual&&shown.length)return paintGroups();
- $('list').innerHTML=shown.length?'<div class="titleRow"><span>Thành phần</span><span>Nghĩa gợi nhớ</span><span>Ví dụ Anh – Việt</span><span>Nhớ</span></div>'+shown.map(d=>'<article class="row k'+d.k+'"><button class="root" data-link="'+d.id+'" aria-haspopup="dialog" aria-label="Xem liên tưởng cho '+d.t+'"><span lang="en">'+d.t+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg></button><div class="gloss">'+d.m+'<small>'+d.g+'</small></div>'+examples(d)+'<button class="square check" data-id="'+d.id+'" aria-label="Đã nhớ '+d.t+'" aria-pressed="'+known.has(d.t)+'"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></button></article>').join(''):'<div class="empty">Chưa có mục phù hợp.<br><button id="clear">Xóa bộ lọc</button></div>';
+ $('list').innerHTML=shown.length?'<div class="titleRow"><span>Thành phần</span><span>Nghĩa gợi nhớ</span><span>Ví dụ Anh – Việt</span><span>Nhớ</span></div>'+shown.map(d=>'<article class="row k'+d.k+'"><button class="root" data-link="'+d.id+'" aria-haspopup="dialog" aria-label="Xem liên tưởng cho '+d.t+'"><span lang="en">'+d.t+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg></button><div class="gloss">'+d.m+'<small>'+d.g+'</small>'+badge(d)+'</div>'+examples(d)+'<button class="square check" data-id="'+d.id+'" aria-label="Đã nhớ '+d.t+'" aria-pressed="'+known.has(d.t)+'"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></button></article>').join(''):'<div class="empty">Chưa có mục phù hợp.<br><button id="clear">Xóa bộ lọc</button></div>';
 }
-function reset(){tab=-1;$('group').value='';$('jump').value='';$('query').value='';$('status').value='all';tabs();render()}
+function reset(){sorting.value='default';set('sort','default');tab=-1;$('group').value='';$('jump').value='';$('query').value='';$('status').value='all';tabs();render()}
 $('tabs').onclick=e=>{let b=e.target.closest('button');if(b){tab=+b.dataset.tab;tabs();render();$('tabs').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
 
 $('pairStudy').onclick=()=>start(['hypo-','hyper-','under-','over-','sub-','super-'].map(t=>data.find(d=>d.t===t)));
 $('query').oninput=render;$('group').onchange=render;$('status').onchange=render;$('reset').onclick=reset;
 function remember(d,yes){if(yes)known.add(d.t);else known.delete(d.t);set('learned',JSON.stringify([...known]))}
-$('list').onclick=e=>{if(e.target.id==='clear')return reset();const groupQuiz=e.target.closest('[data-family]');if(groupQuiz)return start(links[groupQuiz.dataset.family].items.filter(d=>shown.includes(d)));const trigger=e.target.closest('[data-link]');if(trigger)return openLinks(data[trigger.dataset.link]);let b=e.target.closest('[data-id]');if(!b)return;let d=data[b.dataset.id],idx=shown.indexOf(d);remember(d,!known.has(d.t));render();($('list').querySelectorAll('.check')[Math.min(idx,shown.length-1)]||$('clear')).focus({preventScroll:true})};
+$('list').onclick=e=>{if(e.target.id==='clear')return reset();const groupQuiz=e.target.closest('[data-family]');if(groupQuiz)return start(shown.filter(d=>links[groupQuiz.dataset.family].items.includes(d)));const trigger=e.target.closest('[data-link]');if(trigger)return openLinks(data[trigger.dataset.link]);let b=e.target.closest('[data-id]');if(!b)return;let d=data[b.dataset.id],idx=shown.indexOf(d);remember(d,!known.has(d.t));render();($('list').querySelectorAll('.check')[Math.min(idx,shown.length-1)]||$('clear')).focus({preventScroll:true})};
 let deck,missed,current,flipped;
 function start(arr){deck=arr;current=0;missed=[];if(!$('modal').open)$('modal').showModal();card()}
 function card(){
@@ -554,7 +591,7 @@ function card(){
  function rate(ok){remember(d,ok);if(!ok)missed.push(d);current++;card()}
  $('yes').onclick=()=>rate(true);$('later').onclick=()=>rate(false);
 }
-$('study').onclick=()=>{let arr=shown.slice();for(let j=arr.length-1;j>0;j--){let i=Math.floor(Math.random()*(j+1));[arr[j],arr[i]]=[arr[i],arr[j]]}arr.sort((a,b)=>Number(known.has(a.t))-Number(known.has(b.t)));start(arr.slice(0,10))};
+$('study').onclick=()=>{let arr=shown.slice();if(sorting.value==='default')for(let j=arr.length-1;j>0;j--){let i=Math.floor(Math.random()*(j+1));[arr[j],arr[i]]=[arr[i],arr[j]]}arr.sort((a,b)=>Number(known.has(a.t))-Number(known.has(b.t)));start(arr.slice(0,10))};
 $('close').onclick=()=>$('modal').close();$('modal').onclose=render;
 $('up').onclick=()=>{document.querySelector('.tools').scrollIntoView({block:'start'});$('tabs').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
 addEventListener('scroll',()=>{$('up').hidden=scrollY<720},{passive:true});
