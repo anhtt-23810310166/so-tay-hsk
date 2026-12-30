@@ -373,6 +373,70 @@ select option:checked,.filters select option:checked{background:var(--chosen);co
  #pvAnswers{grid-template-columns:1fr}
 }
 @media print{.bookNav,#pvReset,.pvNote{display:none}.pvRow{break-inside:avoid}}
+
+#pvTools{flex-wrap:wrap}
+#pvTools .find{min-width:min(100%,260px)}
+#pvTabs{flex-wrap:wrap}
+#pvLinks{background:var(--card);padding:14px 18px;margin-bottom:16px;border:1px solid var(--line);border-radius:15px}
+#pvLinks .pvStrip{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#pvLinks button{min-height:38px;padding:6px 12px;gap:7px;font-size:14px;background:var(--hover)}
+#pvLinks button[aria-pressed=true],#pvLinks button:hover{background:var(--tone);color:var(--t);border-color:var(--t)}
+#pvLinks small{font-weight:400}
+#pvFilters select{max-width:205px}
+#pvTabs button{padding:8px 10px}
+#pvTableHead{background:var(--hover);color:var(--dim);font-weight:600;font-size:13px}
+#pvTableHead span:last-child{text-align:center}
+.pvRow{grid-template-columns:minmax(210px,25%) 1fr 44px}
+.pvPhrase{flex-wrap:wrap;align-self:start}
+.pvPhrase button{font-size:16px;line-height:1.35}
+.pvSense.short{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.pvSense.short small{color:var(--ink);font-size:14px}
+.pvSense .pvParticle{padding:1px 3px}
+#pvPager{display:flex;justify-content:center;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
+#pvDemo .tile{font-size:clamp(18px,2.25vw,31px);min-height:80px;padding:10px;overflow-wrap:anywhere}
+#pvDemo .parts{grid-template-columns:minmax(0,1fr) auto minmax(0,1.15fr)}
+#pvCompare{align-items:center;gap:10px}
+#pvCompare button{padding:0;min-width:44px;border-radius:50%;font-size:20px}
+#pvCompare span{color:#c5cfe2;font-size:13px;text-align:center}
+#pvAnswers button{min-width:0;overflow-wrap:anywhere}
+#pvScope{font-size:13px;line-height:1.75;margin:0 0 14px}
+#pvScope div{padding:0 16px 12px}
+#pvScope summary{cursor:pointer;padding:12px 16px;font-weight:600}
+#pvScope a{color:inherit}
+#pvTools .find input{font-size:14px}
+#pvPage{min-width:205px;max-width:100%}
+@media(max-width:800px){
+ .pvRow{grid-template-columns:minmax(0,1fr) 44px}
+ #pvTableHead{display:none}
+ #pvTabs{justify-content:start}
+ .pvPhrase button{font-size:15px}
+}
+@media(max-width:620px){
+ #pvTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:3px}
+ #pvTabs button{flex-direction:column;gap:1px;padding:6px 0;font-size:12px;white-space:nowrap}
+ #pvTabs i{display:none}
+ #pvFilters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #pvFilters select{width:100%;max-width:none;font-size:12px;min-width:0}
+ #pvCount{grid-column:1/-1;margin:0}
+ #pvRelated,#pvTable{padding-inline:3px}
+ #pvPage{width:100%}
+ #pvLinks{padding:12px}
+ #pvLinks button{font-size:13px;padding:5px 9px}
+ #pvDemo .tile{font-size:19px;min-height:68px;padding:6px}
+ .pvSense.short{grid-template-columns:1fr;gap:2px}
+ .pvSense.short small{color:var(--dim)}
+ #pvPager button{font-size:13px;padding:6px 10px}
+}
+@media print{#pvLinks,#pvPager,#pvScope{display:none}}
+.pvGloss{font-weight:500;font-size:14px;color:var(--ink)}
+.pvCross{font-size:13px;font-weight:600;background:var(--tone);color:var(--t);padding:7px 12px;min-height:38px}
+.pvCross:hover{border-color:var(--t)}
+#pvDemo .tile small{line-height:1.35;font-weight:500;font-size:12px}
+#pvDemo .tile{height:100%}
+#pvLinks .pvStrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px}
+#pvLinks button{display:block;text-align:left;line-height:1.45;padding:10px 12px}
+#pvLinks button small{font-size:12px}
+@media(max-width:540px){#pvLinks .pvStrip{grid-template-columns:1fr 1fr}#pvLinks button{padding:8px}#pvDemo .tile small{font-size:11px}.pvGloss{font-size:13px}}
 </style></head><body>
 <header><div class="wrap"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#182642"/><g transform="rotate(-12 20 20)"><rect x="7" y="12" width="7" height="19" rx="3" fill="#76e4ed"/><rect x="16.5" y="7" width="7" height="24" rx="3" fill="#ffcf60"/><rect x="26" y="15" width="7" height="16" rx="3" fill="#cfb2ff"/></g></svg>Wordkit</div>
 <a class="toHSK" href="../" aria-label="Sổ tay HSK">HSK ↗</a><div class="stats" id="wordStats"><span title="Tổng tiến độ trên toàn bộ thẻ">Đã nhớ <b id="score"></b></span><progress max="280" value="0" aria-label="Tiến độ học"></progress></div><div class="stats" id="pvStats" hidden><span>Đã nhớ <b id="pvScore"></b></span><progress id="pvProgress" aria-label="Tiến độ cụm động từ"></progress></div><button id="theme" class="square"></button></div></header>
@@ -415,31 +479,42 @@ select option:checked,.filters select option:checked{background:var(--chosen);co
 </details></div></div>
 <section id="phrasalMode" hidden>
  <div class="hero">
-  <div><div class="eyebrow">Phrasal verbs</div>
-   <h1><span id="pvTotal"></span> cụm động từ</h1>
-   <p>Động từ đi cùng một tiểu từ như <b>off</b> hay <b>away</b> có thể đổi hẳn nghĩa. So sánh ba câu mẫu rồi bấm vào từng phần để tìm các cụm liên quan.</p>
-   <button class="start" id="pvStudy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 14h3m2 0h3"/></svg>Luyện theo câu</button>
+  <div><div class="eyebrow">Phrasal verbs &amp; more</div>
+   <h1><span id="pvTotal"></span> cụm với động từ</h1>
+   <p>Học cụm động từ, động từ đi với giới từ và các cách nói cố định. Chọn ô vàng để giữ động từ, ô xanh để giữ phần sau. So sánh các ví dụ để thấy nghĩa thay đổi.</p>
+   <button class="start" id="pvStudy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 14h3m2 0h3"/></svg>Luyện điền từ</button>
   </div>
   <div class="demo">
-   <div id="pvCompare" role="group" aria-label="So sánh ba cụm mẫu"></div>
+   <div id="pvCompare" role="group" aria-label="Chuyển cụm mẫu"></div>
    <div id="pvDemo" aria-live="polite"></div>
   </div>
  </div>
  <div class="tools" id="pvTools">
-  <div class="views"><div role="group" aria-label="Cách nhóm cụm động từ">
-   <button id="pvVerb">Theo động từ</button><button id="pvPart">Theo tiểu từ</button>
-  </div></div>
-  <label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="pvQuery" type="search" aria-label="Tìm cụm động từ" placeholder="Tìm take off, took, cất cánh…" autocomplete="off"></label>
+  <div id="pvTabs" class="tags" role="group" aria-label="Chọn cách học cụm từ"></div>
+  <label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="pvQuery" type="search" aria-label="Tìm cụm động từ" placeholder="Tìm take off, put up with, chịu đựng…" autocomplete="off"></label>
  </div>
- <div class="filters">
-  <select id="pvGroup" aria-label="Chọn nhóm cụm động từ"></select>
+ <div class="filters" id="pvFilters">
+  <select id="pvGroup" aria-label="Chọn động từ"></select>
+  <select id="pvEnd" aria-label="Chọn phần sau"></select>
   <select id="pvStatus" aria-label="Tiến độ cụm động từ"><option value="all">Mọi trạng thái</option><option value="new">Chưa nhớ</option><option value="done">Đã nhớ</option></select>
+  <select id="pvOrder" aria-label="Sắp xếp cụm từ"><option value="learn">Gợi ý học</option><option value="az">A → Z</option><option value="za">Z → A</option><option value="many">Nhóm nhiều cụm trước</option></select>
   <button id="pvReset" class="quiet">Xóa bộ lọc</button>
   <span id="pvCount" class="muted" role="status"></span>
  </div>
- <p class="muted pvNote">Bấm vào phần màu vàng để xem các cụm cùng động từ, màu xanh để so sánh các cụm cùng tiểu từ. Bấm ✓ khi đã nhớ cả cụm.</p>
+ <div id="pvLinks" hidden></div>
+ <div class="views">
+  <div role="group" aria-label="Kiểu xem cụm từ"><button id="pvRelated">Nhóm liên tưởng</button><button id="pvTable">Bảng tra cứu</button></div>
+  <select id="pvPage" aria-label="Chọn trang cụm từ"></select>
+ </div>
+ <p class="muted pvNote" id="pvHint">Bấm ô vàng để so sánh cùng động từ, ô xanh để xem cùng phần sau. Nghĩa từng phần chỉ là gợi ý. Bấm ✓ khi đã nhớ cả cụm.</p>
  <details class="pvNote family"><summary style="padding:12px 16px;cursor:pointer;font-weight:600">Vì sao lại nói <i>take it off</i>?</summary><p style="padding:0 16px 16px">Khi nói về việc cởi áo, bạn có thể nói <b>take off your coat</b> hoặc <b>take your coat off</b>. Nếu thay áo bằng <b>it</b>, hãy đặt đại từ ở giữa → <b>take it off</b>. Tương tự, <b>take it away</b> là mang nó đi và <b>close it off</b> là chặn lối đó lại. Với <b>look after</b>, hai phần luôn đi liền → <b>look after it</b>.</p></details>
+ <details class="family" id="pvScope"><summary>Động từ, tiểu từ và giới từ khác nhau thế nào?</summary><div>
+ <p><b>Động từ</b> là từ đứng đầu, chẳng hạn <i>take</i>. <b>Phần sau</b> có thể là tiểu từ như <i>off</i> trong <i>take off</i>, giới từ như <i>on</i> trong <i>depend on</i> hoặc cả tổ hợp như <i>up with</i> trong <i>put up with</i>. Các phần này viết rời. Tiền tố và hậu tố thường viết liền với gốc từ.</p>
+ <p>Tab <b>3+ từ</b> gồm các cụm dài và cách nói cố định như <i>take care of</i>. Số đếm ở hai tab giữa là số động từ và phần sau khác nhau. Mỗi cụm chỉ tính một lần, dù có nhiều nghĩa.</p>
+ <p>Đọc thêm về <a href="https://dictionary.cambridge.org/grammar/british-grammar/phrasal-verbs-and-multi-word" target="_blank" rel="noopener">các loại cụm động từ trên Cambridge</a>. Danh sách tham khảo <a href="https://langmaster.edu.vn/1000-cum-dong-tu-tieng-anh-co-ban-tu-a-z-du-dung-ca-doi" target="_blank" rel="noopener">Langmaster</a> và có bổ sung ví dụ, cụm từ mở rộng.</p>
+ </div></details>
  <div id="pvList"></div>
+ <div id="pvPager" hidden><button id="pvPrev">‹ Trước</button><span id="pvPosition" class="muted"></span><button id="pvNextPage">Sau ›</button></div>
  <p class="muted" id="pvSaveHint"></p><p class="muted pvFoot">Các liên tưởng chỉ gợi ý nghĩa. Một số cụm như <i>look after</i> và <i>look for</i> được học cùng ở đây. Xem thêm về <a href="https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/phrasal-verbs" target="_blank" rel="noopener">cách đặt tân ngữ</a> và đối chiếu <a href="https://dictionary.cambridge.org/dictionary/english/take-off" target="_blank" rel="noopener">take off</a>, <a href="https://dictionary.cambridge.org/dictionary/english/close-off" target="_blank" rel="noopener">close off</a>, <a href="https://dictionary.cambridge.org/dictionary/english/take-away" target="_blank" rel="noopener">take away</a>.</p>
  <dialog id="pvQuiz" aria-label="Luyện cụm động từ"><div class="between"><b id="pvStep"></b><button class="quiet square" id="pvClose" aria-label="Đóng bài luyện">✕</button></div><div id="pvQuestion" aria-live="polite"></div></dialog>
 </section></main>
@@ -695,7 +770,7 @@ tabs();render();
 ;
 (function phrasalVerbs(){
  const examples = `take off|✈️|cất cánh~Our plane {took} [off] at noon.~Máy bay của chúng tôi cất cánh lúc trưa.|cởi, tháo ra~It's warm inside. {Take} your coat [off].~Trong nhà ấm đấy. Cởi áo khoác ra đi.|phát triển nhanh~Her business {took} [off] last year.~Việc kinh doanh của cô ấy phát triển mạnh vào năm ngoái.
-take away|🥡|mang đi~Can you {take} these plates [away]?~Bạn dọn mấy cái đĩa này đi được không?|tước đi, lấy mất~They {took} my phone [away].~Họ lấy mất điện thoại của tôi.|rút ra bài học~What did you {take} [away] from the workshop?~Bạn rút ra được gì từ buổi hội thảo?
+take away|🥡|mang đi~Can you {take} these plates [away]?~Bạn dọn mấy cái đĩa này đi được không?|tước đi, lấy mất~They {took} my phone [away].~Họ lấy mất điện thoại của tôi.|rút ra bài học~What did you {take} [away] from the workshop?~Bạn rút ra được gì từ buổi hội thảo?|mua mang về~Two coffees to {take} [away], please.~Cho tôi hai cà phê mang về.
 take over|🔑|tiếp quản~Mia {took} [over] the family business.~Mia tiếp quản việc kinh doanh của gia đình.
 take up|🎸|bắt đầu một sở thích~I {took} [up] guitar last year.~Năm ngoái tôi bắt đầu tập đàn ghi-ta.|chiếm chỗ~The sofa {takes} [up] half the room.~Chiếc ghế chiếm nửa căn phòng.
 take out|🗑️|mang ra ngoài~Please {take} the trash [out].~Làm ơn mang rác ra ngoài.|đưa ai đi chơi, đi ăn~Ben {took} us [out] for dinner.~Ben đưa chúng tôi đi ăn tối.
@@ -792,77 +867,1640 @@ work on|💻|tập trung cải thiện, thực hiện~I'm {working} [on] my pron
   for:'Nhớ thứ đang cần tìm. Đặt nó sau for như trong look for my keys.',
   after:'Hình dung người đi theo để trông nom. Nói look after it, giữ after đứng trước it.'
  };
- const demo=[
-  ['take','off','Cởi áo ra','Take your coat off.'],
-  ['take','away','Mang áo đi','Take your coat away.'],
-  ['close','off','Chặn lối vào cầu','Close off the bridge.']
- ];
- function compare(i){
-  const [v,p,m,s]=demo[i];
-  [...$('pvCompare').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
-  $('pvDemo').innerHTML=`<div class="parts"><button class="tile" data-field="verb" value="${v}">${v}<small>Động từ</small></button>+<button class="tile" data-field="part" value="${p}">${p}<small>Tiểu từ</small></button></div><div class="meaning"><strong lang="en">${s}</strong>${m}</div>`;
+ const extra=`account for|{account} [for] the delay|giải thích sự chậm trễ
+account for|{account} [for] half the cost|chiếm nửa chi phí
+act as|{act} [as] a guide|làm hướng dẫn viên
+act on|{act} [on] a tip|hành động theo tin báo
+act out|{act} [out] a scene|diễn lại một cảnh
+act up|my phone may {act} [up]|điện thoại có thể bị trục trặc
+add in|{add} [in] the tax|tính cả thuế
+add on|{add} [on] a fee|tính thêm phí
+add to|{add} [to] the pressure|làm tăng áp lực
+add up|{add} [up] the bills|cộng các hóa đơn
+add up to|{add} [up to] ten dollars|tổng cộng là mười đô
+advance in|{advance} [in] your career|thăng tiến trong sự nghiệp
+advance on|{advance} [on] the city|tiến về phía thành phố
+advance to|{advance} [to] the final|lọt vào chung kết
+agree on|{agree} [on] a date|thống nhất ngày
+agree to|{agree} [to] a proposal|chấp thuận đề xuất
+agree with|{agree} [with] a colleague|đồng ý với đồng nghiệp
+aim at|{aim} [at] a target|nhắm vào mục tiêu
+allow for|{allow} [for] traffic|tính đến chuyện tắc đường
+amount to|{amount} [to] a refusal|chẳng khác nào từ chối
+answer for|{answer} [for] your actions|chịu trách nhiệm về hành động của mình
+answer to|{answer} [to] the director|chịu sự quản lý của giám đốc
+appeal to|{appeal} [to] young readers|thu hút độc giả trẻ
+apply for|{apply} [for] a visa|xin thị thực
+apply to|{apply} [to] all staff|áp dụng cho mọi nhân viên
+argue about|{argue} [about] money|tranh cãi về tiền
+argue against|{argue} [against] the plan|lập luận phản đối kế hoạch
+arrive at|{arrive} [at] a decision|đi đến quyết định
+ask about|{ask} [about] the price|hỏi về giá
+ask after|{ask} [after] my mother|hỏi thăm mẹ tôi
+ask around|{ask} [around] at work|hỏi nhiều người ở chỗ làm
+ask for|{ask} [for] a refund|yêu cầu hoàn tiền
+ask out|{ask} her [out]|mời cô ấy đi hẹn hò
+ask over|{ask} friends [over]|mời bạn đến nhà
+attend on|{attend} [on] the king|hầu cận nhà vua
+attend to|{attend} [to] a customer|chú tâm phục vụ khách hàng
+auction off|{auction} [off] old paintings|bán đấu giá tranh cũ
+back away|{back} [away] from the dog|lùi xa con chó
+back down|{back} [down] under pressure|nhượng bộ trước sức ép
+back off|{back} [off] a little|lùi lại một chút
+back out|{back} [out] at the last minute|rút lui vào phút chót
+back out of|{back} [out of] a deal|rút khỏi thỏa thuận
+back up|{back} [up] your files|sao lưu tệp
+back up|{back} [up] a claim|đưa bằng chứng củng cố lời khẳng định
+bail out|{bail} [out] a struggling bank|giải cứu ngân hàng gặp khó khăn
+balance out|{balance} [out] the costs|cân đối chi phí
+bank on|{bank} [on] a bonus|trông chờ tiền thưởng
+bargain for|more than I {bargained} [for]|nhiều hơn tôi dự tính
+base on|{base} it [on] facts|dựa vào sự thật để làm điều đó
+bear on|{bear} [on] the issue|liên quan đến vấn đề
+bear out|{bear} [out] my theory|chứng thực giả thuyết của tôi
+bear with|{bear} [with] me|kiên nhẫn với tôi
+beat up|{beat} [up] a stranger|đánh đập người lạ
+beaver away|{beaver} [away] at a report|cặm cụi làm báo cáo
+become of|what will {become} [of] us?|chúng ta rồi sẽ ra sao?
+begin at|{begin} [at] page ten|bắt đầu ở trang mười
+begin with|{begin} [with] a question|mở đầu bằng câu hỏi
+believe in|{believe} [in] yourself|tin vào bản thân
+belong to|{belong} [to] a club|là thành viên câu lạc bộ
+bet on|{bet} [on] a horse|đặt cược vào một con ngựa
+bite off|{bite} [off] a piece|cắn đứt một miếng
+black out|{black} [out] from the heat|ngất vì nóng
+blame for|{blame} me [for] it|đổ lỗi cho tôi về việc đó
+blend in|{blend} [in] with the crowd|hòa vào đám đông
+block off|{block} [off] the street|chặn con phố
+block out|{block} [out] the noise|ngăn tiếng ồn
+blow away|{blow} [away] the audience|khiến khán giả kinh ngạc
+blow out|{blow} [out] the candles|thổi tắt nến
+blow over|the scandal will {blow} [over]|vụ bê bối sẽ lắng xuống
+blow up|{blow} [up] a balloon|thổi phồng bóng
+boil down to|{boil} [down to] money|chung quy là chuyện tiền bạc
+boil over|the milk may {boil} [over]|sữa có thể sôi trào
+book in|{book} [in] at a hotel|làm thủ tục nhận phòng
+bounce back|{bounce} [back] after a loss|vực dậy sau thất bại
+bow out|{bow} [out] of the race|rút khỏi cuộc đua
+branch out|{branch} [out] into music|lấn sân sang âm nhạc
+break away|{break} [away] from the group|tách khỏi nhóm
+break away from|{break} [away from] tradition|thoát khỏi lối mòn truyền thống
+break into|{break} [into] a house|đột nhập vào nhà
+break off|{break} [off] talks|ngừng đàm phán
+break out of|{break} [out of] prison|vượt ngục
+break through|{break} [through] a barrier|vượt qua rào cản
+break up with|{break} [up with] a partner|chia tay người yêu
+breathe in|{breathe} [in] slowly|hít vào chậm
+breathe out|{breathe} [out] gently|thở ra nhẹ nhàng
+bring about|{bring} [about] change|tạo ra thay đổi
+bring along|{bring} [along] a friend|đưa bạn đi cùng
+bring forward|{bring} [forward] the meeting|đẩy lịch họp lên sớm
+bring off|{bring} [off] a difficult trick|thực hiện thành công một trò khó
+bring on|{bring} [on] a headache|gây đau đầu
+bring out|{bring} [out] a new model|tung ra mẫu mới
+bring over|{bring} [over] some snacks|mang ít đồ ăn vặt sang
+bring to|{bring} him [to]|làm anh ấy tỉnh lại
+brush aside|{brush} [aside] objections|gạt bỏ ý kiến phản đối
+brush off|{brush} [off] criticism|phớt lờ lời chỉ trích
+brush up on|{brush} [up on] my English|ôn lại tiếng Anh
+build on|{build} [on] past success|phát huy thành công trước đây
+build up|{build} [up] confidence|bồi đắp sự tự tin
+bump into|{bump} [into] an old friend|tình cờ gặp bạn cũ
+burn away|the fog will {burn} [away]|sương sẽ tan dưới nắng
+burn down|the house could {burn} [down]|ngôi nhà có thể cháy rụi
+burn out|{burn} [out] from overwork|kiệt sức vì làm quá nhiều
+burn up|{burn} [up] fuel|đốt hết nhiên liệu
+burst into|{burst} [into] tears|òa khóc
+burst out|{burst} [out] laughing|bật cười
+buy into|{buy} [into] an idea|tin và chấp nhận một ý tưởng
+buy out|{buy} [out] a partner|mua lại phần vốn của đối tác
+buy up|{buy} [up] all the land|mua gom hết đất
+call at|{call} [at] the next station|dừng ở ga tiếp theo
+call down|{call} [down] punishment on himself|tự chuốc lấy hình phạt
+call for|{call} [for] action|kêu gọi hành động
+call on|{call} [on] a neighbor|ghé thăm hàng xóm
+call on|{call} [on] the mayor to resign|kêu gọi thị trưởng từ chức
+call out|{call} [out] a name|gọi to một cái tên
+call up|{call} [up] a friend|gọi điện cho bạn
+calm down|{calm} [down] before speaking|bình tĩnh lại trước khi nói
+care about|{care} [about] the environment|quan tâm đến môi trường
+care for|{care} [for] a patient|chăm sóc bệnh nhân
+carry away|{carry} the boxes [away]|mang các thùng đi
+carry off|{carry} [off] first prize|giành giải nhất
+carry on|{carry} [on] working|tiếp tục làm việc
+carry on with|{carry} [on with] the lesson|tiếp tục bài học
+carry out|{carry} [out] a survey|tiến hành khảo sát
+carry over|{carry} [over] unused leave|chuyển ngày phép dư sang kỳ sau
+catch on|{catch} [on] quickly|nhanh chóng hiểu ra
+catch up|{catch} [up] after class|trò chuyện cập nhật tình hình sau giờ học
+catch up on|{catch} [up on] sleep|ngủ bù
+catch up with|{catch} [up with] the others|bắt kịp những người khác
+cater for|{cater} [for] children|đáp ứng nhu cầu trẻ em
+chance upon|{chance} [upon] an old diary|tình cờ tìm thấy nhật ký cũ
+change into|{change} [into] dry clothes|thay sang quần áo khô
+charge for|{charge} [for] delivery|tính phí giao hàng
+chase after|{chase} [after] a bus|chạy đuổi theo xe buýt
+chat up|{chat} [up] a stranger|bắt chuyện tán tỉnh người lạ
+check in|{check} [in] online|làm thủ tục trực tuyến
+check into|{check} [into] a hotel|đăng ký nhận phòng khách sạn
+check on|{check} [on] the baby|xem em bé có ổn không
+check out|{check} [out] by noon|trả phòng trước hoặc lúc trưa
+check out|{check} [out] this café|thử ghé quán cà phê này
+check up on|{check} [up on] a new employee|kiểm tra tình hình nhân viên mới
+cheer on|{cheer} [on] the team|cổ vũ đội nhà
+cheer up|{cheer} her [up]|làm cô ấy vui lên
+chew over|{chew} [over] an offer|suy đi tính lại một lời đề nghị
+chicken out|{chicken} [out] at the last second|chùn bước vào giây cuối
+chip in|{chip} [in] for a gift|góp tiền mua quà
+chop up|{chop} [up] an onion|thái nhỏ hành tây
+clean out|{clean} [out] the garage|dọn sạch nhà để xe
+clean up|{clean} [up] the kitchen|dọn dẹp bếp
+clear away|{clear} [away] the dishes|dọn bát đĩa đi
+clear out|{clear} [out] the attic|dọn hết đồ trên gác mái
+clear up|{clear} [up] a misunderstanding|làm rõ hiểu lầm
+climb down|{climb} [down] from a tree|trèo xuống khỏi cây
+close in|night began to {close} [in]|màn đêm bắt đầu bao trùm
+close in on|{close} [in on] a suspect|áp sát nghi phạm
+close up|{close} [up] the shop|đóng cửa hàng cuối ngày
+close with|{close} [with] a song|kết thúc bằng một bài hát
+come about|how did this {come} [about]?|việc này xảy ra thế nào?
+come across|{come} [across] a photo|tình cờ thấy tấm ảnh
+come across as|{come} [across as] confident|tạo ấn tượng tự tin
+come along|{come} [along] with us|đi cùng chúng tôi
+come apart|{come} [apart] at the seams|bục đường may
+come around|{come} [around] after surgery|tỉnh lại sau phẫu thuật
+come by|{come} [by] a rare book|kiếm được một cuốn sách hiếm
+come down|prices may {come} [down]|giá cả có thể giảm
+come down to|{come} [down to] luck|rốt cuộc tùy vào may mắn
+come down with|{come} [down with] a cold|bị cảm
+come in for|{come} [in for] criticism|hứng chịu chỉ trích
+come into|{come} [into] money|được thừa kế tiền
+come off|the label may {come} [off]|nhãn có thể bong ra
+come on|{come} [on] stage|bước lên sân khấu
+come out of|{come} [out of] a coma|tỉnh lại sau hôn mê
+come over|{come} [over] for dinner|sang nhà ăn tối
+come round|{come} [round] to my idea|dần chấp nhận ý tưởng của tôi
+come through|{come} [through] a crisis|vượt qua khủng hoảng
+come to|{come} [to] an agreement|đạt được thỏa thuận
+come under|{come} [under] pressure|chịu sức ép
+come up against|{come} [up against] resistance|vấp phải sự phản đối
+come up with|{come} [up with] a solution|nghĩ ra giải pháp
+compare with|{compare} it [with] mine|so sánh nó với cái của tôi
+complain about|{complain} [about] the noise|phàn nàn về tiếng ồn
+comply with|{comply} [with] the rules|tuân thủ quy định
+concentrate on|{concentrate} [on] the task|tập trung vào nhiệm vụ
+consign to|{consign} it [to] history|để chuyện đó lùi vào quá khứ
+consist of|{consist} [of] three parts|gồm ba phần
+contribute to|{contribute} [to] a fund|đóng góp vào quỹ
+cook up|{cook} [up] an excuse|bịa ra lý do
+cool down|{cool} [down] after a run|hạ nhiệt sau khi chạy
+cool off|{cool} [off] outside|ra ngoài cho dịu lại
+cope with|{cope} [with] stress|đối phó với căng thẳng
+copy out|{copy} [out] a poem|chép lại bài thơ
+count down|{count} [down] to midnight|đếm ngược đến nửa đêm
+count on|{count} [on] your support|trông cậy vào sự ủng hộ của bạn
+cover up|{cover} [up] a mistake|che giấu sai lầm
+crack down on|{crack} [down on] fraud|mạnh tay xử lý gian lận
+crack up|{crack} [up] at a joke|cười ngặt nghẽo vì câu đùa
+cross out|{cross} [out] a word|gạch bỏ một từ
+cut back|{cut} [back] this month|thắt chặt chi tiêu tháng này
+cut back on|{cut} [back on] sugar|giảm lượng đường tiêu thụ
+cut down|{cut} [down] a tree|đốn cây
+cut down on|{cut} [down on] coffee|uống ít cà phê hơn
+cut in|{cut} [in] during a debate|chen lời khi tranh luận
+cut into|{cut} [into] profits|làm giảm lợi nhuận
+cut off|{cut} [off] the power|ngắt điện
+cut out|{cut} [out] a picture|cắt rời một bức tranh
+cut up|{cut} [up] some fruit|cắt trái cây thành miếng
+deal in|{deal} [in] antiques|kinh doanh đồ cổ
+deal with|{deal} [with] complaints|xử lý khiếu nại
+decide on|{decide} [on] a venue|chốt địa điểm
+decide upon|{decide} [upon] a name|chọn tên
+depend on|{depend} [on] the weather|phụ thuộc thời tiết
+deprive of|{deprive} him [of] sleep|khiến anh ấy thiếu ngủ
+die away|the echoes {die} [away]|tiếng vọng tan dần
+die down|the wind may {die} [down]|gió có thể dịu đi
+die for|{die} [for] a cause|hy sinh vì lý tưởng
+die of|{die} [of] hunger|chết vì đói
+die out|some species may {die} [out]|vài loài có thể tuyệt chủng
+dig into|{dig} [into] the records|xem kỹ hồ sơ
+dig up|{dig} [up] old photos|lục tìm ảnh cũ
+dip into|{dip} [into] savings|dùng đến tiền tiết kiệm
+disagree with|{disagree} [with] a decision|không đồng tình với quyết định
+do away with|{do} [away with] paper forms|loại bỏ biểu mẫu giấy
+do over|{do} [over] the assignment|làm lại bài tập
+do up|{do} [up] your coat|cài áo khoác
+do without|{do} [without] a car|xoay xở khi không có ô tô
+double up|{double} [up] as a bed|kiêm luôn chức năng giường ngủ
+doze off|{doze} [off] on the train|ngủ gật trên tàu
+drag on|talks may {drag} [on]|đàm phán có thể kéo dài lê thê
+draw back|{draw} [back] in fear|lùi lại vì sợ
+draw in|{draw} [in] crowds|thu hút đám đông
+draw on|{draw} [on] experience|vận dụng kinh nghiệm
+draw up|{draw} [up] a contract|soạn hợp đồng
+dream about|{dream} [about] flying|mơ thấy mình bay
+dream of|{dream} [of] traveling|mơ ước đi du lịch
+dream up|{dream} [up] a game|nghĩ ra trò chơi
+dress down|{dress} [down] on Fridays|mặc giản dị vào thứ Sáu
+dress up|{dress} [up] for a party|diện đồ đi tiệc
+drink up|{drink} [up] your tea|uống hết trà
+drive at|what are you {driving} [at]?|ý bạn là gì?
+drive away|{drive} [away] customers|khiến khách bỏ đi
+drive off|{drive} [off] in a hurry|lái xe đi vội
+drop by|{drop} [by] after work|ghé qua sau giờ làm
+drop in|{drop} [in] for tea|ghé chơi uống trà
+drop in at|{drop} [in at] the office|tạt qua văn phòng
+drop in on|{drop} [in on] a friend|ghé thăm bạn
+drop off|{drop} [off] a package|giao một kiện hàng
+drop out|{drop} [out] before graduation|bỏ học trước khi tốt nghiệp
+drop out of|{drop} [out of] college|bỏ học đại học
+dry off|{dry} [off] after swimming|lau khô người sau khi bơi
+dry up|rivers may {dry} [up]|sông có thể cạn khô
+eat into|{eat} [into] our savings|làm hao hụt tiền tiết kiệm
+eat out|{eat} [out] on Sundays|đi ăn ngoài vào Chủ nhật
+eat up|{eat} [up] your vegetables|ăn hết rau
+end in|{end} [in] a draw|kết thúc với tỷ số hòa
+end up|{end} [up] alone|cuối cùng chỉ còn một mình
+end up with|{end} [up with] nothing|rốt cuộc trắng tay
+engage in|{engage} [in] a debate|tham gia tranh luận
+enter into|{enter} [into] a contract|ký kết hợp đồng
+expand on|{expand} [on] that point|nói rõ hơn về ý đó
+face up to|{face} [up to] reality|dám đối mặt thực tế
+fall apart|my shoes may {fall} [apart]|giày tôi có thể bung ra
+fall back|{fall} [back] a few steps|lùi vài bước
+fall back on|{fall} [back on] savings|dựa vào tiền tiết kiệm khi cần
+fall behind|{fall} [behind] in class|học tụt lại so với lớp
+fall down|{fall} [down] the stairs|ngã xuống cầu thang
+fall for|{fall} [for] a trick|mắc bẫy
+fall in|the roof could {fall} [in]|mái nhà có thể sập
+fall off|{fall} [off] a bike|ngã khỏi xe đạp
+fall out|{fall} [out] over money|bất hòa vì tiền
+fall out with|{fall} [out with] a friend|cãi nhau với bạn
+fall over|{fall} [over] a rock|vấp đá ngã
+fall through|the deal may {fall} [through]|giao dịch có thể đổ bể
+feel like|{feel} [like] a walk|muốn đi dạo
+fight back|{fight} [back] tears|cố nén nước mắt
+fight off|{fight} [off] an infection|chống lại nhiễm trùng
+figure out|{figure} [out] the answer|tìm ra đáp án
+fill in|{fill} [in] the blanks|điền vào chỗ trống
+fill in for|{fill} [in for] a colleague|làm thay đồng nghiệp
+fill out|{fill} [out] a form|điền biểu mẫu
+fill up|{fill} [up] the tank|đổ đầy bình
+find out|{find} [out] the truth|tìm ra sự thật
+finish off|{finish} [off] the cake|ăn nốt bánh
+fish out|{fish} [out] a key|mò lấy chìa khóa
+fit in|{fit} [in] at school|hòa nhập ở trường
+fix up|{fix} [up] an old house|sửa sang nhà cũ
+focus on|{focus} [on] one goal|tập trung vào một mục tiêu
+follow up|{follow} [up] a lead|tiếp tục điều tra manh mối
+follow up on|{follow} [up on] an email|hỏi tiếp về email đã gửi
+fool around|{fool} [around] in class|đùa nghịch trong lớp
+force out|{force} [out] the manager|buộc quản lý rời chức
+fork out|{fork} [out] a fortune|miễn cưỡng chi cả gia tài
+free up|{free} [up] space|giải phóng dung lượng
+fry up|{fry} [up] some eggs|chiên vài quả trứng
+get across|{get} the idea [across]|truyền đạt được ý tưởng
+get ahead|{get} [ahead] at work|thăng tiến trong công việc
+get along|{get} [along] well|hòa thuận với nhau
+get along with|{get} [along with] neighbors|hòa hợp với hàng xóm
+get around|{get} [around] by bike|đi lại bằng xe đạp
+get around to|{get} [around to] reading it|cuối cùng cũng có thời gian đọc nó
+get at|what are you {getting} [at]?|bạn muốn ám chỉ gì?
+get away with|{get} [away with] cheating|gian lận mà không bị phạt
+get back to|{get} [back to] a client|phản hồi khách hàng
+get by|{get} [by] on little money|xoay xở với ít tiền
+get down|{get} [down] from the ladder|leo xuống khỏi thang
+get down to|{get} [down to] business|bắt tay vào việc chính
+get in|{get} [in] the car|lên ô tô
+get into|{get} [into] trouble|gặp rắc rối
+get off with|{get} [off with] a warning|chỉ bị cảnh cáo
+get on with|{get} [on with] your work|tiếp tục công việc
+get out|{get} [out] quickly|nhanh chóng ra ngoài
+get out of|{get} [out of] a meeting|kiếm cớ tránh cuộc họp
+get rid of|{get} [rid of] clutter|dọn bỏ đồ bừa bộn
+get through|{get} [through] a tough week|vượt qua tuần khó khăn
+get through to|{get} [through to] the manager|liên lạc được với quản lý
+get together|{get} [together] for lunch|tụ họp ăn trưa
+give in|{give} [in] under pressure|chịu thua trước áp lực
+give in to|{give} [in to] temptation|không cưỡng nổi cám dỗ
+give off|{give} [off] heat|tỏa nhiệt
+give way to|{give} [way to] traffic|nhường đường cho xe cộ
+go after|{go} [after] a dream|theo đuổi ước mơ
+go against|{go} [against] the rules|trái quy định
+go ahead|{go} [ahead] as planned|tiến hành theo kế hoạch
+go along with|{go} [along with] a suggestion|tán thành đề xuất
+go around|{go} [around] the city|đi quanh thành phố
+go back on|{go} [back on] a promise|nuốt lời
+go by|time seems to {go} [by] slowly|thời gian dường như trôi chậm
+go down|prices may {go} [down]|giá có thể hạ
+go for|{go} [for] a walk|đi dạo
+go in|{go} [in] through the gate|đi vào qua cổng
+go into|{go} [into] detail|đi sâu vào chi tiết
+go off with|{go} [off with] my bag|cuỗm túi tôi đi
+go out with|{go} [out with] a classmate|hẹn hò bạn cùng lớp
+go over|{go} [over] the notes|xem lại ghi chú
+go through|{go} [through] a crisis|trải qua khủng hoảng
+go through with|{go} [through with] a plan|thực hiện kế hoạch đến cùng
+go under|the company may {go} [under]|công ty có thể phá sản
+go up|rents may {go} [up]|tiền thuê có thể tăng
+go with|these shoes {go} [with] jeans|đôi giày này hợp với quần bò
+go without|{go} [without] lunch|nhịn ăn trưa
+grow apart|{grow} [apart] over time|dần xa cách
+grow into|{grow} [into] a leader|trưởng thành và trở thành lãnh đạo
+grow out of|{grow} [out of] old habits|lớn lên và bỏ thói quen cũ
+grow up|{grow} [up] in Hanoi|lớn lên ở Hà Nội
+hand back|{hand} [back] the keys|trả chìa khóa
+hand down|{hand} [down] a tradition|truyền lại truyền thống
+hand in|{hand} [in] homework|nộp bài tập
+hand out|{hand} [out] flyers|phát tờ rơi
+hand over|{hand} [over] control|bàn giao quyền kiểm soát
+hang around|{hang} [around] the mall|quanh quẩn ở trung tâm thương mại
+hang on|{hang} [on] a second|đợi một chút
+hang out|{hang} [out] with friends|đi chơi với bạn
+hang up|{hang} [up] the phone|cúp máy
+have on|what do you {have} [on]?|bạn đang mặc gì?
+head back|{head} [back] home|quay về nhà
+head for|{head} [for] the exit|đi về phía cửa ra
+head out|{head} [out] early|khởi hành sớm
+hear about|{hear} [about] the accident|nghe tin về tai nạn
+hear from|{hear} [from] a friend|nhận tin từ bạn
+hear of|{hear} [of] this author|từng nghe tên tác giả này
+help out|{help} [out] at home|phụ giúp việc nhà
+hide away|{hide} [away] in the woods|ẩn mình trong rừng
+hit on|{hit} [on] an idea|chợt nghĩ ra một ý
+hold back|{hold} [back] tears|kìm nước mắt
+hold off|{hold} [off] until Monday|trì hoãn đến thứ Hai
+hold on|{hold} [on] a moment|chờ một lát
+hold on to|{hold} [on to] your ticket|giữ lấy vé
+hold out|{hold} [out] hope|vẫn nuôi hy vọng
+hold up|{hold} [up] traffic|làm tắc đường
+horse around|{horse} [around] in class|nghịch ngợm trong lớp
+hurry up|please {hurry} [up]|làm ơn nhanh lên
+insist on|{insist} [on] paying|nhất quyết trả tiền
+invest in|{invest} [in] education|đầu tư vào giáo dục
+invite over|{invite} them [over]|mời họ đến nhà
+join in|{join} [in] the fun|tham gia cuộc vui
+jump at|{jump} [at] the chance|chớp lấy cơ hội
+keep away|{keep} [away] from fire|tránh xa lửa
+keep back|{keep} [back] a secret|giữ kín bí mật
+keep from|{keep} him [from] leaving|ngăn anh ấy rời đi
+keep in|{keep} [in] the heat|giữ nhiệt bên trong
+keep off|{keep} [off] the grass|không giẫm lên cỏ
+keep on|{keep} [on] trying|tiếp tục cố gắng
+keep out|{keep} [out] the cold|ngăn hơi lạnh
+keep out of|{keep} [out of] trouble|tránh rắc rối
+keep to|{keep} [to] the schedule|bám sát lịch trình
+keep up|{keep} [up] the good work|tiếp tục phát huy
+keep up with|{keep} [up with] the class|theo kịp lớp
+kick off|{kick} [off] a campaign|khởi động chiến dịch
+kick out|{kick} him [out]|đuổi anh ấy ra
+knock down|{knock} [down] a wall|phá bỏ tường
+knock out|{knock} [out] an opponent|hạ đo ván đối thủ
+knock over|{knock} [over] a glass|làm đổ cốc
+knuckle down|{knuckle} [down] to work|bắt tay làm việc nghiêm túc
+laugh at|{laugh} [at] a joke|cười vì câu đùa
+lay down|{lay} [down] rules|đặt ra quy tắc
+lay off|{lay} [off] workers|cho công nhân nghỉ việc
+lay out|{lay} [out] a plan|trình bày kế hoạch
+lay up|{lay} [up] supplies|dự trữ nhu yếu phẩm
+lead to|{lead} [to] success|dẫn đến thành công
+lean on|{lean} [on] a friend|dựa vào bạn
+leave behind|{leave} [behind] a message|để lại lời nhắn
+leave out|{leave} [out] a detail|bỏ sót chi tiết
+leech off|{leech} [off] relatives|sống bám họ hàng
+let down|{let} me [down]|khiến tôi thất vọng
+let in|{let} [in] fresh air|để không khí trong lành vào
+let off|{let} [off] a warning shot|bắn phát súng cảnh cáo
+let out|{let} [out] a sigh|thở dài
+lie down|{lie} [down] for a nap|nằm xuống chợp mắt
+line up|{line} [up] for tickets|xếp hàng mua vé
+listen to|{listen} [to] music|nghe nhạc
+live on|{live} [on] a pension|sống bằng lương hưu
+live up to|{live} [up to] expectations|đáp ứng kỳ vọng
+lock up|{lock} [up] the shop|khóa cửa hàng
+log in|{log} [in] with a password|đăng nhập bằng mật khẩu
+log into|{log} [into] an account|đăng nhập tài khoản
+log out|{log} [out] after use|đăng xuất sau khi dùng
+look around|{look} [around] the museum|tham quan bảo tàng
+look at|{look} [at] the screen|nhìn màn hình
+look back|{look} [back] on childhood|nhìn lại tuổi thơ
+look down on|{look} [down on] others|coi thường người khác
+look forward to|{look} [forward to] seeing you|mong được gặp bạn
+look in|{look} [in] for a chat|ghé qua trò chuyện
+look out for|{look} [out for] traffic|để ý xe cộ
+look over|{look} [over] the report|xem qua báo cáo
+look through|{look} [through] the files|xem lướt hồ sơ
+look up to|{look} [up to] my father|kính trọng bố tôi
+make for|{make} [for] the exit|đi về phía lối ra
+make into|{make} it [into] a film|chuyển thể thành phim
+make of|what do you {make} [of] it?|bạn nghĩ sao về việc đó?
+make out|{make} [out] the sign|nhìn ra chữ trên biển
+make up|{make} [up] an excuse|bịa lý do
+make up|{make} [up] after a fight|làm hòa sau khi cãi nhau
+make up for|{make} [up for] lost time|bù thời gian đã mất
+meet up|{meet} [up] after work|hẹn gặp sau giờ làm
+mess up|{mess} [up] the schedule|làm rối lịch trình
+miss out|{miss} [out] on the fun|bỏ lỡ cuộc vui
+miss out on|{miss} [out on] a chance|bỏ lỡ cơ hội
+mix up|{mix} [up] the names|nhầm lẫn tên
+monkey around|{monkey} [around] with the controls|nghịch các nút điều khiển
+move in|{move} [in] next week|dọn vào tuần sau
+move on|{move} [on] to chapter two|chuyển sang chương hai
+move out|{move} [out] in June|chuyển đi vào tháng Sáu
+narrow down|{narrow} [down] the choices|thu hẹp lựa chọn
+nod off|{nod} [off] during class|ngủ gật trong giờ
+note down|{note} [down] an address|ghi lại địa chỉ
+open up|{open} [up] to friends|mở lòng với bạn bè
+opt for|{opt} [for] a cheaper plan|chọn gói rẻ hơn
+opt out|{opt} [out] of the program|chọn rút khỏi chương trình
+order in|{order} [in] pizza|gọi pizza giao đến
+own up|{own} [up] to a mistake|thú nhận sai lầm
+pack up|{pack} [up] your things|thu dọn đồ
+pass away|{pass} [away] peacefully|qua đời thanh thản
+pass by|{pass} [by] the school|đi ngang trường
+pass on|{pass} [on] the news|truyền tin
+pass out|{pass} [out] from exhaustion|ngất vì kiệt sức
+pass over|{pass} [over] a candidate|bỏ qua ứng viên
+pay back|{pay} [back] a loan|trả lại khoản vay
+pay for|{pay} [for] dinner|trả tiền bữa tối
+pay off|{pay} [off] a debt|trả hết nợ
+pay up|{pay} [up] on time|trả đủ tiền đúng hạn
+pick on|{pick} [on] a classmate|bắt nạt bạn cùng lớp
+pig out|{pig} [out] on snacks|ăn đồ ăn vặt thả ga
+point out|{point} [out] a mistake|chỉ ra lỗi
+point to|{point} [to] a problem|cho thấy có vấn đề
+pop in|{pop} [in] for coffee|tạt vào uống cà phê
+prepare for|{prepare} [for] an exam|chuẩn bị cho kỳ thi
+print out|{print} [out] the tickets|in vé ra
+pull off|{pull} [off] a win|giành thắng lợi khó khăn
+pull out|{pull} [out] of the race|rút khỏi cuộc đua
+pull over|{pull} [over] by the curb|tấp xe vào lề
+pull through|{pull} [through] after surgery|qua cơn nguy kịch sau mổ
+pull up|{pull} [up] outside the bank|dừng xe trước ngân hàng
+push back|{push} [back] the deadline|lùi hạn chót
+put aside|{put} [aside] some money|để dành tiền
+put back|{put} [back] the book|đặt sách lại chỗ cũ
+put down|{put} [down] the bag|đặt túi xuống
+put forward|{put} [forward] a proposal|đưa ra đề xuất
+put in|{put} [in] extra hours|làm thêm giờ
+put together|{put} [together] a team|tập hợp một đội
+put up with|{put} [up with] the noise|chịu đựng tiếng ồn
+read out|{read} [out] the results|đọc to kết quả
+read through|{read} [through] the instructions|đọc hết hướng dẫn
+read up on|{read} [up on] history|đọc để tìm hiểu lịch sử
+refer to|{refer} [to] the manual|tham khảo sách hướng dẫn
+rejoice at|{rejoice} [at] the news|vui mừng trước tin đó
+rely on|{rely} [on] friends|dựa vào bạn bè
+remind of|{remind} me [of] home|khiến tôi nhớ nhà
+resort to|{resort} [to] violence|phải dùng đến bạo lực
+result in|{result} [in] delays|dẫn đến chậm trễ
+ring back|{ring} [back] later|gọi lại sau
+ring off|{ring} [off] abruptly|đột ngột cúp máy
+ring up|{ring} [up] a customer|gọi cho khách hàng
+roll out|{roll} [out] a new feature|triển khai tính năng mới
+rule out|{rule} [out] a possibility|loại trừ khả năng
+run across|{run} [across] an old letter|tình cờ thấy thư cũ
+run after|{run} [after] a bus|chạy theo xe buýt
+run back|{run} [back] home|chạy về nhà
+run by|{run} it [by] me|nói qua để tôi góp ý
+run down|{run} [down] the battery|làm cạn pin
+run on|{run} [on] electricity|chạy bằng điện
+run out of|{run} [out of] time|hết thời gian
+run over|{run} [over] the main points|điểm lại ý chính
+run through|{run} [through] the slides|xem nhanh các trang trình chiếu
+run up|{run} [up] a huge bill|tiêu hết một khoản lớn
+run up to|{run} [up to] the gate|chạy tới cổng
+save up|{save} [up] for a bike|để dành tiền mua xe đạp
+scale down|{scale} [down] production|thu hẹp sản xuất
+search for|{search} [for] a job|tìm việc
+see off|{see} him [off]|tiễn anh ấy
+see through|{see} [through] a lie|nhìn thấu lời nói dối
+see to|{see} [to] the repairs|lo việc sửa chữa
+sell out|tickets may {sell} [out]|vé có thể bán hết
+send back|{send} [back] a faulty item|gửi trả hàng lỗi
+send out|{send} [out] invitations|gửi thiệp mời
+set aside|{set} [aside] an hour|dành riêng một giờ
+set off|{set} [off] at dawn|khởi hành lúc bình minh
+set out|{set} [out] the rules|trình bày quy tắc
+set up|{set} [up] a business|thành lập doanh nghiệp
+settle down|{settle} [down] in a village|ổn định cuộc sống ở làng
+show around|{show} us [around]|dẫn chúng tôi đi tham quan
+show off|{show} [off] a new phone|khoe điện thoại mới
+show up|{show} [up] late|đến muộn
+shut down|{shut} [down] the computer|tắt máy tính
+shut off|{shut} [off] the water|khóa nước
+sign in|{sign} [in] at reception|đăng ký tại lễ tân
+sign out|{sign} [out] before leaving|ký tên khi ra về
+sign up|{sign} [up] for a course|đăng ký khóa học
+simmer down|{simmer} [down] after an argument|dịu lại sau tranh cãi
+sit down|{sit} [down] by the window|ngồi bên cửa sổ
+sit up|{sit} [up] straight|ngồi thẳng lưng
+slack off|{slack} [off] at work|chểnh mảng công việc
+sleep in|{sleep} [in] on weekends|ngủ nướng cuối tuần
+sleep over|{sleep} [over] at a friend's house|ngủ lại nhà bạn
+slice off|{slice} [off] a piece|cắt lấy một lát
+slip on|{slip} [on] a jacket|khoác vội áo
+slip up|{slip} [up] in the interview|mắc lỗi khi phỏng vấn
+slow down|{slow} [down] at the bend|giảm tốc ở khúc cua
+sort out|{sort} [out] the problem|giải quyết vấn đề
+speak out|{speak} [out] against injustice|lên tiếng chống bất công
+speak up|{speak} [up] a little|nói to hơn chút
+speed up|{speed} [up] the process|đẩy nhanh quy trình
+split up|{split} [up] after a year|chia tay sau một năm
+spread out|{spread} [out] the maps|trải bản đồ ra
+spring on|{spring} a surprise [on] us|làm chúng tôi bất ngờ
+stand by|{stand} [by] a friend|ở bên ủng hộ bạn
+stand for|what does AI {stand} [for]?|AI viết tắt của từ gì?
+stand out|{stand} [out] in a crowd|nổi bật giữa đám đông
+stand up|{stand} [up] to speak|đứng lên phát biểu
+stand up for|{stand} [up for] your rights|bảo vệ quyền lợi của mình
+stay in|{stay} [in] tonight|ở nhà tối nay
+stay up|{stay} [up] late|thức khuya
+step down|{step} [down] as director|từ chức giám đốc
+step in|{step} [in] to help|can thiệp để giúp đỡ
+stick to|{stick} [to] a budget|tuân thủ ngân sách
+stock up|{stock} [up] before winter|tích trữ trước mùa đông
+stock up on|{stock} [up on] food|dự trữ thức ăn
+stop by|{stop} [by] the bank|ghé ngân hàng
+stop over|{stop} [over] in Dubai|dừng chân tại Dubai
+sum up|{sum} [up] the discussion|tóm tắt cuộc thảo luận
+switch off|{switch} [off] the fan|tắt quạt
+switch on|{switch} [on] the radio|bật đài
+take after|{take} [after] your mother|giống mẹ bạn
+take apart|{take} [apart] a clock|tháo rời đồng hồ
+take down|{take} [down] a poster|gỡ áp phích
+take in|{take} [in] new information|tiếp thu thông tin mới
+take on|{take} [on] new staff|tuyển thêm nhân viên
+take on|{take} [on] a challenge|nhận thử thách
+take through|{take} me [through] the steps|hướng dẫn tôi từng bước
+talk about|{talk} [about] work|nói về công việc
+talk into|{talk} her [into] joining|thuyết phục cô ấy tham gia
+talk out of|{talk} him [out of] quitting|thuyết phục anh ấy đừng bỏ cuộc
+talk over|{talk} [over] the details|bàn kỹ các chi tiết
+tear down|{tear} [down] an old building|phá dỡ tòa nhà cũ
+tear up|{tear} [up] a letter|xé vụn thư
+tell off|{tell} him [off]|mắng anh ấy
+think about|{think} [about] the future|nghĩ về tương lai
+think of|{think} [of] an idea|nghĩ ra ý tưởng
+think over|{think} [over] an offer|cân nhắc đề nghị
+think through|{think} [through] the consequences|suy xét kỹ hậu quả
+throw away|{throw} [away] old papers|vứt giấy cũ
+throw off|{throw} [off] a cold|khỏi cảm
+throw on|{throw} [on] a coat|khoác vội áo
+throw out|{throw} [out] a proposal|bác bỏ đề xuất
+throw up|{throw} [up] after lunch|nôn sau bữa trưa
+tidy up|{tidy} [up] the room|dọn phòng gọn lại
+tip off|{tip} [off] the police|báo tin cho cảnh sát
+try on|{try} [on] a dress|thử váy
+try out|{try} [out] a new app|dùng thử ứng dụng mới
+turn around|{turn} [around] the company|xoay chuyển tình hình công ty
+turn back|{turn} [back] at the border|quay lại ở biên giới
+turn in|{turn} [in] an assignment|nộp bài
+turn into|{turn} [into] ice|biến thành băng
+turn over|{turn} [over] the page|lật trang
+turn to|{turn} [to] a friend|tìm đến bạn để nhờ giúp
+use up|{use} [up] the milk|dùng hết sữa
+wait for|{wait} [for] a reply|chờ phản hồi
+wake up|{wake} [up] early|thức dậy sớm
+walk away|{walk} [away] from an argument|bỏ đi khi đang tranh cãi
+warm up|{warm} [up] before running|khởi động trước khi chạy
+watch out|{watch} [out] for cars|coi chừng ô tô
+wear off|the effects {wear} [off]|tác dụng mất dần
+wear out|{wear} [out] your shoes|đi mòn giày
+wipe out|{wipe} [out] the savings|làm tiêu tan tiền tiết kiệm
+wolf down|{wolf} [down] breakfast|ăn ngấu nghiến bữa sáng
+work through|{work} [through] a problem|từng bước giải quyết vấn đề
+wrap up|{wrap} [up] the meeting|kết thúc cuộc họp
+wrap up|{wrap} [up] a gift|gói quà
+write down|{write} [down] a number|ghi lại số
+write off|{write} [off] a debt|xóa nợ
+zip up|{zip} [up] your jacket|kéo khóa áo khoác
+abide by|{abide} [by] the law|tuân thủ luật
+abstain from|{abstain} [from] voting|không tham gia bỏ phiếu
+adapt to|{adapt} [to] change|thích nghi với thay đổi
+adjust to|{adjust} [to] city life|làm quen cuộc sống thành phố
+admit to|{admit} [to] a mistake|thừa nhận lỗi
+advocate for|{advocate} [for] children|lên tiếng bảo vệ trẻ em
+agree with|this food doesn't {agree} [with] me|món này không hợp bụng tôi
+aim for|{aim} [for] the top|nhắm vị trí dẫn đầu
+apologize for|{apologize} [for] the delay|xin lỗi vì chậm trễ
+approve of|{approve} [of] the idea|tán thành ý tưởng
+argue for|{argue} [for] reform|lập luận ủng hộ cải cách
+argue with|{argue} [with] a friend|tranh luận với bạn
+arrive in|{arrive} [in] London|đến Luân Đôn
+associate with|{associate} [with] artists|giao du với nghệ sĩ
+attach to|{attach} it [to] an email|đính kèm vào email
+attend to|{attend} [to] urgent matters|xử lý việc khẩn
+average out|{average} [out] over time|dần cân bằng theo thời gian
+back into|{back} [into] a parking space|lùi xe vào chỗ đỗ
+back onto|our gardens {back} [onto] a park|vườn sau nhà chúng tôi giáp công viên
+bag up|{bag} [up] the groceries|cho hàng vào túi
+band together|{band} [together] to protest|liên kết để phản đối
+barge in|{barge} [in] without knocking|xông vào không gõ cửa
+bark at|{bark} [at] strangers|sủa người lạ
+battle against|{battle} [against] poverty|đấu tranh chống đói nghèo
+put up for|{put} the house [up for] sale|rao bán nhà
+beat down|the sun {beats} [down]|nắng chiếu gay gắt
+beat off|{beat} [off] competition|đánh bại đối thủ
+beg for|{beg} [for] help|cầu xin giúp đỡ
+believe in|{believe} [in] hard work|tin vào giá trị của sự chăm chỉ
+bend down|{bend} [down] to tie a shoe|cúi xuống buộc giày
+benefit from|{benefit} [from] practice|hưởng lợi nhờ luyện tập
+bind together|{bind} [together] the ingredients|kết dính nguyên liệu
+bite into|{bite} [into] an apple|cắn vào táo
+blow down|strong winds can {blow} [down] trees|gió mạnh có thể quật đổ cây
+blow off|{blow} [off] steam|xả bớt bực tức
+board up|{board} [up] the windows|đóng ván bịt cửa sổ
+boil down|{boil} [down] the sauce|đun cô đặc nước sốt
+bottle up|{bottle} [up] emotions|dồn nén cảm xúc
+box up|{box} [up] the books|đóng sách vào thùng
+brace for|{brace} [for] a storm|chuẩn bị đón bão
+break out in|{break} [out in] a rash|nổi mẩn
+bring together|{bring} [together] two generations|gắn kết hai thế hệ
+brush up|{brush} [up] my French|trau dồi lại tiếng Pháp
+brush past|{brush} [past] someone|đi sượt qua ai đó
+budget for|{budget} [for] repairs|dự trù tiền sửa chữa
+build on|{build} [on] a foundation|xây trên nền móng
+bundle up|{bundle} [up] in winter|mặc thật ấm vào mùa đông
+burn off|{burn} [off] calories|đốt calo
+burst out of|{burst} [out of] the room|lao ra khỏi phòng
+butt in|{butt} [in] on a conversation|xen ngang cuộc trò chuyện
+call around|{call} [around] for prices|gọi nhiều nơi hỏi giá
+call away|{call} him [away]|gọi anh ấy ra chỗ khác
+call out for|{call} [out for] help|kêu cứu
+call upon|{call} [upon] members to vote|kêu gọi thành viên bỏ phiếu
+carry around|{carry} [around] a notebook|mang sổ theo bên mình
+cash in|{cash} [in] a voucher|đổi phiếu lấy tiền
+cash in on|{cash} [in on] a trend|kiếm lời nhờ xu hướng
+cast aside|{cast} [aside] doubts|gạt bỏ hoài nghi
+catch up to|{catch} [up to] the leader|đuổi kịp người dẫn đầu
+change over|{change} [over] to solar power|chuyển sang điện mặt trời
+charge up|{charge} [up] the battery|sạc đầy pin
+chase away|{chase} [away] birds|xua đuổi chim
+check off|{check} [off] each item|đánh dấu từng mục
+check out of|{check} [out of] the hotel|trả phòng khách sạn
+cheer for|{cheer} [for] the home team|cổ vũ đội nhà
+choke up|{choke} [up] during a speech|nghẹn lời khi phát biểu
+clean off|{clean} [off] the table|lau sạch mặt bàn
+clear off|{clear} [off] the desk|dọn sạch bàn làm việc
+cling to|{cling} [to] hope|bám víu hy vọng
+clock in|{clock} [in] at nine|chấm công vào lúc chín giờ
+clock out|{clock} [out] at five|chấm công ra lúc năm giờ
+close out|{close} [out] the season|khép lại mùa giải
+cloud over|the sky will {cloud} [over]|trời sẽ kéo mây
+clue in|{clue} me [in]|cho tôi biết đầu đuôi
+come after|{come} [after] me|đuổi theo tôi
+come along with|{come} [along with] your sister|đi cùng chị bạn
+come before|{come} [before] a judge|ra trước thẩm phán
+come between|{come} [between] two friends|gây chia rẽ hai người bạn
+come down on|{come} [down on] rule breakers|xử nghiêm người vi phạm
+come from|{come} [from] Vietnam|đến từ Việt Nam
+come out with|{come} [out with] a new product|ra sản phẩm mới
+come through with|{come} [through with] the money|đưa tiền như đã hứa
+come up to|{come} [up to] my shoulder|cao tới vai tôi
+compete against|{compete} [against] the champions|thi đấu với nhà vô địch
+compete for|{compete} [for] a prize|tranh giải
+confide in|{confide} [in] a friend|tâm sự với bạn
+connect to|{connect} [to] Wi-Fi|kết nối Wi-Fi
+connect with|{connect} [with] readers|tạo sự đồng cảm với độc giả
+consent to|{consent} [to] treatment|đồng ý điều trị
+consult with|{consult} [with] an expert|tham khảo chuyên gia
+convert into|{convert} it [into] cash|đổi nó thành tiền mặt
+convince of|{convince} her [of] my honesty|thuyết phục cô ấy rằng tôi trung thực
+copy down|{copy} [down] the address|chép địa chỉ
+count in|{count} me [in]|cho tôi tham gia với
+count out|{count} [out] the change|đếm tiền lẻ trả khách
+die off|the plants may {die} [off]|cây cối có thể chết dần
+crash into|{crash} [into] a wall|đâm vào tường
+creep up on|{creep} [up on] a bird|rón rén đến gần con chim
+cross off|{cross} [off] a name|gạch tên khỏi danh sách
+cut across|{cut} [across] the field|đi tắt qua cánh đồng
+cut through|{cut} [through] the park|đi xuyên qua công viên
+dawn on|it began to {dawn} [on] me|tôi bắt đầu nhận ra
+decide against|{decide} [against] moving|quyết định không chuyển nhà
+dedicate to|{dedicate} it [to] Mom|đề tặng mẹ
+delve into|{delve} [into] history|nghiên cứu sâu lịch sử
+depart from|{depart} [from] the usual routine|làm khác lệ thường
+derive from|{derive} [from] Latin|bắt nguồn từ tiếng La-tinh
+differ from|{differ} [from] the original|khác bản gốc
+disapprove of|{disapprove} [of] smoking|phản đối hút thuốc
+dispose of|{dispose} [of] waste|xử lý chất thải
+divide into|{divide} [into] groups|chia thành nhóm
+do with|I could {do} [with] a rest|tôi đang rất cần nghỉ
+double back|{double} [back] to the car|quay ngược lại chỗ xe
+drag out|{drag} [out] a discussion|kéo dài cuộc thảo luận
+draw out|{draw} [out] the process|kéo dài quá trình
+drift apart|{drift} [apart] over the years|xa cách dần qua năm tháng
+drift off|{drift} [off] to sleep|dần chìm vào giấc ngủ
+drive up|{drive} [up] prices|đẩy giá lên
+drown out|{drown} [out] the noise|át tiếng ồn
+dust off|{dust} [off] an old book|phủi bụi sách cũ
+ease off|the rain may {ease} [off]|mưa có thể ngớt
+ease up|{ease} [up] on the brakes|nhả phanh nhẹ
+egg on|{egg} him [on]|xúi anh ấy làm tiếp
+embark on|{embark} [on] a journey|bắt đầu hành trình
+empty out|{empty} [out] your bag|lấy hết đồ trong túi ra
+end with|{end} [with] a question|kết thúc bằng câu hỏi
+escape from|{escape} [from] prison|trốn khỏi nhà tù
+even out|{even} [out] the surface|san phẳng bề mặt
+excel at|{excel} [at] math|giỏi toán
+experiment with|{experiment} [with] colors|thử nghiệm màu sắc
+face off|{face} [off] in the final|đối đầu trong trận chung kết
+fade away|memories {fade} [away]|ký ức phai dần
+fall back on|{fall} [back on] family|trông cậy vào gia đình khi khó khăn
+fall into|{fall} [into] a trap|rơi vào bẫy
+fall short of|{fall} [short of] our goal|không đạt mục tiêu
+feed on|{feed} [on] insects|ăn côn trùng để sống
+feel for|{feel} [for] the victims|cảm thông với nạn nhân
+fight for|{fight} [for] freedom|đấu tranh giành tự do
+file for|{file} [for] divorce|đệ đơn ly hôn
+fill in on|{fill} us [in on] the news|cập nhật tin cho chúng tôi
+filter out|{filter} [out] dust|lọc bỏ bụi
+fit into|{fit} [into] a suitcase|vừa trong vali
+flare up|tensions may {flare} [up]|căng thẳng có thể bùng lên
+fold up|{fold} [up] the chairs|gấp ghế lại
+follow through|{follow} [through] on a promise|làm đúng lời hứa
+frown on|{frown} [on] bad manners|không tán thành cách cư xử tệ
+gather around|{gather} [around] the table|tụ tập quanh bàn
+gear up|{gear} [up] for the race|chuẩn bị cho cuộc đua
+get around|{get} [around] the rules|lách quy định
+get away from|{get} [away from] the city|rời xa thành phố
+get back at|{get} [back at] a rival|trả đũa đối thủ
+get behind|{get} [behind] a proposal|ủng hộ đề xuất
+check up|{check} [up] on a report|xác minh một báo cáo
+get hold of|{get} [hold of] a ticket|kiếm được vé
+get in touch with|{get} [in touch with] the team|liên lạc với nhóm
+get in on|{get} [in on] the action|tham gia cuộc vui
+get on to|{get} [on to] the next topic|chuyển sang chủ đề tiếp
+get out of|{get} [out of] the car|xuống ô tô
+get over with|{get} it [over with]|làm cho xong chuyện
+get past|{get} [past] the guard|đi qua được chỗ bảo vệ
+get to|{get} [to] work|đến nơi làm việc
+give up on|{give} [up on] a plan|từ bỏ hy vọng vào kế hoạch
+go about|{go} [about] your day|làm những việc thường ngày
+read up|{read} [up] before the exam|đọc thêm trước kỳ thi
+go back to|{go} [back to] school|quay lại trường
+go down with|{go} [down with] the flu|bị cúm
+go in for|{go} [in for] sports|ham thích thể thao
+go off|{go} [off] coffee|không còn thích cà phê
+go on to|{go} [on to] the next stage|chuyển sang giai đoạn tiếp
+go on with|{go} [on with] the show|tiếp tục chương trình
+go out of|{go} [out of] fashion|lỗi mốt
+go towards|{go} [towards] the rent|góp vào tiền thuê nhà
+go up against|{go} [up against] a strong team|đối đầu với đội mạnh
+graduate from|{graduate} [from] college|tốt nghiệp đại học
+grow on|the song began to {grow} [on] me|tôi dần thích bài hát đó
+guard against|{guard} [against] mistakes|đề phòng sai sót
+hand over to|{hand} [over to] a colleague|bàn giao cho đồng nghiệp
+hang back|{hang} [back] by the door|ngần ngại đứng lại gần cửa
+hang on to|{hang} [on to] a receipt|giữ lại biên lai
+hang up on|{hang} [up on] a caller|cúp máy ngang khi người khác đang nói
+head off|{head} [off] a crisis|ngăn khủng hoảng xảy ra
+hear out|{hear} me [out]|nghe tôi nói hết
+heat up|{heat} [up] the soup|hâm nóng súp
+hit back|{hit} [back] at critics|đáp trả người chỉ trích
+hold out for|{hold} [out for] a better deal|kiên quyết chờ thỏa thuận tốt hơn
+hold together|{hold} [together] the team|giữ đội đoàn kết
+hook up|{hook} [up] the speakers|kết nối loa
+hope for|{hope} [for] the best|hy vọng điều tốt nhất
+hunt for|{hunt} [for] a bargain|săn món hời
+identify with|{identify} [with] a character|đồng cảm với nhân vật
+improve on|{improve} [on] last year's result|làm tốt hơn kết quả năm ngoái
+inquire about|{inquire} [about] a vacancy|hỏi về vị trí trống
+interfere with|{interfere} [with] sleep|gây trở ngại cho giấc ngủ
+iron out|{iron} [out] the details|giải quyết các vướng mắc nhỏ
+join up|{join} [up] with friends|nhập nhóm với bạn bè
+jot down|{jot} [down] a thought|ghi nhanh ý nghĩ
+jump in|{jump} [in] with a suggestion|xen vào để góp ý
+keep an eye on|{keep} [an eye on] the kids|để mắt tới bọn trẻ
+keep away from|{keep} [away from] the edge|tránh xa mép
+keep down|{keep} [down] costs|kiềm chế chi phí
+keep in touch with|{keep} [in touch with] friends|giữ liên lạc với bạn
+keep off|{keep} [off] sweets|kiêng đồ ngọt
+keep up with|{keep} [up with] the news|cập nhật tin tức
+kick in|the medicine will {kick} [in]|thuốc sẽ bắt đầu có tác dụng
+knock at|{knock} [at] the door|gõ cửa
+knock off|{knock} [off] early|tan làm sớm
+laugh off|{laugh} [off] a mistake|cười xòa cho qua lỗi
+lean against|{lean} [against] a wall|tựa vào tường
+learn from|{learn} [from] mistakes|học từ sai lầm
+leave for|{leave} [for] Paris|khởi hành đi Paris
+leave off|where did we {leave} [off]?|chúng ta dừng ở đâu nhỉ?
+let go of|{let} [go of] my hand|buông tay tôi ra
+light up|{light} [up] the street|thắp sáng con phố
+link up|{link} [up] with partners|kết nối với đối tác
+live off|{live} [off] savings|sống nhờ tiền tiết kiệm
+live with|{live} [with] the consequences|chấp nhận hậu quả
+lock out|{lock} him [out]|khóa cửa không cho anh ấy vào
+look ahead|{look} [ahead] to next year|hướng tới năm tới
+look back on|{look} [back on] the trip|nhớ lại chuyến đi
+look in on|{look} [in on] the kids|ghé xem bọn trẻ thế nào
+look on|{look} [on] in silence|đứng nhìn trong im lặng
+look to|{look} [to] the future|hướng đến tương lai
+look up|{look} [up] an old classmate|tìm thăm bạn học cũ
+lose out|{lose} [out] on a deal|chịu thiệt trong giao dịch
+make do with|{make} [do with] less|xoay xở với ít hơn
+make off with|{make} [off with] the cash|cuỗm tiền bỏ trốn
+map out|{map} [out] a route|vạch lộ trình
+mark down|{mark} [down] prices|hạ giá bán
+mark up|{mark} [up] prices|tăng giá bán
+match up|{match} [up] the pairs|ghép các cặp
+measure up to|{measure} [up to] expectations|đạt mức kỳ vọng
+meet with|{meet} [with] a client|gặp khách hàng
+mess around|{mess} [around] with settings|nghịch các cài đặt
+move away|{move} [away] from home|chuyển đi xa nhà
+move into|{move} [into] a flat|dọn vào căn hộ
+name after|{name} her [after] her aunt|đặt tên cô bé theo tên dì
+object to|{object} [to] the change|phản đối thay đổi
+open up to|{open} [up to] a friend|tâm sự với bạn
+opt in|{opt} [in] to updates|chọn nhận cập nhật
+order from|{order} [from] a restaurant|đặt đồ từ nhà hàng
+own up to|{own} [up to] a lie|thú nhận đã nói dối
+participate in|{participate} [in] a contest|tham gia cuộc thi
+pass down|{pass} [down] a recipe|truyền lại công thức nấu ăn
+pass up|{pass} [up] an opportunity|bỏ qua cơ hội
+patch up|{patch} [up] a friendship|hàn gắn tình bạn
+pay attention to|{pay} [attention to] the signs|chú ý biển báo
+peel off|{peel} [off] the sticker|bóc nhãn dán
+phase in|{phase} [in] new rules|từng bước áp dụng quy định mới
+phase out|{phase} [out] old equipment|loại bỏ dần thiết bị cũ
+pick up on|{pick} [up on] a hint|nhận ra lời gợi ý
+pile up|bills can {pile} [up]|hóa đơn có thể chất đống
+cut in on|{cut} [in on] a conversation|xen vào cuộc trò chuyện
+plan ahead|{plan} [ahead] for winter|lên kế hoạch trước cho mùa đông
+plan on|{plan} [on] staying|dự tính ở lại
+plug in|{plug} [in] the charger|cắm sạc
+point at|{point} [at] the map|chỉ vào bản đồ
+pop up|ads {pop} [up]|quảng cáo bật lên
+pour out|{pour} [out] some tea|rót trà ra
+press on|{press} [on] despite setbacks|tiếp tục dù gặp trở ngại
+prevent from|{prevent} it [from] spreading|ngăn nó lan rộng
+protect against|{protect} [against] the cold|chống rét
+provide for|{provide} [for] a family|chu cấp cho gia đình
+pull apart|{pull} [apart] the pieces|tách rời các mảnh
+pull back|{pull} [back] the curtains|kéo rèm sang bên
+pull in|the train will {pull} [in]|tàu sắp vào ga
+pull out of|{pull} [out of] a deal|rút khỏi thỏa thuận
+pull together|{pull} [together] in a crisis|đoàn kết trong khủng hoảng
+push for|{push} [for] change|thúc đẩy thay đổi
+put across|{put} [across] an idea|truyền đạt ý tưởng
+put down to|{put} it [down to] luck|cho rằng đó là nhờ may mắn
+put on|{put} [on] a show|tổ chức buổi biểu diễn
+put through|{put} me [through]|nối máy cho tôi
+qualify for|{qualify} [for] a grant|đủ điều kiện nhận trợ cấp
+queue up|{queue} [up] for tickets|xếp hàng mua vé
+reach out to|{reach} [out to] an expert|chủ động liên hệ chuyên gia
+react to|{react} [to] news|phản ứng trước tin tức
+read over|{read} [over] the draft|đọc lại bản nháp
+recover from|{recover} [from] an illness|hồi phục sau bệnh
+relate to|{relate} [to] a story|đồng cảm với câu chuyện
+reply to|{reply} [to] a message|trả lời tin nhắn
+report to|{report} [to] the manager|báo cáo cho quản lý
+respond to|{respond} [to] a request|phản hồi yêu cầu
+result from|{result} [from] an error|bắt nguồn từ sai sót
+rip off|{rip} [off] tourists|chặt chém du khách
+roll up|{roll} [up] your sleeves|xắn tay áo
+round off|{round} [off] a meal|khép lại bữa ăn
+rub out|{rub} [out] a pencil mark|tẩy vết bút chì
+run away from|{run} [away from] home|bỏ nhà đi
+run for|{run} [for] office|tranh cử
+run up against|{run} [up against] a limit|vấp phải giới hạn
+save on|{save} [on] fuel|tiết kiệm nhiên liệu
+see about|{see} [about] a refund|lo chuyện hoàn tiền
+send for|{send} [for] a doctor|cho gọi bác sĩ
+send in|{send} [in] an application|gửi đơn đăng ký
+set back|{set} [back] the project|làm chậm dự án
+set in|winter begins to {set} [in]|mùa đông bắt đầu
+settle for|{settle} [for] second place|chấp nhận hạng nhì
+shake off|{shake} [off] a bad mood|rũ bỏ tâm trạng tồi
+shop around|{shop} [around] for a deal|khảo giá nhiều nơi
+show up|{show} [up] on time|đến đúng giờ
+shut out|{shut} [out] the noise|ngăn tiếng ồn bên ngoài
+sign up for|{sign} [up for] classes|đăng ký các lớp học
+sit through|{sit} [through] a long speech|ngồi nghe hết bài diễn văn dài
+sleep on|{sleep} [on] it|nghĩ thêm một đêm rồi quyết
+slip away|{slip} [away] quietly|lặng lẽ rời đi
+smell of|{smell} [of] smoke|có mùi khói
+sort through|{sort} [through] the mail|phân loại thư
+speak to|{speak} [to] the manager|nói chuyện với quản lý
+specialize in|{specialize} [in] design|chuyên về thiết kế
+spell out|{spell} [out] your name|đánh vần tên bạn
+spend on|{spend} less [on] clothes|chi ít hơn cho quần áo
+split up with|{split} [up with] a partner|chia tay người yêu
+stand up to|{stand} [up to] a bully|đứng lên chống kẻ bắt nạt
+start off|{start} [off] with a song|mở đầu bằng bài hát
+start over|{start} [over] from scratch|làm lại từ đầu
+stay away from|{stay} [away from] danger|tránh xa nguy hiểm
+step up|{step} [up] efforts|tăng cường nỗ lực
+stick with|{stick} [with] the plan|kiên trì theo kế hoạch
+stop off|{stop} [off] for lunch|dừng lại ăn trưa
+subscribe to|{subscribe} [to] a channel|đăng ký kênh
+succeed in|{succeed} [in] winning|thành công giành chiến thắng
+suffer from|{suffer} [from] allergies|bị dị ứng
+switch over|{switch} [over] to a new system|chuyển sang hệ thống mới
+take care of|{take} [care of] a pet|chăm sóc thú cưng
+take part in|{take} [part in] a race|tham gia cuộc đua
+take to|{take} [to] swimming|bắt đầu thích bơi
+talk back|{talk} [back] to a teacher|cãi lại giáo viên
+talk to|{talk} [to] a counselor|trò chuyện với tư vấn viên
+team up|{team} [up] with a friend|hợp tác với bạn
+think back|{think} [back] to school days|nhớ lại thời đi học
+throw away|{throw} [away] a chance|bỏ phí cơ hội
+tie up|{tie} [up] the boat|buộc thuyền
+translate into|{translate} [into] English|dịch sang tiếng Anh
+travel around|{travel} [around] Europe|đi khắp châu Âu
+try for|{try} [for] a scholarship|cố giành học bổng
+turn against|{turn} [against] an ally|quay lưng với đồng minh
+turn out|{turn} [out] the lights|tắt đèn
+turn up|{turn} [up] unexpectedly|xuất hiện bất ngờ
+vote for|{vote} [for] a candidate|bỏ phiếu cho ứng viên
+wait up|{wait} [up] for me|thức đợi tôi
+walk out|{walk} [out] in protest|bỏ ra ngoài để phản đối
+wash up|{wash} [up] after dinner|rửa bát sau bữa tối
+watch over|{watch} [over] the children|trông chừng lũ trẻ
+wear down|{wear} [down] resistance|bào mòn sức phản kháng
+weigh up|{weigh} [up] the options|cân nhắc các lựa chọn
+wind down|{wind} [down] after work|thư giãn sau giờ làm
+wind up|{wind} [up] in debt|cuối cùng mắc nợ
+wish for|{wish} [for] good luck|mong gặp may
+work for|{work} [for] a startup|làm cho công ty khởi nghiệp
+work up|{work} [up] an appetite|làm cho thấy đói
+worry about|{worry} [about] money|lo lắng về tiền
+write back|{write} [back] soon|sớm viết thư hồi âm
+write up|{write} [up] the results|viết báo cáo kết quả
+zoom in|{zoom} [in] on the photo|phóng to ảnh
+zoom out|{zoom} [out] a little|thu nhỏ một chút`;
+ const icons={up:'⬆️',down:'⬇️',off:'🔌',on:'▶️',back:'↩️',in:'📥',out:'📤',away:'👋',over:'🌉',through:'🚇',into:'🚪',with:'🤝',for:'🎯',about:'💬',to:'➡️',around:'🔄',after:'👣',by:'📍',against:'🛡️',from:'📦',of:'🧩',apart:'↔️',at:'🎯',across:'🌉',along:'🛤️',aside:'↗️',ahead:'🔭',under:'⬇️',together:'🤝',without:'🚫',behind:'👣',forward:'⏩'};
+ const verbGloss={
+ "abide": "tuân theo",
+ "abstain": "kiêng, tránh",
+ "account": "giải thích, chiếm",
+ "act": "hành động",
+ "adapt": "thích nghi",
+ "add": "thêm",
+ "adjust": "điều chỉnh",
+ "admit": "thừa nhận",
+ "advance": "tiến lên",
+ "advocate": "ủng hộ",
+ "agree": "đồng ý",
+ "aim": "nhắm",
+ "allow": "cho phép, dự trù",
+ "amount": "tổng cộng",
+ "answer": "trả lời",
+ "apologize": "xin lỗi",
+ "appeal": "thu hút, kêu gọi",
+ "apply": "áp dụng, nộp đơn",
+ "approve": "chấp thuận",
+ "argue": "tranh luận",
+ "arrive": "tới",
+ "ask": "hỏi, yêu cầu",
+ "associate": "liên hệ, giao du",
+ "attach": "gắn",
+ "attend": "tham dự, chú ý",
+ "auction": "bán đấu giá",
+ "average": "tính trung bình",
+ "back": "lùi, ủng hộ",
+ "bag": "cho vào túi",
+ "bail": "bảo lãnh, cứu nguy",
+ "balance": "cân bằng",
+ "band": "tập hợp",
+ "bank": "đặt niềm tin",
+ "bargain": "mặc cả, dự tính",
+ "barge": "xông vào",
+ "bark": "sủa",
+ "base": "dựa trên",
+ "battle": "chiến đấu",
+ "bear": "chịu đựng, mang",
+ "beat": "đánh, đánh bại",
+ "beaver": "làm việc chăm chỉ",
+ "become": "trở thành",
+ "beg": "cầu xin",
+ "begin": "bắt đầu",
+ "believe": "tin",
+ "belong": "thuộc về",
+ "bend": "uốn, cúi",
+ "benefit": "hưởng lợi",
+ "bet": "đặt cược",
+ "bind": "buộc, kết nối",
+ "bite": "cắn",
+ "black": "làm tối",
+ "blame": "đổ lỗi",
+ "blend": "hòa trộn",
+ "block": "chặn",
+ "blow": "thổi",
+ "board": "đóng ván",
+ "boil": "đun sôi",
+ "book": "đặt chỗ",
+ "bottle": "đóng chai, nén lại",
+ "bounce": "nảy",
+ "bow": "cúi chào",
+ "box": "đóng hộp",
+ "brace": "chuẩn bị đón",
+ "branch": "phân nhánh",
+ "break": "vỡ, phá",
+ "breathe": "thở",
+ "bring": "mang đến",
+ "brush": "chải, phủi",
+ "budget": "dự trù",
+ "build": "xây dựng",
+ "bump": "va vào",
+ "bundle": "bọc, bó",
+ "burn": "cháy, đốt",
+ "burst": "bùng lên",
+ "butt": "húc, chen vào",
+ "buy": "mua",
+ "call": "gọi",
+ "calm": "làm dịu",
+ "care": "quan tâm",
+ "carry": "mang, vận chuyển",
+ "cash": "đổi thành tiền",
+ "cast": "ném, bỏ",
+ "catch": "bắt, kịp",
+ "cater": "phục vụ",
+ "chance": "tình cờ gặp",
+ "change": "thay đổi",
+ "charge": "tính phí, sạc",
+ "chase": "đuổi",
+ "chat": "trò chuyện",
+ "check": "kiểm tra",
+ "cheer": "cổ vũ",
+ "chew": "nhai, suy ngẫm",
+ "chicken": "chùn bước",
+ "chip": "góp một phần",
+ "choke": "nghẹn",
+ "chop": "chặt",
+ "clean": "làm sạch",
+ "clear": "dọn, làm rõ",
+ "climb": "leo",
+ "cling": "bám",
+ "clock": "ghi giờ",
+ "close": "đóng, khép",
+ "cloud": "phủ mây",
+ "clue": "mách cho biết",
+ "come": "đến",
+ "compare": "so sánh",
+ "compete": "cạnh tranh",
+ "complain": "phàn nàn",
+ "comply": "tuân thủ",
+ "concentrate": "tập trung",
+ "confide": "tâm sự",
+ "connect": "kết nối",
+ "consent": "đồng thuận",
+ "consign": "chuyển giao",
+ "consist": "bao gồm",
+ "consult": "tham khảo",
+ "contribute": "đóng góp",
+ "convert": "chuyển đổi",
+ "convince": "thuyết phục",
+ "cook": "nấu",
+ "cool": "làm mát",
+ "cope": "xoay xở",
+ "copy": "sao chép",
+ "count": "đếm, tính",
+ "cover": "che phủ",
+ "crack": "nứt, vỡ",
+ "crash": "va đâm",
+ "creep": "rón rén",
+ "cross": "băng qua, gạch",
+ "cut": "cắt",
+ "dawn": "bắt đầu sáng tỏ",
+ "deal": "xử lý, giao dịch",
+ "decide": "quyết định",
+ "dedicate": "dành tặng",
+ "delve": "đào sâu",
+ "depart": "rời khỏi",
+ "depend": "phụ thuộc",
+ "deprive": "tước đi",
+ "derive": "bắt nguồn",
+ "die": "chết, tàn",
+ "differ": "khác",
+ "dig": "đào",
+ "dip": "nhúng, lấy một ít",
+ "disagree": "bất đồng",
+ "disapprove": "phản đối",
+ "dispose": "xử lý, loại bỏ",
+ "divide": "chia",
+ "do": "làm",
+ "double": "gấp đôi",
+ "doze": "ngủ gà",
+ "drag": "kéo lê",
+ "draw": "kéo, vẽ",
+ "dream": "mơ",
+ "dress": "mặc đồ",
+ "drift": "trôi dạt",
+ "drink": "uống",
+ "drive": "lái, thúc đẩy",
+ "drop": "rơi, bỏ",
+ "drown": "nhấn chìm",
+ "dry": "làm khô",
+ "dust": "phủi bụi",
+ "ease": "làm dịu",
+ "eat": "ăn",
+ "egg": "xúi giục",
+ "embark": "bắt đầu hành trình",
+ "empty": "làm trống",
+ "end": "kết thúc",
+ "engage": "tham gia",
+ "enter": "đi vào",
+ "escape": "thoát",
+ "even": "làm đều",
+ "excel": "vượt trội",
+ "expand": "mở rộng",
+ "experiment": "thử nghiệm",
+ "face": "đối mặt",
+ "fade": "phai",
+ "fall": "rơi, ngã",
+ "feed": "ăn, cho ăn",
+ "feel": "cảm thấy",
+ "fight": "chiến đấu",
+ "figure": "tính toán",
+ "file": "nộp đơn",
+ "fill": "làm đầy",
+ "filter": "lọc",
+ "find": "tìm thấy",
+ "finish": "hoàn tất",
+ "fish": "câu, mò",
+ "fit": "vừa, hợp",
+ "fix": "sửa",
+ "flare": "bùng lên",
+ "focus": "tập trung",
+ "fold": "gấp",
+ "follow": "theo",
+ "fool": "đùa nghịch",
+ "force": "ép buộc",
+ "fork": "miễn cưỡng chi",
+ "free": "giải phóng",
+ "frown": "cau mày",
+ "fry": "chiên",
+ "gather": "tụ tập",
+ "gear": "chuẩn bị",
+ "get": "nhận, đạt, đến",
+ "give": "cho",
+ "go": "đi",
+ "graduate": "tốt nghiệp",
+ "grow": "lớn lên",
+ "guard": "bảo vệ",
+ "hand": "trao bằng tay",
+ "hang": "treo",
+ "have": "có",
+ "head": "hướng tới",
+ "hear": "nghe",
+ "heat": "làm nóng",
+ "help": "giúp",
+ "hide": "ẩn",
+ "hit": "đánh, chạm",
+ "hold": "giữ",
+ "hook": "móc, nối",
+ "hope": "hy vọng",
+ "horse": "nghịch ngợm",
+ "hunt": "săn tìm",
+ "hurry": "vội",
+ "identify": "nhận diện",
+ "improve": "cải thiện",
+ "inquire": "hỏi",
+ "insist": "khăng khăng",
+ "interfere": "can thiệp",
+ "invest": "đầu tư",
+ "invite": "mời",
+ "iron": "là phẳng",
+ "join": "tham gia",
+ "jot": "ghi nhanh",
+ "jump": "nhảy",
+ "keep": "giữ",
+ "kick": "đá",
+ "knock": "gõ, đánh",
+ "knuckle": "bắt tay làm nghiêm túc",
+ "laugh": "cười",
+ "lay": "đặt, trải",
+ "lead": "dẫn",
+ "lean": "tựa",
+ "learn": "học",
+ "leave": "rời, để lại",
+ "leech": "sống bám",
+ "let": "cho phép, để",
+ "lie": "nằm",
+ "light": "thắp sáng",
+ "line": "xếp hàng",
+ "link": "liên kết",
+ "listen": "lắng nghe",
+ "live": "sống",
+ "lock": "khóa",
+ "log": "ghi nhận, truy cập",
+ "look": "nhìn, xem",
+ "lose": "mất, thua",
+ "make": "làm, tạo",
+ "map": "vạch ra",
+ "mark": "đánh dấu",
+ "match": "ghép",
+ "measure": "đo",
+ "meet": "gặp",
+ "mess": "làm rối",
+ "miss": "bỏ lỡ",
+ "mix": "trộn",
+ "monkey": "nghịch",
+ "move": "di chuyển",
+ "name": "đặt tên",
+ "narrow": "thu hẹp",
+ "nod": "gật đầu",
+ "note": "ghi chú",
+ "object": "phản đối",
+ "open": "mở",
+ "opt": "lựa chọn",
+ "order": "đặt hàng",
+ "own": "thừa nhận, sở hữu",
+ "pack": "đóng gói",
+ "participate": "tham gia",
+ "pass": "đi qua, chuyển",
+ "patch": "vá",
+ "pay": "trả",
+ "peel": "bóc",
+ "phase": "thực hiện dần",
+ "pick": "chọn, nhặt",
+ "pig": "ăn ngấu nghiến",
+ "pile": "chất đống",
+ "plan": "lên kế hoạch",
+ "plug": "cắm",
+ "point": "chỉ",
+ "pop": "bật ra, ghé nhanh",
+ "pour": "rót",
+ "prepare": "chuẩn bị",
+ "press": "ấn, thúc",
+ "prevent": "ngăn",
+ "print": "in",
+ "protect": "bảo vệ",
+ "provide": "cung cấp",
+ "pull": "kéo",
+ "push": "đẩy",
+ "put": "đặt, để",
+ "qualify": "đủ điều kiện",
+ "queue": "xếp hàng",
+ "reach": "vươn tới",
+ "react": "phản ứng",
+ "read": "đọc",
+ "recover": "hồi phục",
+ "refer": "đề cập, tham khảo",
+ "rejoice": "vui mừng",
+ "relate": "liên hệ",
+ "rely": "tin cậy",
+ "remind": "nhắc",
+ "reply": "trả lời",
+ "report": "báo cáo",
+ "resort": "viện đến",
+ "respond": "phản hồi",
+ "result": "có kết quả",
+ "ring": "gọi điện, reo",
+ "rip": "xé",
+ "roll": "cuộn, lăn",
+ "round": "làm tròn",
+ "rub": "chà",
+ "rule": "quyết định, phán xét",
+ "run": "chạy",
+ "save": "tiết kiệm",
+ "scale": "điều chỉnh quy mô",
+ "search": "tìm kiếm",
+ "see": "thấy",
+ "sell": "bán",
+ "send": "gửi",
+ "set": "đặt, thiết lập",
+ "settle": "ổn định, giải quyết",
+ "shake": "lắc",
+ "shop": "mua sắm",
+ "show": "cho thấy",
+ "shut": "đóng",
+ "sign": "ký",
+ "simmer": "sôi nhẹ",
+ "sit": "ngồi",
+ "slack": "lơi lỏng",
+ "sleep": "ngủ",
+ "slice": "cắt lát",
+ "slip": "trượt",
+ "slow": "làm chậm",
+ "smell": "có mùi",
+ "sort": "phân loại",
+ "speak": "nói",
+ "specialize": "chuyên về",
+ "speed": "tăng tốc",
+ "spell": "đánh vần",
+ "spend": "tiêu, dành",
+ "split": "tách",
+ "spread": "trải",
+ "spring": "bật ra bất ngờ",
+ "stand": "đứng",
+ "start": "bắt đầu",
+ "stay": "ở lại",
+ "step": "bước",
+ "stick": "dính, bám",
+ "stock": "tích trữ",
+ "stop": "dừng",
+ "subscribe": "đăng ký",
+ "succeed": "thành công",
+ "suffer": "chịu đựng",
+ "sum": "cộng, tổng kết",
+ "switch": "chuyển, bật tắt",
+ "take": "lấy, nhận",
+ "talk": "trò chuyện",
+ "team": "hợp tác",
+ "tear": "xé",
+ "tell": "nói, kể",
+ "think": "nghĩ",
+ "throw": "ném",
+ "tidy": "dọn gọn",
+ "tie": "buộc",
+ "tip": "báo tin kín",
+ "translate": "dịch",
+ "travel": "đi lại",
+ "try": "thử",
+ "turn": "xoay, chuyển",
+ "use": "dùng",
+ "vote": "bỏ phiếu",
+ "wait": "chờ",
+ "wake": "thức",
+ "walk": "đi bộ",
+ "warm": "làm ấm",
+ "wash": "rửa",
+ "watch": "theo dõi",
+ "wear": "mặc, làm mòn",
+ "weigh": "cân",
+ "wind": "cuộn, xoay",
+ "wipe": "lau",
+ "wish": "mong",
+ "wolf": "ăn vội",
+ "work": "làm việc",
+ "worry": "lo",
+ "wrap": "gói",
+ "write": "viết",
+ "zip": "kéo khóa",
+ "zoom": "thay đổi độ phóng đại"
+};
+ const tailGloss={
+ "about": "về một chủ đề, xoay quanh",
+ "across": "ngang qua, tới được bên kia",
+ "across as": "ấn tượng để lại cho người khác",
+ "after": "theo sau, trông nom",
+ "against": "đối đầu, chống lại",
+ "ahead": "phía trước, tiếp bước",
+ "along": "đi dọc, đi cùng",
+ "along with": "cùng với, theo ý ai",
+ "an eye on": "để mắt tới",
+ "apart": "tách rời",
+ "around": "xung quanh, nhiều nơi",
+ "around to": "cuối cùng cũng đến lượt làm",
+ "as": "trong vai trò",
+ "aside": "sang một bên, để riêng",
+ "at": "tại một điểm, nhắm tới",
+ "attention to": "sự chú ý hướng tới",
+ "away": "đi xa, rời khỏi",
+ "away from": "cách xa một nơi",
+ "away with": "mang đi hoặc thoát được",
+ "back": "trở lại, trả lại",
+ "back at": "đáp trả ai",
+ "back on": "quay về điều trước đó",
+ "back to": "trở lại với",
+ "before": "trước, trình diện",
+ "behind": "phía sau, chậm hơn",
+ "between": "giữa hai bên",
+ "by": "ngang qua, bên cạnh",
+ "care of": "việc chăm sóc",
+ "do with": "tận dụng thứ đang có",
+ "down": "xuống, giảm, dừng",
+ "down on": "hướng xuống, gây sức ép",
+ "down to": "đi đến điều cốt yếu",
+ "down with": "mắc một căn bệnh",
+ "for": "vì, cho, hướng tới mục tiêu",
+ "forward": "hướng về phía trước",
+ "forward to": "hướng tới điều mong đợi",
+ "from": "từ một nguồn, tách khỏi",
+ "go of": "buông khỏi tay",
+ "hold of": "nắm bắt, lấy được",
+ "in": "vào trong, tham gia",
+ "in at": "ghé vào địa điểm",
+ "in for": "vào thay hoặc nhận lấy",
+ "in on": "tham gia, tiếp cận",
+ "in to": "nhượng bộ trước",
+ "in touch with": "liên lạc với",
+ "into": "vào trong, chuyển thành",
+ "like": "giống, có ý muốn",
+ "of": "liên hệ tới đối tượng",
+ "off": "tách ra, ngắt",
+ "off with": "rời đi cùng, mang theo",
+ "on": "tiếp xúc, tiếp tục, bật",
+ "on to": "chuyển sang bước tiếp",
+ "on with": "tiếp tục một việc",
+ "onto": "hướng ra, tiếp giáp",
+ "out": "ra ngoài, hoàn tất, hết",
+ "out for": "hướng tới điều đang chờ",
+ "out in": "bùng phát, nổi lên",
+ "out of": "ra khỏi, cạn hết",
+ "out on": "bỏ lỡ, chịu thiệt",
+ "out to": "chủ động vươn tới",
+ "out with": "đi cùng hoặc đưa ra",
+ "over": "vượt qua, xem lại",
+ "over to": "chuyển sang bên khác",
+ "over with": "làm cho xong",
+ "part in": "vai trò trong hoạt động",
+ "past": "vượt qua",
+ "rid of": "loại bỏ, thoát khỏi",
+ "round": "vòng lại, đổi ý",
+ "short of": "chưa đạt tới",
+ "through": "xuyên qua, đến hết",
+ "through to": "kết nối được với",
+ "through with": "thực hiện đến cùng",
+ "to": "tới, hướng tới",
+ "together": "lại với nhau",
+ "towards": "hướng về, góp vào",
+ "under": "phía dưới, chịu tác động",
+ "up": "lên, tăng, hoàn thành",
+ "up against": "đối mặt trở ngại",
+ "up for": "đưa ra hoặc đăng ký",
+ "up on": "theo sát, bổ sung",
+ "up to": "hướng tới, đạt tới",
+ "up with": "kết hợp với đối tượng phía sau",
+ "upon": "gặp, tác động lên",
+ "way to": "nhường đường cho",
+ "with": "cùng, với",
+ "without": "thiếu, không có"
+};
+ const index=new Map(items.map(d=>[d.phrase,d]));
+ for(const line of extra.split('\n')){
+  const [phrase,en,vi]=line.split('|');
+  const [verb,...tail]=phrase.split(' '),part=tail.join(' ');
+  if(!index.has(phrase)){
+   const d={phrase,verb,part,icon:icons[tail[0]]||'🔗',senses:[]};
+   items.push(d);index.set(phrase,d);
+  }
+  index.get(phrase).senses.push({meaning:vi,en,vi,short:true});
  }
- demo.forEach(([v,p],i)=>{
-  const btn=document.createElement('button');
-  btn.textContent=v+' '+p;btn.onclick=()=>compare(i);$('pvCompare').append(btn);
+ const clean=en=>en.replace(/[{}\[\]]/g,'');
+ for(const d of items){
+  d.long=d.part.includes(' ');
+  d.search=norm([d.phrase,...d.senses.flatMap(s=>[s.meaning,clean(s.en),s.vi])].join(' | '));
+ }
+ Object.assign(notes,{
+  to:'Hướng tới một điểm hoặc đối tượng. Trong look forward to, sau to dùng danh từ hoặc động từ đuôi -ing.',
+  with:'Hình dung hai bên cùng tham gia. Agree with là đồng ý với ai, deal with là xử lý một việc.',
+  about:'Nghĩ tới chủ đề đang được nói hay nghĩ đến. Talk about → nói về, worry about → lo về.',
+  from:'Nhìn về điểm xuất phát. Come from chỉ nguồn gốc, recover from chỉ điều bạn vừa vượt qua.',
+  at:'Hướng sự chú ý tới một điểm. Look at là nhìn vào, aim at là nhắm vào.',
+  through:'Hình dung đi xuyên qua một chặng. Read through là đọc hết, get through là vượt qua.',
+  into:'Nghĩ tới việc đi vào hoặc chuyển sang trạng thái mới. Look into là tìm hiểu kỹ, turn into là biến thành.',
+  around:'Hình dung đi nhiều nơi hoặc quanh một điểm. Ask around là hỏi nhiều người, shop around là đi khảo giá.',
+  against:'Hai phía đối nhau. Compete against là thi đấu với, guard against là đề phòng.',
+  by:'Một điểm trên đường đi. Pass by là đi ngang qua, drop by là ghé qua.',
+  of:'Chú ý phần theo sau để biết đối tượng. Think of là nghĩ tới, consist of là bao gồm.',
+  'up with':'Giữ cả phần up with. Keep up with là theo kịp, come up with là nghĩ ra, put up with là chịu đựng.',
+  'out of':'Hình dung việc ra khỏi hoặc không còn. Run out of là hết, get out of có thể là tìm cách tránh.',
+  'forward to':'Nhớ cả cụm look forward to. Nói look forward to seeing you khi bạn mong được gặp ai đó.',
+  'down on':'Hai cách dùng khác nhau. Look down on là coi thường, crack down on là mạnh tay xử lý.'
  });
- compare(0);
- let learned=new Set(),by='verb',results=[];
- try{learned=new Set(JSON.parse(get('pv-known')||'[]').filter(s=>items.some(d=>d.phrase===s)))}catch{}
- const group=$('pvGroup'),status=$('pvStatus'),query=$('pvQuery'),list=$('pvList');
+ const group=$('pvGroup'),end=$('pvEnd'),status=$('pvStatus'),query=$('pvQuery'),list=$('pvList'),order=$('pvOrder');
  const keys=field=>[...new Set(items.map(d=>d[field]))];
- $('pvTotal').textContent=items.length;
- function configure(field,value=''){
-  by=field;
-  $('pvVerb').setAttribute('aria-pressed',by==='verb');
-  $('pvPart').setAttribute('aria-pressed',by==='part');
-  group.replaceChildren(new Option(by==='verb'?'Tất cả động từ':'Tất cả tiểu từ',''));
-  for(const key of keys(by).sort())group.add(new Option(key,key));
-  group.value=value;
+ const verbs=keys('verb'),parts=keys('part'),longItems=items.filter(d=>d.long);
+ const tabInfo=[['Tất cả',items.length.toLocaleString('vi-VN')],['Động từ',verbs.length],['Phần sau',parts.length],['3+ từ',longItems.length]];
+ let learned=new Set(),by='verb',mode=0,results=[],page=1,flat=get('pv-view')==='table',sample=0;
+ const limit=20;
+ try{learned=new Set(JSON.parse(get('pv-known')||'[]').filter(s=>index.has(s)))}catch{}
+ $('pvTotal').textContent=items.length.toLocaleString('vi-VN');
+ $('pvTabs').innerHTML=tabInfo.map(([name,count],i)=>`<button class="k${i-1}" data-mode="${i}">${i?'<i></i>':''}${name}<span>${count}</span></button>`).join('');
+ const pairings=[['on','off'],['up','down'],['in','out'],['away','back'],['apart','together'],['ahead','behind'],['with','without'],['to','from'],['over','under'],['for','against'],['into','out of']];
+ const intro=['take off','take away','close off','put up with'].map(p=>index.get(p));
+ const demoPool=[...intro,...items.filter(d=>!intro.includes(d))];
+ $('pvCompare').innerHTML='<button id="pvPrevEx" aria-label="Cụm trước">‹</button><span id="pvExampleIndex"></span><button id="pvNextEx" aria-label="Cụm tiếp theo">›</button>';
+ function compare(step){
+  const pool=results.length===items.length&&order.value==='learn'&&mode===0?demoPool:results;
+  if(!pool.length){$('pvDemo').textContent='Hãy thử xóa bộ lọc.';$('pvCompare').hidden=true;return}
+  $('pvCompare').hidden=false;
+  sample=(sample+step+pool.length)%pool.length;
+  const d=pool[sample],s=d.senses[0];
+  $('pvExampleIndex').textContent=`Ghép cụm · ${sample+1} / ${pool.length.toLocaleString('vi-VN')}`;
+  $('pvDemo').innerHTML=`<div class="parts"><button class="tile" data-field="verb" value="${d.verb}">${d.verb}<small>${verbGloss[d.verb]}</small></button>+<button class="tile" data-field="part" value="${d.part}">${d.part}<small>${tailGloss[d.part]}</small></button></div><div class="meaning"><strong lang="en">${clean(s.en)}</strong>${s.vi}</div>`;
  }
- function highlight(s){return s.replace(/\{(\w+)\}/,'<span class="pvParticle k0">$1</span>').replace(/\[(\w+)\]/,'<span class="pvParticle k1">$1</span>')}
+ $('pvPrevEx').onclick=()=>compare(-1);$('pvNextEx').onclick=()=>compare(1);
+ function counts(arr,field){
+  const freq=new Map();
+  for(const d of arr)freq.set(d[field],(freq.get(d[field])||0)+1);
+  return freq;
+ }
+ function options(select,field,title,arr){
+  const before=select.value,totals=counts(arr,field);
+  const choices=[...totals.keys()].sort((a,b)=>a.localeCompare(b,'en'));
+  select.replaceChildren(new Option(title,''));
+  for(const k of choices)select.add(new Option(`${k} (${totals.get(k)})`,k));
+  if(totals.has(before))select.value=before;
+ }
+ function highlight(s){return s.replace(/\{(\w+)\}/,'<span class="pvParticle k0">$1</span>').replace(/\[([a-z ]+)\]/,'<span class="pvParticle k1">$1</span>')}
  function row(d){
-  const senses=d.senses.map(s=>`<div class="pvSense"><b>${s.meaning}</b><div><span lang="en">${highlight(s.en)}</span><small>${s.vi}</small></div></div>`).join('');
-  return `<div class="pvRow"><div class="pvPhrase"><span aria-hidden="true">${d.icon}</span><button class="k0" data-field="verb" aria-label="Cùng động từ ${d.verb}">${d.verb}</button><button class="k1" data-field="part" aria-label="Cùng tiểu từ ${d.part}">${d.part}</button></div><div class="pvSenses">${senses}</div><button class="check square" data-learn="${d.phrase}" aria-label="Đã nhớ ${d.phrase}" aria-pressed="${learned.has(d.phrase)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></button></div>`;
+  const senses=d.senses.map(s=>s.short?`<div class="pvSense short"><div lang="en">${highlight(s.en)}</div><small>${s.vi}</small></div>`:`<div class="pvSense"><b>${s.meaning}</b><div><span lang="en">${highlight(s.en)}</span><small>${s.vi}</small></div></div>`).join('');
+  return `<div class="pvRow"><div class="pvPhrase"><span aria-hidden="true">${d.icon}</span><button class="k0" data-field="verb" aria-label="Cùng động từ ${d.verb}">${d.verb}</button><button class="k1" data-field="part" aria-label="Cùng phần sau ${d.part}">${d.part}</button></div><div class="pvSenses">${senses}</div><button class="check square" data-learn="${d.phrase}" aria-label="Đã nhớ ${d.phrase}" aria-pressed="${learned.has(d.phrase)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg></button></div>`;
  }
  function score(){
-  $('pvScore').textContent=learned.size+' / '+items.length;
+  $('pvScore').textContent=learned.size+' / '+items.length.toLocaleString('vi-VN');
   $('pvProgress').max=items.length;$('pvProgress').value=learned.size;
  }
- function paint(){
-  const q=norm(query.value).replace(/\s+/g,' ');
-  results=items.filter(d=>(!group.value||group.value===d[by])&&d.search.includes(q)&&(status.value==='all'||(status.value==='done')===learned.has(d.phrase)));
-  const groups=new Map();
-  for(const d of results){
-   if(!groups.has(d[by]))groups.set(d[by],[]);
-   groups.get(d[by]).push(d);
+ function paintPage(){
+  const max=Math.max(1,Math.ceil(results.length/limit));
+  page=Math.max(1,Math.min(page,max));
+  const batch=results.slice((page-1)*limit,page*limit);
+  const select=$('pvPage');
+  select.replaceChildren();
+  for(let n=1;n<=max;n++){
+   const start=(n-1)*limit;
+   select.add(new Option(`Trang ${n} / ${max} · ${start+1}–${Math.min(n*limit,results.length)}`,n));
   }
-  $('pvCount').textContent=results.length+' cụm · '+results.reduce((n,d)=>n+d.senses.length,0)+' ví dụ';
-  $('pvReset').hidden=!q&&!group.value&&status.value==='all';
+  select.value=String(page);select.hidden=$('pvPager').hidden=max<2;
+  $('pvPosition').textContent=`Trang ${page} / ${max}`;
+  $('pvPrev').disabled=page===1;$('pvNextPage').disabled=page===max;
+  if(!batch.length)list.innerHTML='<div class="empty">Không tìm thấy cụm nào. <button id="pvClear">Xóa bộ lọc</button></div>';
+  else if(flat)list.innerHTML=`<div class="family"><div id="pvTableHead" class="pvRow"><span>Cụm từ</span><span>Cách dùng · Nghĩa tiếng Việt</span><span>Nhớ</span></div>${batch.map(row).join('')}</div>`;
+  else{
+   const groups=new Map(),totals=counts(results,by);
+   for(const d of batch){
+    if(!groups.has(d[by]))groups.set(d[by],[]);
+    groups.get(d[by]).push(d);
+   }
+   list.innerHTML=[...groups].map(([key,ds])=>{
+    const n=totals.get(key);
+    const gloss=(by==='verb'?verbGloss:tailGloss)[key];
+    const hint=notes[key]||'';
+    const pairing=by==='part'&&pairings.find(pair=>pair.includes(key));
+    const other=pairing&&pairing.find(k=>k!==key);
+    const cross=other?`<button class="pvCross k1" data-field="part" value="${other}">↔ ${other} · ${tailGloss[other]}</button>`:'';
+
+    return `<section class="family pvFamily"><div class="familyHead"><h2>${key} <span class="pvGloss">· ${gloss}</span> <span class="muted">· ${ds.length<n?ds.length+' / ':''}${n} cụm</span></h2>${hint?`<p>${hint}</p>`:''}${cross}</div>${ds.map(row).join('')}</section>`;
+   }).join('');
+  }
+  markPickers();
+ }
+ function paint(keep=false){
+  if(!keep)page=1;
+  const q=norm(query.value).replace(/\s+/g,' ');
+  const source=mode===3?longItems:items;
+  options(group,'verb','Tất cả động từ',source);
+  options(end,'part','Tất cả phần sau',source);
+  results=source.filter(d=>(!group.value||group.value===d.verb)&&(!end.value||end.value===d.part)&&d.search.includes(q)&&(status.value==='all'||(status.value==='done')===learned.has(d.phrase)));
+  const totals=counts(results,by);
+  const az=order.value==='az'||order.value==='za',direction=order.value==='za'?-1:1;
+  const groupRanks=new Map([...totals.keys()].map((k,i)=>[k,i]));
+  results.sort((a,b)=>{
+   if(order.value==='many'&&totals.get(a[by])!==totals.get(b[by]))return totals.get(b[by])-totals.get(a[by]);
+   if(az)return direction*((flat?0:a[by].localeCompare(b[by],'en'))||a.phrase.localeCompare(b.phrase,'en'));
+   return flat&&order.value==='learn'?0:groupRanks.get(a[by])-groupRanks.get(b[by]);
+  });
+  for(const b of $('pvTabs').children)b.setAttribute('aria-pressed',+b.dataset.mode===mode);
+  $('pvTable').setAttribute('aria-pressed',flat);$('pvRelated').setAttribute('aria-pressed',!flat);
+  $('pvCount').textContent=results.length.toLocaleString('vi-VN')+' cụm · '+results.reduce((n,d)=>n+d.senses.length,0).toLocaleString('vi-VN')+' ví dụ';
+  $('pvReset').hidden=!q&&!group.value&&!end.value&&status.value==='all'&&mode===0&&order.value==='learn';
   $('pvStudy').disabled=!results.length;
-  list.innerHTML=[...groups].map(([key,ds])=>`<section class="family pvFamily"><div class="familyHead"><h2>${key} <span class="muted">· ${ds.length} cụm</span></h2><p>${notes[key]}</p></div>${ds.map(row).join('')}</section>`).join('')||'<div class="empty">Không tìm thấy cụm nào. Thử xóa bộ lọc hoặc tìm bằng nghĩa tiếng Việt.</div>';
-  score();markPickers();
+  const links=$('pvLinks');links.hidden=mode===0;
+  if(mode){
+   const field=mode===1?'verb':'part',selected=mode===1?group.value:end.value;
+   const top=[...counts(source,field)].sort((a,b)=>b[1]-a[1]).slice(0,10);
+   const label=field==='verb'?verbGloss:tailGloss;
+   links.innerHTML=`<b>${['','Cùng động từ · Đổi phần sau','Cùng phần sau · Đổi động từ','Giữ cả cụm khi học'][mode]}</b><div class="pvStrip">${top.map(([k,n])=>`<button class="k${mode===1?0:1}" data-key="${k}" aria-pressed="${k===selected}">${k} <small>· ${label[k]} (${n})</small></button>`).join('')}</div>`;
+  }
+  sample=0;compare(0);score();paintPage();
  }
  function focusFilters(){
-  $('pvTools').scrollIntoView({block:'start'});group.focus({preventScroll:true});
+  $('pvTools').scrollIntoView({block:'start'});(by==='verb'?group:end).focus({preventScroll:true});
+ }
+ function resetFilters(){
+  query.value=group.value=end.value='';status.value='all';order.value='learn';
+ }
+ function switchMode(next,value=''){
+  mode=next;by=mode===2?'part':'verb';
+  group.value=end.value='';
+  if(value){
+   resetFilters();options(group,'verb','Tất cả động từ',items);options(end,'part','Tất cả phần sau',items);
+   (by==='verb'?group:end).value=value;
+  }
+  paint();
  }
  list.onclick=$('pvDemo').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
+  if(b.id==='pvClear'){$('pvReset').click();return}
   if(b.dataset.field){
-   query.value='';status.value='all';configure(b.dataset.field,b.value||b.textContent);paint();focusFilters();
+   switchMode(b.dataset.field==='verb'?1:2,b.value||b.textContent);focusFilters();
   }else if(b.dataset.learn){
    const phrase=b.dataset.learn;
    if(learned.has(phrase))learned.delete(phrase);else learned.add(phrase);
    set('pv-known',JSON.stringify([...learned]));
    if(status.value==='all'){score();b.setAttribute('aria-pressed',learned.has(phrase))}
-   else{paint();(list.querySelector('.check')||status).focus({preventScroll:true})}
+   else{paint(true);(list.querySelector('.check')||status).focus({preventScroll:true})}
   }
  };
- $('pvVerb').onclick=()=>{if(by!=='verb'){configure('verb');paint()}};
- $('pvPart').onclick=()=>{if(by!=='part'){configure('part');paint()}};
- $('pvReset').onclick=()=>{query.value=group.value='';status.value='all';paint();query.focus()};
- query.oninput=group.onchange=status.onchange=paint;
- configure('verb');
+ $('pvLinks').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const picker=mode===1?group:end;
+  picker.value=picker.value===b.dataset.key?'':b.dataset.key;
+  paint();$('pvLinks').querySelector(`[data-key="${b.dataset.key}"]`).focus({preventScroll:true});
+ };
+ $('pvTabs').onclick=e=>{const b=e.target.closest('button');if(b)switchMode(+b.dataset.mode)};
+ $('pvReset').onclick=()=>{resetFilters();switchMode(0);query.focus()};
+ $('pvTable').onclick=()=>{flat=true;set('pv-view','table');paint()};
+ $('pvRelated').onclick=()=>{flat=false;set('pv-view','groups');paint()};
+ query.oninput=group.onchange=end.onchange=status.onchange=order.onchange=()=>paint();
+ function jump(n){page=n;paintPage();$('pvPage').scrollIntoView({block:'center'});$('pvPage').focus({preventScroll:true})}
+ $('pvPage').onchange=()=>jump(+$('pvPage').value);
+ $('pvPrev').onclick=()=>jump(page-1);$('pvNextPage').onclick=()=>jump(page+1);
  // Review the filtered phrases. One sense per phrase, with a new draw each round.
  function shuffle(arr){
   for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}
@@ -878,18 +2516,23 @@ work on|💻|tập trung cải thiện, thực hiện~I'm {working} [on] my pron
     box.innerHTML=`<div class="done"><h2>Đúng ${i-missed.length} / ${i} câu</h2><button class="primary" id="pvRetry">${missed.length?'Ôn lại câu sai':'Về danh sách'}</button></div>`;
     $('pvRetry').onclick=()=>missed.length?practice(missed):quiz.close();$('pvRetry').focus();return;
    }
-   const {d,s}=round[i],other=shuffle(keys('part').filter(p=>p!==d.part));
-   const alternatives=items.filter(x=>x.verb===d.verb&&x.part!==d.part).map(x=>x.part);
-   const options=shuffle([d.part,...[...new Set([...shuffle(alternatives),...other])].slice(0,2)]);
-   $('pvStep').textContent=`Điền tiểu từ · ${i+1} / ${round.length}`;
-   box.innerHTML=`<div class="flash k1"><b lang="en">${s.en.replace(/[{}]/g,'').replace(/\[\w+\]/,'____')}</b><span>${s.vi}</span></div><div id="pvAnswers">${options.map(p=>`<button>${p}</button>`).join('')}</div><div id="pvFeedback" role="status"></div><button class="primary" id="pvNext" hidden>${i+1===round.length?'Xem kết quả':'Câu tiếp theo'}</button>`;
+   const {d,s}=round[i];
+   const askVerb=!!end.value||mode===2;
+   const field=askVerb?'verb':'part',otherField=askVerb?'part':'verb',correct=d[field];
+   const pool=askVerb?verbs:parts;
+   const other=shuffle(pool.filter(p=>p!==correct&&p.includes(' ')===correct.includes(' ')));
+   const alternatives=items.filter(x=>x[otherField]===d[otherField]&&x[field]!==correct&&x[field].includes(' ')===correct.includes(' ')).map(x=>x[field]);
+   const options=shuffle([correct,...[...new Set([...shuffle(alternatives),...other])].slice(0,2)]);
+   const prompt=askVerb?clean(s.en.replace(/\{\w+\}/,'____')):clean(s.en.replace(/\[[a-z ]+\]/,'____'));
+   $('pvStep').textContent=`${askVerb?'Chọn động từ gốc':'Điền phần sau'} · ${i+1} / ${round.length}`;
+   box.innerHTML=`<div class="flash k1"><b lang="en">${prompt}</b><span>${s.vi}</span></div><div id="pvAnswers">${options.map(p=>`<button>${p}</button>`).join('')}</div><div id="pvFeedback" role="status"></div><button class="primary" id="pvNext" hidden>${i+1===round.length?'Xem kết quả':'Câu tiếp theo'}</button>`;
    const answers=$('pvAnswers');
    answers.firstElementChild.focus();
    answers.onclick=e=>{
     const chosen=e.target.closest('button');if(!chosen||chosen.disabled)return;
-    const ok=chosen.textContent===d.part;
+    const ok=chosen.textContent===correct;
     if(!ok){missed.push(round[i]);chosen.className='wrong'}
-    for(const b of answers.children){b.disabled=true;if(b.textContent===d.part)b.className='correct'}
+    for(const b of answers.children){b.disabled=true;if(b.textContent===correct)b.className='correct'}
     $('pvFeedback').innerHTML=`${ok?'Đúng rồi!':'Đáp án là'} <b>${d.phrase}</b> · ${s.meaning}<br>${highlight(s.en)}`;
     $('pvNext').hidden=false;$('pvNext').focus();
    };
@@ -909,7 +2552,7 @@ work on|💻|tập trung cải thiện, thực hiện~I'm {working} [on] my pron
   document.title=active?'Wordkit · Cụm động từ tiếng Anh':originalTitle;
   $('up').onclick=active?focusFilters:originalUp;
   for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();
-  if(active)paint();
+  if(active)paint(true);
  }
  addEventListener('hashchange',route);route();
 })();
